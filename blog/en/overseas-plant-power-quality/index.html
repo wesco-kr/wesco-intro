@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Overseas Plant Power Quality: What Southeast Asia and Mexico Plants Should Check Before Startup</title><meta name="description" content="Overseas plants in Southeast Asia and Mexico should not assume Korean grid conditions. Covers pre-startup checks, load priority, and battery-free maintenance."><link rel="canonical" href="https://intro.wesco.works/blog/en/overseas-plant-power-quality/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/overseas-plant-power-quality/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/overseas-plant-power-quality/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/overseas-plant-power-quality/"><meta property="og:type" content="article"><meta property="og:title" content="Overseas Plant Power Quality: What Southeast Asia and Mexico Plants Should Check Before Startup"><meta property="og:description" content="Overseas plants in Southeast Asia and Mexico should not assume Korean grid conditions. Covers pre-startup checks, load priority, and battery-free maintenance."><meta property="og:url" content="https://intro.wesco.works/blog/en/overseas-plant-power-quality/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Overseas Plant Power Quality: What Southeast Asia and Mexico Plants Should Check Before Startup"><meta name="twitter:description" content="Overseas plants in Southeast Asia and Mexico should not assume Korean grid conditions. Covers pre-startup checks, load priority, and battery-free maintenance."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Overseas Plant Power Quality: What Southeast Asia and Mexico Plants Should Check Before Startup", "description": "Overseas plants in Southeast Asia and Mexico should not assume Korean grid conditions. Covers pre-startup checks, load priority, and battery-free maintenance.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "en", "mainEntityOfPage": "https://intro.wesco.works/blog/en/overseas-plant-power-quality/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an overseas plant use the same voltage sag protector as a domestic site?", "acceptedAnswer": {"@type": "Answer", "text": "If the application is within the low-voltage (≤1kV) scope, the same product line can be considered, but capacity and specifications must be re-sized for the local voltage and load conditions rather than carried over from a domestic calculation."}}, {"@type": "Question", "name": "Is pre-startup measurement really necessary?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Deciding which loads need protection without a measurement and load survey risks over-sizing or under-sizing the equipment. Load survey comes before capacity sizing, not after."}}, {"@type": "Question", "name": "Why does a battery-free design matter for overseas plants?", "acceptedAnswer": {"@type": "Answer", "text": "EDLC ultra-capacitors carry a 10-year design life, removing the need for periodic battery replacement. How much local maintenance capability a given plant can build up varies by site, so reducing the replacement-schedule variable itself lowers operating burden."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/?lang=en">Company Profile</a><a href="https://intro.wesco.works/blog/en/">Technical Guides</a><a href="/videos/#en">Videos</a><a class="nav-cta" href="https://tsp.wesco.works/en/?s=nav_blog_en_overseas-plant-power-quality#contact">Contact us</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/?lang='+l;a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>Overseas Plant Power Quality: What Southeast Asia and Mexico Plants Should Check Before Startup</h1><p class="sub">Grid conditions are not guaranteed to match a domestic site — start with measurement, load prioritization, and maintenance planning</p><div class="post-meta"><span>2026-12-01</span><div class="tags"><span class="tag">overseas plant</span><span class="tag">southeast asia</span><span class="tag">mexico</span><span class="tag">power quality</span><span class="tag">voltage sag</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/overseas-plant-power-quality/">한국어</a></div></div></section><article class="post-body"><div class="wrap"><p>Overseas plant power quality cannot be judged by carrying over results from a domestic site. For new plants in Southeast Asia, Mexico, and similar locations, the sequence that matters is: measure actual conditions before startup, then decide which loads need protection.</p>
+<h2>Why Overseas Plant Power Quality Needs a Fresh Check Before Startup</h2>
+<p>Assumptions built up at a domestic site — grid configuration, protection device settings, equipment withstand characteristics — cannot simply be carried over to a new plant. This is not a claim that any particular country&rsquo;s grid is less stable; it means an unverified assumption needs to be checked before startup. A new plant has no operating history yet, so the data needed to verify this assumption simply does not exist before startup, which is the key difference from expanding an existing domestic line.</p>
+<h2>Measurement Comes Before Equipment Selection</h2>
+<p>Before sizing or placing protection equipment, the first step is a load survey. For an overseas plant, this survey should include the single-line diagram, equipment nameplate data, control-circuit configuration, and the local voltage and frequency standards. Once equipment is running, a TSP blackbox and Sag-VIEWER™ can accumulate incident data to confirm actual sag frequency and compensation results (see <a href="https://intro.wesco.works/blog/voltage-sag-monitoring/">voltage sag monitoring</a>), but that is a post-installation verification tool, not a substitute for pre-startup design.</p>
+<h2>Deciding Which Loads to Protect First</h2>
+<p>Not every piece of equipment needs the same level of protection. Emergency and safety-related loads (Category-1) are covered by battery UPS, while the sensitive loads that actually stop production — monitoring, measurement, control, and variable-speed drives (Category-2) — are where a voltage sag protector applies. Investment scale changes significantly depending on this split, so an overseas plant should decide what to protect before deciding how. Selecting only the control power and critical loads that actually cause a stop, rather than the whole facility, is a practical way to limit investment while still preventing line stops (see <a href="https://intro.wesco.works/blog/control-power-protection/">selective protection</a>).</p>
+<h2>Local Maintenance Burden and the Battery-Free Approach</h2>
+<p>Battery-based compensators and UPS systems require periodic battery replacement. Whether a given plant can staff local, specialized personnel to manage replacement schedules and carry out the work varies from site to site. EDLC (ultra-capacitor) based TSP has a 10-year design life for the energy storage section, reducing periodic battery replacement as a maintenance item (see <a href="https://intro.wesco.works/blog/10-year-maintenance-free/">the 10-year design life</a>). This is a variable worth weighing specifically when a maintenance structure has to be built from scratch at a new overseas plant.</p>
+<h2>What the 15-Country Supply Record Means</h2>
+<p>WESCO TSP has been supplied to more than 15 countries and over 50,000 units over 25 years. This record is not a statistic comparing power quality levels by country — it reflects a history of supplying and applying the product across varied overseas sites. When preparing a new overseas plant, this record is useful as background, but the actual design still needs the measurement and load survey described above, re-done for that specific site&rsquo;s conditions.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Overseas plant power quality cannot be judged by carrying over a domestic site&rsquo;s assumptions; pre-startup verification comes first.</li>
+<li>Compensator capacity and placement are sized from a load survey.</li>
+<li>Emergency/safety loads and the sensitive loads that actually stop production need different measures.</li>
+<li>An EDLC-based, battery-free design reduces the battery-replacement management burden, which helps when a local maintenance structure is still being built.</li>
+<li>The 15-country-plus supply record is useful background, but final design is confirmed through site-specific measurement and survey.</li>
+</ul><h2>Frequently Asked Questions</h2><dl class="faq"><dt>Q. Can an overseas plant use the same voltage sag protector as a domestic site?</dt><dd>If the application is within the low-voltage (≤1kV) scope, the same product line can be considered, but capacity and specifications must be re-sized for the local voltage and load conditions rather than carried over from a domestic calculation.</dd><dt>Q. Is pre-startup measurement really necessary?</dt><dd>Yes. Deciding which loads need protection without a measurement and load survey risks over-sizing or under-sizing the equipment. Load survey comes before capacity sizing, not after.</dd><dt>Q. Why does a battery-free design matter for overseas plants?</dt><dd>EDLC ultra-capacitors carry a 10-year design life, removing the need for periodic battery replacement. How much local maintenance capability a given plant can build up varies by site, so reducing the replacement-schedule variable itself lowers operating burden.</dd></dl><div class="cta"><h4>Need protection against voltage sags?</h4><p>WESCO has manufactured battery-free voltage sag protectors (TSP&reg;) for 25 years. We can help you size and deploy the right unit for your line.</p><a class="btn" href="https://tsp.wesco.works/en/?s=blog-overseas-plant-power-quality">Request a quote</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Aoverseas-plant-power-quality%5D%20TSP%20inquiry">Email us</a></div><div class="related"><h2>Related posts</h2><a class="rel" href="https://intro.wesco.works/blog/en/pcb-plant-voltage-sag/">PCB Plants and Voltage Sags: Records to Gather Before Reviewing Protection</a><a class="rel" href="https://intro.wesco.works/blog/en/magnetic-contactor-dropout/">Contactor Dropout: Check Voltage Sag, Restart Conditions and Protection Scope</a><a class="rel" href="https://intro.wesco.works/blog/en/voltage-sag-monitoring/">You Can&#x27;t Fix What You Can&#x27;t See: Measuring and Monitoring Voltage Sags</a><a class="rel discovery-video" href="/en/videos/tsp-product/">Watch: TSP® Voltage Sag Protector | 3D Product Introduction | WESCO</a><p class="product">TSP® principle and specifications: <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">Battery-free voltage sag protection (TSP®)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>
