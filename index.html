@@ -1521,12 +1521,31 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
   function countAll(p,instant){[].forEach.call(p.querySelectorAll('[data-count]'),function(e){count(e,instant)})}
   function setCur(i){pg.textContent=(i+1)+' / '+pages.length;ppg.textContent=pg.textContent;[].forEach.call(th.children,function(a,j){a.classList.toggle('cur',j===i)})}
 
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('in');countAll(e.target);setCur(pages.indexOf(e.target));}
+  // 등장·현재 페이지 판정 — 스크롤마다 실제 보이는 높이로 잰다.
+  // 모바일 1열에서는 페이지가 화면보다 2배 이상 길어져(연혁 등) 비율 기준(45%)을 영영 못 넘으므로
+  // «페이지의 45%» 또는 «화면의 40%» 중 작은 쪽만 보이면 등장시키고, 번호는 가장 많이 보이는 페이지로 정한다.
+  var vis=0;
+  function checkVis(){
+    vis=0;
+    if(document.body.classList.contains('present'))return;
+    var vh=innerHeight,best=-1,bestH=0;
+    pages.forEach(function(p,i){
+      var r=p.getBoundingClientRect(),h=Math.min(r.bottom,vh)-Math.max(r.top,0);
+      if(h<=0)return;
+      if(h>bestH){bestH=h;best=i}
+      if(!p.classList.contains('in')&&h>=Math.min(r.height*.45,vh*.4)){p.classList.add('in');countAll(p)}
     });
-  },{threshold:.45});
-  pages.forEach(function(p){io.observe(p)});
+    if(best>=0&&pg.textContent!==(best+1)+' / '+pages.length)setCur(best);
+  }
+  function queueVis(){if(!vis)vis=requestAnimationFrame(checkVis)}
+  addEventListener('scroll',queueVis,{passive:true,capture:true});
+  addEventListener('resize',queueVis);
+  addEventListener('load',queueVis);
+  // 스크롤 없이 배치가 바뀌는 경우도 다시 잰다: 등장 이동(translateY) 종료, 번역 적용, 페이지 크기 변화
+  addEventListener('transitionend',function(e){if(e.target.classList&&e.target.classList.contains('page'))queueVis()},true);
+  document.addEventListener('wesco:i18n',queueVis);
+  if(window.ResizeObserver){var ro=new ResizeObserver(queueVis);pages.forEach(function(p){ro.observe(p)})}
+  queueVis();
 
   // 화면 폭에 맞춰 축소 (모바일) — REFLOW 는 CSS 재배치 @media 와 같은 조건이어야 한다
   var PORTRAIT=matchMedia('(pointer:coarse) and (orientation:portrait) and (max-width:760px)');
