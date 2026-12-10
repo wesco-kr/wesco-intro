@@ -45,8 +45,11 @@
     }
     return 'site_launcher';
   }
+  // 회사소개서는 언어별 정적 페이지(/en/ 등)가 따로 있다 — tools/build_home_pages.py
+  var INTRO_HOME = { en: 'en/', cn: 'zh-cn/', jp: 'ja/', vn: 'vi/' };
   function href(h) {
     var l = lang(), resolved = h.replace('{lang}', l).replace('{tsp}', l === 'jp' ? 'en' : l);
+    if (resolved === 'https://intro.wesco.works/' && INTRO_HOME[l]) resolved += INTRO_HOME[l];
     var target = new URL(resolved, location.href);
     if (target.origin === 'https://tsp.wesco.works' &&
         /^\/(ko|en|cn|vn)\/$/.test(target.pathname) &&

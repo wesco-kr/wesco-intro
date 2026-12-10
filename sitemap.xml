@@ -5,13 +5,57 @@
   <url>
     <loc>https://intro.wesco.works/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://intro.wesco.works/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://intro.wesco.works/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://intro.wesco.works/?lang=cn"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://intro.wesco.works/?lang=jp"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://intro.wesco.works/?lang=vn"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intro.wesco.works/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://intro.wesco.works/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://intro.wesco.works/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://intro.wesco.works/vi/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://intro.wesco.works/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://intro.wesco.works/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intro.wesco.works/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://intro.wesco.works/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://intro.wesco.works/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://intro.wesco.works/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intro.wesco.works/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://intro.wesco.works/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intro.wesco.works/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://intro.wesco.works/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://intro.wesco.works/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://intro.wesco.works/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intro.wesco.works/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://intro.wesco.works/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intro.wesco.works/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://intro.wesco.works/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://intro.wesco.works/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://intro.wesco.works/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intro.wesco.works/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://intro.wesco.works/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intro.wesco.works/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://intro.wesco.works/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://intro.wesco.works/ja/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://intro.wesco.works/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://intro.wesco.works/battery-free-voltage-sag-protection.html</loc>

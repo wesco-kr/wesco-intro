@@ -6,7 +6,7 @@
 
 ## 구성
 - 14쪽 고정 판형(1120×720) — 표지 · 회사 소개 · 연혁 · 용도 · 사고 손실 · 사양서 요구 · 라인업 · 장점 · TSP vs UPS · 개별·중앙 보상 · Sag-VIEWER · 글로벌 레퍼런스 · 글로벌 네트워크 · 뒷표지 (2026-09-15 축약판 → 09-17 3쪽 추가. 연혁은 대표이사 TI Malaysia 브리프(2026-06) 기준)
-- 5개국어(한·영·중·일·베) — `i18n/<lang>.json`, 상단 언어 버튼 / `?lang=en` / 자동 감지
+- 5개국어(한·영·중·일·베) — `i18n/<lang>.json`. 언어마다 정적 페이지가 따로 있다: `/`(한), `/en/`, `/zh-cn/`, `/ja/`, `/vi/` (아래 「언어별 회사소개서 페이지」). 상단 언어 버튼은 해당 페이지로 이동, 옛 `/?lang=en` 링크는 `/en/`으로 넘어간다
 - 발표 모드(`p` 키 또는 `?present=1`) — 한 쪽씩 전체화면, ←→ 키·스와이프
 - 이펙트(등장·카운트업·SLD 순간정전 시연) — 상단 버튼으로 끄기, `prefers-reduced-motion` 존중
 - 디자인 컨셉: 「웜 스톤과 아이보리로 구성한 산업 전문서」(Astra 설계, 2026-09)
@@ -18,6 +18,7 @@
 | `i18n.js`, `i18n/*.json` | 다국어 사전·적용기 |
 | `tools/extract_i18n.py` | `index.html` → `i18n/ko.json` 키 추출 |
 | `tools/check_i18n.py` | 4개 언어 누락·잉여·한글 잔존·태그 검사 |
+| `tools/build_home_pages.py` | `index.html` + `i18n/<lang>.json` → `en/` `zh-cn/` `ja/` `vi/` `index.html` 생성, `sitemap.xml` 회사소개서 항목 갱신 |
 | `tools/render_book.py` | 쪽별 PNG 렌더 + 넘침 검사 (`RENDER_BASE=http://127.0.0.1:8765` 로 http 경유 시 다국어) |
 | `images/ci/` | 글로벌 레퍼런스 고객사 CI 106종(반도체·디스플레이·자동차·PCB·화학·2차전지·기타). 기본 `실적 CI.pptx`(2021-09) + 대표이사 Micron 브리프 2026 Ver 2.0E(2026-07)의 최신 10종(tsmc·UMC·Corning·Kia 신CI·HL Mando·Renault Korea·SK on·LG Energy Solution·SAMSUNG SDI·LG Innotek), 모두 `07-영업자료/07.제안자료/대표이사_출장_260609/`. 사내 자료에 로고가 없던 5종은 웹에서 수집 — onsemi(위키미디어 커먼즈 `Onsemi logo 2021.svg`), Nanya(nanya.com), Mosel Vitelic/MVC(moselvitelic.com), KINSUS(kinsus.com.tw), SI-FLEX(siflex.co.kr). 흰 배경 투명화. 미확보: LG-TORAY·Volta·MAX CHIP(사이트 접속 불가) |
 | `images/company/ems_factory.jpg` | 뒷표지(연락처) EMS 공장 외관 사진 — 2026 간결판 회사소개서 2장과 같은 사진. PC는 오른쪽 위 250×274, 휴대폰은 문구 아래 전체 폭 |
@@ -30,13 +31,21 @@
 
 `_build/` 는 렌더 산출물·작업 로그로 git 에 올리지 않는다.
 
+## 언어별 회사소개서 페이지 (261211)
+
+- 원본은 한국어 `index.html` 하나다. `en/index.html`, `zh-cn/index.html`, `ja/index.html`, `vi/index.html`은 생성물이므로 직접 고치지 않는다.
+- `index.html`이나 `i18n/*.json`을 고치면 `python tools/build_home_pages.py`를 다시 실행한다. 사전 문구를 HTML에 미리 넣고(`i18n.js` applyDict와 같은 규칙), `<html lang>`, 자기 canonical, og, JSON-LD WebPage, 5개 언어 + x-default hreflang, 상대 경로(`../`)를 맞춘다. `sitemap.xml`의 회사소개서 5개 항목도 함께 갱신한다.
+- `python tools/build_home_pages.py --check`(그리고 `check_search_content.py`, `tests/test_home_pages.py`)는 생성물이 낡았거나 lang, canonical, 번역 제목, H1, 상호 hreflang이 어긋나면 실패한다.
+- 중국어는 간체 사전만 있어 `/zh-cn/`(hreflang `zh`) 하나다. 번체 영상 페이지의 회사소개서 링크도 `/zh-cn/`으로 간다.
+- 블로그 생성기(`~/apps/wesco-blog/publish/build_blog.py`)도 `sitemap.xml` 첫 항목과 상단 메뉴 홈 링크를 만든다. 그쪽 `SITEMAP_ROOT_ENTRIES`, `topbar()`, `NAV_SCRIPT`도 같은 주소(`/en/` 등)를 써야 한다.
+
 ## 상단 메뉴 정본 (261030)
 
 공용 사이트 서랍과 회사소개서의 다음 단계 카드에서 문의·카탈로그로 이동하면 `s`에 사용한 경로를 남긴다. `launcher_intro`, `launcher_blog`, `launcher_videos`, `launcher_tsp`는 각각 회사소개서·블로그·영상·TSP 페이지의 공통 메뉴 경로이며, 특정 검색엔진이나 개별 영상의 유입을 증명하지 않는다. 그 밖의 호스트는 `site_launcher`로 구분한다. TSP 페이지에 이미 유효한 `s`가 있거나 목적 링크에 명시된 `s`가 있으면 이를 유지한다. 쿠키나 브라우저 기록은 사용하지 않는다. 기존 본문 영상별 문의 코드는 그대로다. `node --test tools/tests/test_launcher_source.cjs`로 실제 사이트 목록의 링크를 검사한다.
 
 | 순서 | 한국어 | English | 주소 |
 |---|---|---|---|
-| 1 | 회사소개서 | Company Profile | `/` |
+| 1 | 회사소개서 | Company Profile | `/` (en `/en/`, cn `/zh-cn/`, jp `/ja/`, vn `/vi/`) |
 | 2 | 기술 자료 | Technical Guides | `/blog/` (en `/blog/en/`) |
 | 3 | 영상 | Videos | `/videos/` |
 | 4 | 문의하기(빨강) | Contact us | `https://tsp.wesco.works/{ko\|en\|cn\|vn}/#contact` (jp는 en) |

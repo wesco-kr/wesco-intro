@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from blog_video_links import BlogVideoConfigError, validate_related_video_html
+from build_home_pages import verify as verify_home_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://intro.wesco.works'
@@ -418,6 +419,11 @@ def main():
             source_values.add(source)
 
     check(transcript_count == 12 and concept_count == 6, 'Expected 12 installation transcripts and six concept summaries')
+
+    # Company profile homes (/, /en/, /zh-cn/, /ja/, /vi/): self canonical, lang, translated title/H1,
+    # reciprocal hreflang in HTML and sitemap, and generated pages up to date with index.html + i18n/.
+    home_problems = verify_home_pages()
+    check(not home_problems, 'Language home pages: ' + '; '.join(home_problems))
 
     print(json.dumps({'status': 'passed', 'checks': checks, 'pages': len(pages),
                       'articles': len(blog_paths) - 2, 'video_sitemap_entries': len(video_entries),

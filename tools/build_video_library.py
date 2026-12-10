@@ -19,7 +19,8 @@ COPY = json.loads((ROOT/'videos/library-copy.json').read_text(encoding='utf-8'))
 LEARNING = json.loads((ROOT/'videos/library-learning.json').read_text(encoding='utf-8'))
 LESSONS = {item['key']: item for item in LEARNING['entries']}
 ORDER = ['ko','en','zh-CN','zh-TW','ja','vi']
-HOME_LANG = {'ko':'ko','en':'en','zh-CN':'cn','zh-TW':'cn','ja':'jp','vi':'vn'}
+# 회사소개서 언어별 정적 페이지(tools/build_home_pages.py). 번체 회사소개서는 없어 간체로
+HOME_PATH = {'ko':'/','en':'/en/','zh-CN':'/zh-cn/','zh-TW':'/zh-cn/','ja':'/ja/','vi':'/vi/'}
 FILMS = ['before-after','singlephase','threephase']
 e = html.escape
 
@@ -44,15 +45,15 @@ NAV = {  # 상단 메뉴 정본(회사소개서 · 기술 자료 · 영상 · �
     'vi':('Hồ sơ công ty','Tài liệu kỹ thuật','Video','Liên hệ')}
 CONTACT_LANG = {'ko':'ko','en':'en','zh-CN':'cn','zh-TW':'cn','ja':'en','vi':'vn'}
 # 첫 화면에서 고른 언어(localStorage)가 있으면 메뉴 링크 4개를 그 언어로 바꾼다(라벨은 페이지 언어 그대로)
-NAV_SCRIPT = ("<script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/?lang='+l;a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\\.wesco\\.works\\/\\w+\\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script>")
+NAV_SCRIPT = ("<script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\\.wesco\\.works\\/\\w+\\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script>")
 
 def header(locale, source='videos'):
     home, blogtext, videos, contact = NAV[locale]
     blog = '/blog/' if locale == 'ko' else '/blog/en/'
-    homelink = f'<a data-home href="/?lang={HOME_LANG[locale]}">{e(home)}</a>'
+    homelink = f'<a data-home href="{HOME_PATH[locale]}">{e(home)}</a>'
     contacturl = f"https://tsp.wesco.works/{CONTACT_LANG[locale]}/?s=nav_{source}#contact"
     script = NAV_SCRIPT
-    return (f'<header class="topbar"><div class="wrap"><a class="brand" href="/?lang={HOME_LANG[locale]}" aria-label="WESCO"><img src="/images/wesco_wordmark.png" width="119" height="22" alt="WESCO"></a>'
+    return (f'<header class="topbar"><div class="wrap"><a class="brand" href="{HOME_PATH[locale]}" aria-label="WESCO"><img src="/images/wesco_wordmark.png" width="119" height="22" alt="WESCO"></a>'
             f'<nav class="topnav">{homelink}<a href="{blog}">{blogtext}</a><a href="/videos/#{locale}">{e(videos)}</a>'
             f'<a class="nav-cta" href="{contacturl}">{e(contact)}</a></nav></div>{script}</header>')
 

@@ -6,19 +6,39 @@
  *   updates that attribute instead of textContent
  * - Persists choice in localStorage
  * - Updates <html lang> + <meta name="description">
+ * - Each language has its own static home (/, /en/, /zh-cn/, /ja/, /vi/) pre-rendered by
+ *   tools/build_home_pages.py; language buttons navigate there (old ?lang=xx links are
+ *   redirected by the small script in index.html <head>).
  */
 (function () {
   const SUPPORTED = ['ko', 'en', 'cn', 'jp', 'vn'];
   const DEFAULT_LANG = 'ko';
   const STORAGE_KEY = 'wesco-intro-lang';
   const dicts = {}; // cache: { ko: {...}, en: {...}, ... }
+  const HOME_DIR = { ko: '', en: 'en/', cn: 'zh-cn/', jp: 'ja/', vn: 'vi/' };
+  // Site root = folder of this script, so dictionaries and homes resolve from / and /en/ alike.
+  const SITE_ROOT = (document.currentScript && document.currentScript.src)
+    ? new URL('./', document.currentScript.src).href : new URL('./', location.href).href;
+
+  // Generated homes embed their dictionary (window.__dict) before this script runs.
+  const embedded = document.documentElement.getAttribute('data-lang');
+  if (embedded && window.__dict) dicts[embedded] = window.__dict;
 
   function getInitialLang() {
-    // Each URL has a stable language; the bare canonical root is Korean.
-    // Language selection stays explicit in the URL (for example ?lang=en).
-    const urlLang = new URLSearchParams(location.search).get('lang');
-    if (urlLang && SUPPORTED.includes(urlLang)) return urlLang;
+    // Each URL has a stable language: generated homes carry <html data-lang>, the root is Korean.
+    const pageLang = document.documentElement.getAttribute('data-lang');
+    if (pageLang && SUPPORTED.includes(pageLang)) return pageLang;
     return DEFAULT_LANG;
+  }
+
+  // Static home of a language, keeping attribution parameters (minus lang) and the slide hash.
+  function homeUrl(lang, currentHref) {
+    const cur = new URL(currentHref);
+    const target = new URL(HOME_DIR[lang], SITE_ROOT);
+    cur.searchParams.delete('lang');
+    target.search = cur.search;
+    target.hash = cur.hash;
+    return target.href;
   }
 
   // 261003: Noto Sans KR 에 없는 간체자·일본 한자는 기기 글꼴(아이폰 PingFang 등)로 대체돼 글자가 커지고
@@ -37,7 +57,7 @@
   async function loadDict(lang) {
     if (dicts[lang]) return dicts[lang];
     try {
-      const res = await fetch(`i18n/${lang}.json?v=${Date.now()}`);
+      const res = await fetch(`${SITE_ROOT}i18n/${lang}.json?v=${Date.now()}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       dicts[lang] = data;
@@ -111,40 +131,16 @@
     document.dispatchEvent(new CustomEvent('wesco:i18n', { detail: { lang } }));
   }
 
-  function syncLanguageUrl(lang) {
-    const url = new URL(location.href);
-    // Keep Korean explicit too: reload/share must not fall back to another language.
-    url.searchParams.set('lang', lang);
-    // Preserve attribution parameters and the current slide in the visible URL.
-    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-    const canonical = 'https://intro.wesco.works/' + (lang === 'ko' ? '' : '?lang=' + lang);
-    const link = document.querySelector('link[rel="canonical"]');
-    if (link) link.setAttribute('href', canonical);
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', canonical);
-    const locales = {ko: 'ko_KR', en: 'en_US', cn: 'zh_CN', jp: 'ja_JP', vn: 'vi_VN'};
-    const locale = document.querySelector('meta[property="og:locale"]');
-    if (locale) locale.setAttribute('content', locales[lang]);
-    document.querySelectorAll('meta[property="og:locale:alternate"]').forEach(el => el.remove());
-    Object.keys(locales).filter(key => key !== lang).forEach(key => {
-      const meta = document.createElement('meta');
-      meta.setAttribute('property', 'og:locale:alternate');
-      meta.setAttribute('content', locales[key]);
-      document.head.appendChild(meta);
-    });
-  }
-
   async function setLang(lang) {
     if (!SUPPORTED.includes(lang)) return;
     const dict = await loadDict(lang);
     if (!dict) return;
     applyDict(dict, lang);
-    syncLanguageUrl(lang);
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
   }
 
   // Expose for buttons / debugging
-  window.WescoI18n = { setLang, getInitialLang, SUPPORTED };
+  window.WescoI18n = { setLang, getInitialLang, homeUrl, SUPPORTED };
 
   // Init on DOM ready
   function init() {
@@ -153,16 +149,17 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const lang = btn.getAttribute('data-lang-btn');
-        setLang(lang);
+        if (!SUPPORTED.includes(lang) || lang === getInitialLang()) return;
+        try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+        location.href = homeUrl(lang, location.href);
       });
     });
 
-    // Apply initial language (ko is the source; only fetch if different)
+    // Page text is pre-rendered; non-ko pages still load their dictionary for script-made labels (window.__dict)
     const initial = getInitialLang();
     if (initial !== 'ko') {
       setLang(initial);
     } else {
-      syncLanguageUrl('ko');
       // Mark KO active
       document.querySelectorAll('[data-lang-btn="ko"]').forEach((b) => b.classList.add('active'));
     }

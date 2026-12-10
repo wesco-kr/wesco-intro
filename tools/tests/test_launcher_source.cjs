@@ -56,3 +56,12 @@ test('only contact destinations change; explicit attribution and query/hash surv
   assert.equal(added.hash,'#catalog');
   assert.equal(new URL(launcher('https://tsp.wesco.works.evil.example/?s=spoof').href(contacts[0].href)).searchParams.get('s'),'site_launcher');
 });
+test('company profile entry opens the static home of the current language',()=>{
+  const intro=sites.groups.flatMap(g=>g.items).find(i=>i.id==='intro');
+  for (const [lang, home] of [['ko','/'],['en','/en/'],['zh','/zh-cn/'],['ja','/ja/'],['vi','/vi/']]) {
+    for (const url of ['https://intro.wesco.works/blog/en/','https://tsp.wesco.works/en/','https://intro.wesco.works'+home]) {
+      assert.equal(launcher(url,lang).href(intro.href),'https://intro.wesco.works'+home);
+    }
+  }
+  assert.equal(launcher('https://intro.wesco.works/','en').href('https://intro.wesco.works/blog/'),'https://intro.wesco.works/blog/');
+});

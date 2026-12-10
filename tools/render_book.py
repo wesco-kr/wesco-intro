@@ -1,6 +1,6 @@
 """사업소개서(index.html) 쪽별 렌더링 — 디자인 검수용.
 사용: python3 tools/render_book.py [출력폴더] [파일=index.html] [언어=ko]
-ko 외 언어는 RENDER_BASE=http://127.0.0.1:8765 (python3 -m http.server) 로 띄워야 사전이 로드된다.
+ko 외 언어는 en/·zh-cn/·ja/·vi/ 의 정적 페이지를 연다(file:// 에서도 번역문이 들어 있다).
 이펙트를 끄고 21쪽을 각각 PNG 로 저장하고, 쪽 안에서 넘치는(overflow) 요소가 있으면 stderr 로 알린다.
 """
 import os, sys
@@ -16,7 +16,9 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=EXE) if EXE else p.chromium.launch()
     pg = b.new_page(viewport={"width": 1400, "height": 900})
     base = os.environ.get("RENDER_BASE")  # 예: http://127.0.0.1:8765 — file:// 에선 fetch(i18n) 가 막혀 ko 만 나온다
-    pg.goto(f"{base}/{src}?lang={lang}" if base else f"file://{os.path.abspath(os.path.join(root, src))}?lang={lang}")
+    if src == "index.html" and lang != "ko":  # 언어별 정적 페이지(tools/build_home_pages.py)
+        src = {"en": "en", "cn": "zh-cn", "jp": "ja", "vn": "vi"}[lang] + "/index.html"
+    pg.goto(f"{base}/{src}" if base else f"file://{os.path.abspath(os.path.join(root, src))}")
     pg.wait_for_timeout(2000)
     if pg.query_selector("#fx"):
         pg.click("#fx"); pg.wait_for_timeout(1000)
