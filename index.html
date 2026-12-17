@@ -568,6 +568,11 @@ html[lang="ko"] .cover h1{font-size:47px}
 .cover .st>span{font-size:10px;letter-spacing:.15em;color:var(--line)}
 .cover .ft{font-size:10px;opacity:1;color:var(--muted)}
 .cover .glow{display:none}
+.cover .catcta{display:inline-block;margin-top:26px;padding:10px 18px;border-radius:2px;background:#E1431B;color:#fff;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s}
+.cover .catcta:hover,.cover .catcta:focus-visible{background:#9C2C10}
+.cover .catcta:active{transform:translateY(1px)}
+body.present .cover .catcta{display:none}
+@media print{.cover .catcta{display:none}}
 /* Contents: two generous, ruled chapter columns. */
 .toc .h{font-size:58px}
 .toc .rule{margin-bottom:20px}
@@ -952,6 +957,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       <div class="eyebrow" style="color:#FBEAE4;margin-top:44px" data-i18n="c.eyebrow">COMPANY PROFILE · 2026</div>
       <h1 data-r style="--d:1" data-i18n="c.h1" data-i18n-html>순간정전보상장치<br><em>TSP®</em></h1>
       <div class="sl" data-r style="--d:2" data-i18n="c.sl">2001년부터 한 분야 — 순간정전 보상장치 TSP®</div>
+      <a class="catcta" data-r style="--d:3" href="https://tsp.wesco.works/ko/?s=intro_catalog#catalog" data-i18n-href="c.catUrl" data-i18n="c.cat">카탈로그 받기 (PDF)</a>
       <div class="stats">
         <div class="st" data-r style="--d:3"><b><span data-count="50000">50,000</span><i>+</i></b><span data-i18n="c.s1">UNITS</span></div>
         <div class="st" data-r style="--d:4"><b><span data-count="900">900</span><i>+</i></b><span data-i18n="c.s2">COMPANIES</span></div>
