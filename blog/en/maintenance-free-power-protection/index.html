@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Battery-Free Voltage Sag Protection: Reading the EDLC Storage Technology and Its Scope</title><meta name="description" content="Battery-free describes a structural difference in the storage element, not an absence of all maintenance. This explains where TSP&#x27;s protection scope ends relative to a battery UPS."><link rel="canonical" href="https://intro.wesco.works/blog/en/maintenance-free-power-protection/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/maintenance-free-power-protection/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/maintenance-free-power-protection/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/maintenance-free-power-protection/"><meta property="og:type" content="article"><meta property="og:title" content="Battery-Free Voltage Sag Protection: Reading the EDLC Storage Technology and Its Scope"><meta property="og:description" content="Battery-free describes a structural difference in the storage element, not an absence of all maintenance. This explains where TSP&#x27;s protection scope ends relative to a battery UPS."><meta property="og:url" content="https://intro.wesco.works/blog/en/maintenance-free-power-protection/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Battery-Free Voltage Sag Protection: Reading the EDLC Storage Technology and Its Scope"><meta name="twitter:description" content="Battery-free describes a structural difference in the storage element, not an absence of all maintenance. This explains where TSP&#x27;s protection scope ends relative to a battery UPS."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Battery-Free Voltage Sag Protection: Reading the EDLC Storage Technology and Its Scope", "description": "Battery-free describes a structural difference in the storage element, not an absence of all maintenance. This explains where TSP's protection scope ends relative to a battery UPS.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "en", "mainEntityOfPage": "https://intro.wesco.works/blog/en/maintenance-free-power-protection/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exactly does 'battery-free' mean for TSP?", "acceptedAnswer": {"@type": "Answer", "text": "It means TSP's energy storage element is an EDLC ultra-capacitor rather than a lead-acid or lithium battery. This describes a structural difference in the component that supplies power during a sag, not a claim about maintenance for every other part of the unit."}}, {"@type": "Question", "name": "Does a 10-year design life mean a 10-year warranty?", "acceptedAnswer": {"@type": "Answer", "text": "Actual warranty terms should be confirmed in the product specification and contract."}}, {"@type": "Question", "name": "Does having a TSP mean a facility no longer needs a UPS?", "acceptedAnswer": {"@type": "Answer", "text": "TSP is a low-voltage (1 kV or below) device that compensates voltage sags for 1-3 seconds, with the exact duration depending on model, capacity and standard or custom configuration. It normally stays in bypass, monitoring the grid, and intervenes only during a sag. Loads that need uninterrupted, continuous supply fall in UPS territory, and TSP does not replace that role."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/en/">Company Profile</a><a href="https://intro.wesco.works/blog/en/">Technical Guides</a><a href="/videos/#en">Videos</a><a class="nav-cta" href="https://tsp.wesco.works/en/?s=nav_blog_en_maintenance-free-power-protection#contact">Contact us</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>Battery-Free Voltage Sag Protection: Reading the EDLC Storage Technology and Its Scope</h1><p class="sub">What EDLC storage changes and doesn&#x27;t</p><div class="post-meta"><span>2026-12-18</span><div class="tags"><span class="tag">battery-free</span><span class="tag">EDLC</span><span class="tag">voltage-sag</span><span class="tag">design-life</span><span class="tag">TSP</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/maintenance-free-power-protection/">한국어</a></div></div></section><article class="post-body"><div class="wrap"><p>Battery-free describes a structural difference in TSP&rsquo;s energy storage element: it is an EDLC ultra-capacitor, not a lead-acid or lithium battery. What this difference removes is one specific maintenance item, periodic replacement of the storage element, and it does not follow that all maintenance disappears or that operating costs fall as a result. The accompanying 10-year figure is a design life. This article separates what these two terms actually establish from what they do not.</p>
+<h2>What &ldquo;battery-free&rdquo; establishes structurally</h2>
+<p>Under normal conditions, grid voltage connects directly to the load and TSP itself only monitors the line (standby/bypass mode). When a voltage sag is detected, the SCR module disconnects the grid at high speed, and the IGBT module converts energy stored in the EDLC ultra-capacitor from DC to AC to supply the load. This switchover, the SCR disconnecting the grid, the transition to EDLC discharge, and the return to standby once the grid recovers, occurs within 2 ms. This is distinct from the compensation time, the duration voltage is actually sustained, which runs 1-3 seconds standard depending on model and capacity. The 100, 150, 200, 230 and 270 kVA range is rated at a standard 3 seconds; the 300 kVA-and-above range can be configured for either 1 or 3 seconds depending on equipment specification; other models are standard 1 second with an available 3-second custom option. These figures are rated against sag depths of up to 100%, meaning a full outage.</p>
+<p>The reason EDLC uses a different storage principle than a battery is covered in <a href="https://intro.wesco.works/blog/supercapacitor-tech-explained/">How does the supercapacitor (EDLC) replace a battery?</a>.</p>
+<h2>What &ldquo;battery-free&rdquo; does not establish</h2>
+<p>What the battery-free structure removes is one specific maintenance item: periodic replacement of the storage element. Whether other components, such as the SCR, IGBT, cooling structure or control electronics, require inspection or servicing is a separate question that depends on each product&rsquo;s own maintenance schedule. The statement &ldquo;there is no battery&rdquo; should not be expanded into &ldquo;no maintenance is needed&rdquo; or &ldquo;operating cost goes down.&rdquo; Cost impact is outside the scope of this article.</p>
+<h2>A 10-year design life</h2>
+<p>TSP&rsquo;s energy storage element carries a 10-year design life. Actual warranty terms and the effect of real operating conditions should be confirmed in the product specification and contract. A total-cost-of-ownership comparison built on this design-life figure against battery-based systems is covered in <a href="https://intro.wesco.works/blog/10-year-maintenance-free/">The 10-year no-replacement calculation</a>.</p>
+<h2>TSP and a battery UPS protect different scope</h2>
+<p>WESCO materials separate loads that need power protection into categories. Loads that cannot tolerate any interruption, such as computer rooms, emergency lighting and communications equipment (Category-1), fall under three-phase battery-based on-line UPS. Loads sensitive to voltage sags, such as monitoring, measurement, control and variable-speed drives (Category-2), fall under TSP. TSP is a low-voltage (1 kV or below) device that normally stays connected to the grid, monitoring only, and intervenes solely during a sag to compensate for 1-3 seconds. Loads that need continuous supply through a longer interruption fall outside TSP&rsquo;s compensation range and require a separate measure such as a UPS. A comparison of the energy-storage and selection criteria for UPS, DVR and TSP is covered in <a href="https://intro.wesco.works/blog/momentary-outage-compensator-guide/">What is a momentary power interruption compensator? Types and selection criteria</a>.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Battery-free describes a structural difference, the storage element is an EDLC, and does not cover the maintenance status of other components.</li>
+<li>EDLC removes one specific maintenance item, periodic battery replacement, not maintenance in general or guaranteed cost savings.</li>
+<li>A 10-year figure is the storage element&rsquo;s design life.</li>
+<li>TSP&rsquo;s transfer/switchover time (within 2 ms) and its compensation time (1-3 seconds, standard/custom by capacity and model) are two different numbers.</li>
+<li>Category-1 loads that require uninterrupted continuous supply fall under UPS, not TSP; exact design life, warranty and compensation conditions should be confirmed in the specific model&rsquo;s product specification.</li>
+</ul><h2>Frequently Asked Questions</h2><dl class="faq"><dt>Q. What exactly does &#x27;battery-free&#x27; mean for TSP?</dt><dd>It means TSP&#x27;s energy storage element is an EDLC ultra-capacitor rather than a lead-acid or lithium battery. This describes a structural difference in the component that supplies power during a sag, not a claim about maintenance for every other part of the unit.</dd><dt>Q. Does a 10-year design life mean a 10-year warranty?</dt><dd>Actual warranty terms should be confirmed in the product specification and contract.</dd><dt>Q. Does having a TSP mean a facility no longer needs a UPS?</dt><dd>TSP is a low-voltage (1 kV or below) device that compensates voltage sags for 1-3 seconds, with the exact duration depending on model, capacity and standard or custom configuration. It normally stays in bypass, monitoring the grid, and intervenes only during a sag. Loads that need uninterrupted, continuous supply fall in UPS territory, and TSP does not replace that role.</dd></dl><div class="cta"><h4>Need protection against voltage sags?</h4><p>WESCO has manufactured battery-free voltage sag protectors (TSP&reg;) for 25 years. We can help you size and deploy the right unit for your line.</p><a class="btn" href="https://tsp.wesco.works/en/?s=blog-maintenance-free-power-protection">Request a quote</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Amaintenance-free-power-protection%5D%20TSP%20inquiry">Email us</a></div><div class="related"><h2>Related posts</h2><a class="rel" href="https://intro.wesco.works/blog/en/supercapacitor-tech-explained/">How Ultracapacitors (EDLC) Replace Batteries in Sag Protection</a><a class="rel" href="https://intro.wesco.works/blog/en/lv-scope-explained/">What LV-Only Means: Where a Voltage Sag Protector Actually Goes</a><a class="rel" href="https://intro.wesco.works/blog/en/10-year-maintenance-free/">The 10-Year No-Replacement Math: How Storage Design Life Changes TCO</a><a class="rel discovery-video" href="/en/videos/tsp-product/">Watch: TSP® Voltage Sag Protector | 3D Product Introduction | WESCO</a><p class="product">TSP® principle and specifications: <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">Battery-free voltage sag protection (TSP®)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>배터리리스 전원 보호란 무엇을 뜻하는가 — EDLC 저장 방식과 보호 범위 읽기</title><meta name="description" content="배터리리스는 저장소자가 EDLC라는 구조적 차이를 가리키며, 유지보수가 전혀 필요 없다는 뜻은 아니다. TSP와 배터리 UPS의 보호 범위 차이를 정리한다."><link rel="canonical" href="https://intro.wesco.works/blog/maintenance-free-power-protection/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/maintenance-free-power-protection/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/maintenance-free-power-protection/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/maintenance-free-power-protection/"><meta property="og:type" content="article"><meta property="og:title" content="배터리리스 전원 보호란 무엇을 뜻하는가 — EDLC 저장 방식과 보호 범위 읽기"><meta property="og:description" content="배터리리스는 저장소자가 EDLC라는 구조적 차이를 가리키며, 유지보수가 전혀 필요 없다는 뜻은 아니다. TSP와 배터리 UPS의 보호 범위 차이를 정리한다."><meta property="og:url" content="https://intro.wesco.works/blog/maintenance-free-power-protection/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="배터리리스 전원 보호란 무엇을 뜻하는가 — EDLC 저장 방식과 보호 범위 읽기"><meta name="twitter:description" content="배터리리스는 저장소자가 EDLC라는 구조적 차이를 가리키며, 유지보수가 전혀 필요 없다는 뜻은 아니다. TSP와 배터리 UPS의 보호 범위 차이를 정리한다."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "배터리리스 전원 보호란 무엇을 뜻하는가 — EDLC 저장 방식과 보호 범위 읽기", "description": "배터리리스는 저장소자가 EDLC라는 구조적 차이를 가리키며, 유지보수가 전혀 필요 없다는 뜻은 아니다. TSP와 배터리 UPS의 보호 범위 차이를 정리한다.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "ko", "mainEntityOfPage": "https://intro.wesco.works/blog/maintenance-free-power-protection/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "배터리리스라는 말은 정확히 무엇을 가리키나?", "acceptedAnswer": {"@type": "Answer", "text": "TSP의 에너지저장부가 납축전지나 리튬배터리가 아니라 EDLC 울트라커패시터라는 뜻이다. 순간전압강하 시 전원을 공급하는 저장소자가 배터리가 아니라는 구조적 차이를 가리키며, 다른 구성품의 유지보수 여부까지 포함하는 표현은 아니다."}}, {"@type": "Question", "name": "10년 설계수명이면 10년간 보증되는 것인가?", "acceptedAnswer": {"@type": "Answer", "text": "10년은 에너지저장부의 설계수명이다. 실제 보증 조건은 제품 사양서와 계약서에서 별도로 확인해야 한다."}}, {"@type": "Question", "name": "TSP가 있으면 UPS 없이도 모든 정전에 대응할 수 있나?", "acceptedAnswer": {"@type": "Answer", "text": "TSP는 저압(1kV 이하) 전용으로 순간전압강하를 1~3초(모델과 용량에 따라 표준·특주 조건이 다름) 동안 보상하는 장치다. 평상시에는 계통 전압이 부하에 직결되고 TSP는 감시만 하다가 전압강하 시에만 개입한다. 전원이 끊기지 않고 지속 공급되어야 하는 부하는 UPS 영역이며, TSP가 이를 대신하지 않는다."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/">회사소개서</a><a href="https://intro.wesco.works/blog/">기술 자료</a><a href="/videos/#ko">영상</a><a class="nav-cta" href="https://tsp.wesco.works/ko/?s=nav_blog_maintenance-free-power-protection#contact">문의하기</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>배터리리스 전원 보호란 무엇을 뜻하는가 — EDLC 저장 방식과 보호 범위 읽기</h1><p class="sub">EDLC 저장부가 바꾸는 것과 바꾸지 않는 것</p><div class="post-meta"><span>2026-12-18</span><div class="tags"><span class="tag">배터리리스</span><span class="tag">EDLC</span><span class="tag">순간전압강하</span><span class="tag">설계수명</span><span class="tag">유지보수</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/en/maintenance-free-power-protection/">English</a></div></div></section><article class="post-body"><div class="wrap"><p>배터리리스(battery-free)는 TSP의 에너지저장부가 납축전지나 리튬배터리가 아니라 EDLC 울트라커패시터라는 구조적 차이를 가리키는 말이다. 이 차이가 없애는 것은 저장소자를 주기적으로 교체해야 하는 특정 유지보수 항목이며, 유지보수 전체가 사라진다거나 운영비가 줄어든다는 결론으로 바로 이어지지는 않는다. 함께 따라붙는 10년이라는 숫자도 설계수명이다. 이 글은 이 두 표현이 실제로 가리키는 범위와, 거기서 더 나아가면 안 되는 지점을 정리한다.</p>
+<h2>&ldquo;배터리리스&rdquo;가 구조적으로 뜻하는 것</h2>
+<p>TSP는 평상시 계통 전압이 부하에 직결된 상태로 운전되며, TSP 자체는 감시만 한다(오프라인 대기). 순간전압강하가 감지되면 SCR 모듈이 고속으로 계통을 분리하고, IGBT 모듈이 EDLC 울트라커패시터에 저장된 에너지를 DC에서 AC로 변환해 부하에 공급한다. 이 전환 과정, 즉 SCR이 계통을 끊고 EDLC 방전으로 넘어갔다가 복전 후 다시 대기 상태로 돌아오는 절체 시간은 2ms 이내다. 이와 구분되는 것이 실제로 전압을 유지해 주는 보상 시간으로, 용량과 모델에 따라 표준 1~3초로 나뉜다. 100·150·200·230·270kVA 구간은 표준 3초이고, 300kVA 이상 대용량은 장비 사양에 따라 1초 또는 3초 모두 가능하며, 그 외 모델은 표준 1초에 특주로 3초까지 구성할 수 있다. 이 수치들은 전압강하가 최대 100%(즉 완전한 정전까지)까지 발생한 경우를 기준으로 한다.</p>
+<p>EDLC가 배터리와 다른 저장 원리를 쓰는 이유는 <a href="https://intro.wesco.works/blog/supercapacitor-tech-explained/">울트라커패시터(EDLC)는 어떻게 배터리를 대신하는가</a>에서 다뤘다.</p>
+<h2>&ldquo;배터리리스&rdquo;가 뜻하지 않는 것</h2>
+<p>배터리리스 구조가 없애는 것은 저장소자를 주기적으로 교체해야 하는 특정 항목이다. SCR, IGBT, 냉각 구조, 제어부 등 다른 구성요소에 점검이나 정비가 필요한지는 이 특징과 별개이며, 제품별 유지관리 기준에서 확인해야 할 사항이다. &ldquo;배터리가 없다&rdquo;는 설명을 &ldquo;유지보수가 전혀 필요 없다&rdquo;거나 &ldquo;운영비가 줄어든다&rdquo;로 확대해 받아들이면 안 된다. 비용에 미치는 영향은 이 글의 범위가 아니다.</p>
+<h2>10년은 설계수명이다</h2>
+<p>TSP 에너지저장부의 설계수명은 10년으로 제시된다. 실제 보증 조건과 운전 조건에 따른 차이는 제품 사양서와 계약 조건에서 확인해야 한다. 이 수명 값을 TCO(총소유비용) 관점에서 배터리 방식과 비교한 내용은 <a href="https://intro.wesco.works/blog/10-year-maintenance-free/">10년 무교체의 계산</a>에서 다뤘다.</p>
+<h2>TSP와 배터리 UPS, 보호 범위가 다르다</h2>
+<p>WESCO 자료는 전원 보호가 필요한 부하를 등급으로 나눠 설명한다. 컴퓨터실, 비상조명, 통신설비처럼 전원이 끊기면 안 되는 부하(Category-1)는 3상 배터리 기반 On-Line UPS 영역이고, 계측·제어·가변속 구동장치처럼 순간전압강하에 민감한 부하(Category-2)는 TSP 영역이다. TSP는 저압(1kV 이하) 전용으로, 평상시 계통에 직결된 상태로 감시만 하다가 순간전압강하 시에만 개입해 1~3초 수준으로 보상한다. 전원이 그보다 길게 끊기면서 지속적인 공급이 필요한 부하는 TSP의 보상 범위를 벗어나며, 이런 부하에는 UPS와 같은 별도 대책이 필요하다. UPS·DVR·TSP의 에너지 저장 방식과 선택 기준을 비교한 내용은 <a href="https://intro.wesco.works/blog/momentary-outage-compensator-guide/">순간정전보상장치란? 종류와 선택 기준</a>에서 다룬다.</p>
+<h2>정리</h2>
+<ul>
+<li>배터리리스는 저장소자가 EDLC라는 구조적 차이를 가리키며, 다른 구성요소의 유지보수 여부를 포함하지 않는다.</li>
+<li>EDLC는 주기적 배터리 교체라는 특정 유지보수 항목을 없애는 것이지, 유지보수 전체나 운영비 절감을 보장하지 않는다.</li>
+<li>10년은 에너지저장부의 설계수명이다.</li>
+<li>TSP의 절체 시간(2ms 이내)과 보상 시간(1~3초, 용량·모델별 표준/특주 구성)은 서로 다른 수치다.</li>
+<li>지속적인 전원 공급이 필요한 Category-1 부하는 TSP가 아닌 UPS 영역이며, 정확한 수명·보증·보상 조건은 해당 모델의 제품 사양서에서 확인해야 한다.</li>
+</ul><h2>자주 묻는 질문 (FAQ)</h2><dl class="faq"><dt>Q. 배터리리스라는 말은 정확히 무엇을 가리키나?</dt><dd>TSP의 에너지저장부가 납축전지나 리튬배터리가 아니라 EDLC 울트라커패시터라는 뜻이다. 순간전압강하 시 전원을 공급하는 저장소자가 배터리가 아니라는 구조적 차이를 가리키며, 다른 구성품의 유지보수 여부까지 포함하는 표현은 아니다.</dd><dt>Q. 10년 설계수명이면 10년간 보증되는 것인가?</dt><dd>10년은 에너지저장부의 설계수명이다. 실제 보증 조건은 제품 사양서와 계약서에서 별도로 확인해야 한다.</dd><dt>Q. TSP가 있으면 UPS 없이도 모든 정전에 대응할 수 있나?</dt><dd>TSP는 저압(1kV 이하) 전용으로 순간전압강하를 1~3초(모델과 용량에 따라 표준·특주 조건이 다름) 동안 보상하는 장치다. 평상시에는 계통 전압이 부하에 직결되고 TSP는 감시만 하다가 전압강하 시에만 개입한다. 전원이 끊기지 않고 지속 공급되어야 하는 부하는 UPS 영역이며, TSP가 이를 대신하지 않는다.</dd></dl><div class="cta"><h4>순간전압강하 대응이 필요하신가요?</h4><p>WESCO는 25년간 전력 품질 분야에서 순간전압보상장치(TSP)를 제조해 왔습니다. 라인 환경에 맞는 용량 선정과 도입을 상담해 드립니다.</p><a class="btn" href="https://tsp.wesco.works/ko/?s=blog-maintenance-free-power-protection">도입 문의하기</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Amaintenance-free-power-protection%5D%20TSP%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">메일로 문의</a></div><div class="related"><h2>관련 글</h2><a class="rel" href="https://intro.wesco.works/blog/10-year-maintenance-free/">10년 무교체의 계산 — 에너지저장부 설계수명이 TCO를 바꾼다</a><a class="rel" href="https://intro.wesco.works/blog/supercapacitor-tech-explained/">울트라커패시터(EDLC)는 어떻게 배터리를 대신하는가</a><a class="rel" href="https://intro.wesco.works/blog/ups-vs-outage-compensator/">순간정전 UPS 차이: 배터리 방식과 순간전압강하 보상장치의 역할 분담</a><a class="rel discovery-video" href="/videos/tsp-product/">영상으로 확인: 순간정전보상장치 TSP® 제품소개 | 3D 애니메이션 | WESCO 웨스코</a><p class="product product-ko"><a href="https://intro.wesco.works/?lang=ko#p9">TSP 제품 라인업 보기 (한국어)</a></p><p class="product">TSP® 제품 원리와 사양은 <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">배터리 없는 순간전압강하 보상장치 TSP® 상세 보기 (영문)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>
