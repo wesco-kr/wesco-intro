@@ -24,6 +24,7 @@ class HomePagesTest(unittest.TestCase):
             tmp = Path(tmp)
             shutil.copy(homes.ROOT / 'index.html', tmp)
             shutil.copy(homes.ROOT / 'sitemap.xml', tmp)
+            shutil.copy(homes.ROOT / 'sitemap-naver.xml', tmp)
             shutil.copytree(homes.ROOT / 'i18n', tmp / 'i18n')
             for folder in ('en', 'zh-cn', 'ja', 'vi'):
                 (tmp / folder).mkdir()

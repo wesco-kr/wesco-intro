@@ -15,3 +15,4 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://intro.wesco.works/sitemap.xml
+Sitemap: https://intro.wesco.works/sitemap-naver.xml

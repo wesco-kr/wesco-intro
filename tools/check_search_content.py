@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from blog_video_links import BlogVideoConfigError, validate_related_video_html
 from build_home_pages import verify as verify_home_pages
+from build_naver_sitemap import verify as verify_naver_sitemap, write as write_naver_sitemap
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://intro.wesco.works'
@@ -120,6 +121,9 @@ def main():
             check(bool(record['changes']), f'Empty reviewed change list: {rel}')
             reviewed[rel] = record
 
+    # sitemap-naver.xml is derived from sitemap.xml; refresh it first so a sitemap update
+    # that came from another writer is picked up, then verify the result below.
+    write_naver_sitemap(ROOT)
     learning = json.loads(text(ROOT / 'videos/library-learning.json'))
     lessons = {item['key']: item for item in learning['entries']}
     check(len(learning['entries']) == len(lessons) == 18, 'Expected 18 distinct video lessons')
@@ -144,6 +148,8 @@ def main():
     check(len(entries) == len(sitemap.findall('s:url', NS)), 'Duplicate sitemap URL')
     for url in entries:
         check(local_target(url).is_file(), f'Missing sitemap target: {url}')
+    naver_problems = verify_naver_sitemap(ROOT)
+    check(not naver_problems, 'sitemap-naver.xml: ' + '; '.join(naver_problems))
 
     blog_paths = sorted((ROOT / 'blog').glob('**/index.html'))
     watch_paths = sorted(path for prefix in LOCALE_PREFIXES.values()

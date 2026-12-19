@@ -18,7 +18,8 @@
 | `i18n.js`, `i18n/*.json` | 다국어 사전·적용기 |
 | `tools/extract_i18n.py` | `index.html` → `i18n/ko.json` 키 추출 |
 | `tools/check_i18n.py` | 4개 언어 누락·잉여·한글 잔존·태그 검사 |
-| `tools/build_home_pages.py` | `index.html` + `i18n/<lang>.json` → `en/` `zh-cn/` `ja/` `vi/` `index.html` 생성, `sitemap.xml` 회사소개서 항목 갱신 |
+| `tools/build_home_pages.py` | `index.html` + `i18n/<lang>.json` → `en/` `zh-cn/` `ja/` `vi/` `index.html` 생성, `sitemap.xml` 회사소개서 항목과 `sitemap-naver.xml` 갱신 |
+| `tools/build_naver_sitemap.py` | `sitemap.xml` → `sitemap-naver.xml`(네이버 서치어드바이저용 표준 Sitemap 0.9: `<loc>` `<lastmod>` `<changefreq>` `<priority>`만, 같은 URL 수·순서). `build_home_pages.py`·`build_video_library.py`가 함께 실행하고 `check_search_content.py`가 검증 |
 | `tools/render_book.py` | 쪽별 PNG 렌더 + 넘침 검사 (`RENDER_BASE=http://127.0.0.1:8765` 로 http 경유 시 다국어) |
 | `images/ci/` | 글로벌 레퍼런스 고객사 CI 106종(반도체·디스플레이·자동차·PCB·화학·2차전지·기타). 기본 `실적 CI.pptx`(2021-09) + 대표이사 Micron 브리프 2026 Ver 2.0E(2026-07)의 최신 10종(tsmc·UMC·Corning·Kia 신CI·HL Mando·Renault Korea·SK on·LG Energy Solution·SAMSUNG SDI·LG Innotek), 모두 `07-영업자료/07.제안자료/대표이사_출장_260609/`. 사내 자료에 로고가 없던 5종은 웹에서 수집 — onsemi(위키미디어 커먼즈 `Onsemi logo 2021.svg`), Nanya(nanya.com), Mosel Vitelic/MVC(moselvitelic.com), KINSUS(kinsus.com.tw), SI-FLEX(siflex.co.kr). 흰 배경 투명화. 미확보: LG-TORAY·Volta·MAX CHIP(사이트 접속 불가) |
 | `images/company/ems_factory.jpg` | 뒷표지(연락처) EMS 공장 외관 사진 — 2026 간결판 회사소개서 2장과 같은 사진. PC는 오른쪽 위 250×274, 휴대폰은 문구 아래 전체 폭 |
@@ -34,7 +35,8 @@
 ## 언어별 회사소개서 페이지 (261211)
 
 - 원본은 한국어 `index.html` 하나다. `en/index.html`, `zh-cn/index.html`, `ja/index.html`, `vi/index.html`은 생성물이므로 직접 고치지 않는다.
-- `index.html`이나 `i18n/*.json`을 고치면 `python tools/build_home_pages.py`를 다시 실행한다. 사전 문구를 HTML에 미리 넣고(`i18n.js` applyDict와 같은 규칙), `<html lang>`, 자기 canonical, og, JSON-LD WebPage, 5개 언어 + x-default hreflang, 상대 경로(`../`)를 맞춘다. `sitemap.xml`의 회사소개서 5개 항목도 함께 갱신한다.
+- `index.html`이나 `i18n/*.json`을 고치면 `python tools/build_home_pages.py`를 다시 실행한다. 사전 문구를 HTML에 미리 넣고(`i18n.js` applyDict와 같은 규칙), `<html lang>`, 자기 canonical, og, JSON-LD WebPage, 5개 언어 + x-default hreflang, 상대 경로(`../`)를 맞춘다. `sitemap.xml`의 회사소개서 5개 항목과 `sitemap-naver.xml`도 함께 갱신한다.
+- `sitemap-naver.xml`은 `sitemap.xml`에서 파생되는 파일이다. 네이버 서치어드바이저가 구글용 확장 태그(`<video:video>`, `<xhtml:link>`)를 거부해 별도 파일로 두며, 직접 고치지 말고 `sitemap.xml`을 갱신한 뒤 `python tools/build_naver_sitemap.py`(또는 `--check`)를 실행한다. `tools/build_home_pages.py`와 `tools/build_video_library.py`는 `sitemap.xml`을 쓸 때 이 파일도 다시 쓰고, `tools/check_search_content.py`는 검사 전에 최신화한 뒤 표준 태그만 있는지 확인한다. 다른 곳(블로그 자동발행 등)이 `sitemap.xml`을 바꿀 때도 커밋 전에 `python tools/build_naver_sitemap.py`를 실행하거나 `check_search_content.py`를 돌리면 함께 갱신된다. `robots.txt`에는 `sitemap.xml`과 `sitemap-naver.xml` 두 줄이 모두 등록돼 있다.
 - `python tools/build_home_pages.py --check`(그리고 `check_search_content.py`, `tests/test_home_pages.py`)는 생성물이 낡았거나 lang, canonical, 번역 제목, H1, 상호 hreflang이 어긋나면 실패한다.
 - 중국어는 간체 사전만 있어 `/zh-cn/`(hreflang `zh`) 하나다. 번체 영상 페이지의 회사소개서 링크도 `/zh-cn/`으로 간다.
 - 블로그 생성기(`~/apps/wesco-blog/publish/build_blog.py`)도 `sitemap.xml` 첫 항목과 상단 메뉴 홈 링크를 만든다. 그쪽 `SITEMAP_ROOT_ENTRIES`, `topbar()`, `NAV_SCRIPT`도 같은 주소(`/en/` 등)를 써야 한다.
@@ -57,7 +59,7 @@
 - `blog/`는 외부 피드가 아닌 정적 HTML이다. 한국어·영어 목록에서 기초, 반도체·디스플레이, 일반 제조업 자료로 이동하며 각 글의 관련 영상과 영상 페이지의 관련 기술 자료를 서로 연결한다.
 - 블로그 공통 탐색 스타일은 `blog/discovery.css`에 있다. 외부 도구로 글을 다시 생성할 때 이 스타일, 영상 메뉴, 관련 영상 링크를 유지한다.
 - 블로그의 보조 영상은 iframe으로 유지한다. 검증된 `VideoObject`는 `videos/`와 `en/videos/`의 개별 시청 페이지에 두며, `sitemap.xml`의 영상 제목·설명·썸네일·게시일·재생시간·플레이어 URL은 해당 페이지와 일치시킨다. YouTube 시청 페이지 URL을 실제 영상 파일의 `contentUrl`로 사용하지 않는다.
-- `python tools/check_search_content.py`로 내부 링크, canonical, 영상 사이트맵 및 언어별 연결을 검사한다. 배포 전 `--base origin/main`을 붙이면 기존 글 본문·Article/FAQ·iframe·문의 추적 링크가 보존됐는지도 검사한다.
+- `python tools/check_search_content.py`로 내부 링크, canonical, 영상 사이트맵, `sitemap-naver.xml` 및 언어별 연결을 검사한다. 배포 전 `--base origin/main`을 붙이면 기존 글 본문·Article/FAQ·iframe·문의 추적 링크가 보존됐는지도 검사한다.
 - 탐색 링크 변경만으로 글의 최초 발행일을 새 날짜로 바꾸지 않는다. 검색 노출·색인 여부는 배포 여부와 구분해 Search Console에서 확인한다.
 
 ### 자동 블로그 발행과 영상 추천의 공통 기준
@@ -72,7 +74,7 @@
 
 - `/videos/`에서 적용 전후·단상 설치·삼상 설치 공개 영상 18편을 6개 언어로 선택한다. 기존 제품·데모·회사소개 시청 페이지 6개는 유지한다.
 - 공개 영상 정보는 `videos/library.json`, 번역된 화면 문구는 `videos/library-copy.json`, 승인된 썸네일은 `videos/thumbnails/`에 있다. 로컬 검토본과 공개본이 다른 경우 반드시 공개 영상의 메타데이터를 사용한다.
-- `python tools/build_video_library.py`로 목록, 개별 시청 페이지, 관련 블로그 영상 링크, 영상 사이트맵을 다시 만든다. `python tools/check_search_content.py --base origin/main`으로 검증한다.
+- `python tools/build_video_library.py`로 목록, 개별 시청 페이지, 관련 블로그 영상 링크, 영상 사이트맵(`sitemap.xml`·`sitemap-naver.xml`)을 다시 만든다. `python tools/check_search_content.py --base origin/main`으로 검증한다.
 - 언어 필터 없이도 정적 HTML에 모든 영상 링크가 남는다. 각 시청 페이지의 상담·카탈로그 링크는 기존 `tsp.wesco.works` 경로와 영상별 `s` 값을 사용한다. 번체·일본어 페이지는 문의창의 지원 언어를 명시한다.
 - `videos/library-learning.json`은 18편의 언어별 학습 요약과, 공개된 설치 영상 12편의 확정 자막 기반 대본·시간별 목차를 담는다. 소개 영상 6편은 개념 설명만 제공하며 새 발화 대본을 만들지 않는다. 언어별 최종 편집본의 자막·챕터를 사용하고, 다른 언어의 시간을 그대로 복사하지 않는다.
 - 대본은 자바스크립트 없이도 HTML에 포함된다. 시간 링크는 해당 시청 페이지의 `?t=초#player`로 이동하고 `videos/watch.js`가 같은 영상의 시작 위치를 설정한다. 구조화된 `Clip`은 화면에 표시되는 검증된 목차와 같은 제목·시작 시각을 사용한다.

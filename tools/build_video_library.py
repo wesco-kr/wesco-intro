@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from blog_video_links import BlogVideoConfigError, get_related_video
+from build_naver_sitemap import naver_sitemap_text
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://intro.wesco.works'
@@ -210,6 +211,7 @@ def update_sitemap():
     source=re.sub(r'\s*</urlset>\s*$', '\n'+'\n'.join(blocks)+'\n</urlset>\n', source)
     ET.fromstring(source)
     p.write_text(source,encoding='utf-8')
+    (ROOT/'sitemap-naver.xml').write_text(naver_sitemap_text(source),encoding='utf-8')
 
 if __name__=='__main__':
     for item in ENTRIES: render_watch(item)

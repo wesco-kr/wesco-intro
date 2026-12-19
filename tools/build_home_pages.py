@@ -17,6 +17,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+from build_naver_sitemap import naver_sitemap_text
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://intro.wesco.works'
 # dictionary code -> (directory, html lang / hreflang, og:locale)
@@ -251,7 +253,9 @@ def outputs():
     src = (ROOT / 'index.html').read_text(encoding='utf-8')
     files = {ROOT / LANGS[c][0] / 'index.html': render(c, src) for c in LANGS if c != 'ko'}
     sm = ROOT / 'sitemap.xml'
-    files[sm] = sitemap_text(sm.read_text(encoding='utf-8'))
+    sm_text = sitemap_text(sm.read_text(encoding='utf-8'))
+    files[sm] = sm_text
+    files[ROOT / 'sitemap-naver.xml'] = naver_sitemap_text(sm_text)
     return files
 
 
