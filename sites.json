@@ -142,18 +142,18 @@
           "id": "catalog",
           "href": "https://tsp.wesco.works/{tsp}/#catalog",
           "title": {
-            "ko": "카탈로그 받기",
-            "en": "Get the Catalog",
-            "cn": "获取产品目录",
-            "jp": "カタログ入手",
-            "vn": "Nhận catalog"
+            "ko": "카탈로그 요청",
+            "en": "Request the Catalog",
+            "cn": "索取产品目录",
+            "jp": "カタログ請求",
+            "vn": "Yêu cầu catalog"
           },
           "desc": {
-            "ko": "TSP 카탈로그 PDF",
-            "en": "TSP catalog PDF",
-            "cn": "TSP 产品目录 PDF",
-            "jp": "TSP カタログ PDF",
-            "vn": "Catalog TSP (PDF)"
+            "ko": "확인 후 이메일로 발송",
+            "en": "Sent by email after review",
+            "cn": "确认后通过邮件发送",
+            "jp": "確認後メールで送付",
+            "vn": "Gửi qua email sau khi xác nhận"
           }
         }
       ]

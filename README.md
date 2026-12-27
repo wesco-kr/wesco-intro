@@ -5,7 +5,7 @@
 **Live**: https://intro.wesco.works/
 
 ## 구성
-- 14쪽 고정 판형(1120×720) — 표지 · 회사 소개 · 연혁 · 용도 · 사고 손실 · 사양서 요구 · 라인업 · 장점 · TSP vs UPS · 개별·중앙 보상 · Sag-VIEWER · 글로벌 레퍼런스 · 글로벌 네트워크 · 뒷표지 (2026-09-15 축약판 → 09-17 3쪽 추가. 연혁은 대표이사 TI Malaysia 브리프(2026-06) 기준)
+- 14쪽 고정 판형(1120×720) — 표지 · 회사 소개 · 연혁 · 용도 · 사고 손실 · 사양서 요구 · 라인업 · 장점 · TSP vs UPS · 적용 방식(개별, 그룹, 중앙보상) · Sag-VIEWER · 글로벌 레퍼런스 · 글로벌 네트워크 · 뒷표지 (2026-09-15 축약판 → 09-17 3쪽 추가. 연혁은 대표이사 TI Malaysia 브리프(2026-06) 기준)
 - 5개국어(한·영·중·일·베) — `i18n/<lang>.json`. 언어마다 정적 페이지가 따로 있다: `/`(한), `/en/`, `/zh-cn/`, `/ja/`, `/vi/` (아래 「언어별 회사소개서 페이지」). 상단 언어 버튼은 해당 페이지로 이동, 옛 `/?lang=en` 링크는 `/en/`으로 넘어간다
 - 발표 모드(`p` 키 또는 `?present=1`) — 한 쪽씩 전체화면, ←→ 키·스와이프
 - 이펙트(등장·카운트업·SLD 순간정전 시연) — 상단 버튼으로 끄기, `prefers-reduced-motion` 존중
@@ -21,9 +21,9 @@
 | `tools/build_home_pages.py` | `index.html` + `i18n/<lang>.json` → `en/` `zh-cn/` `ja/` `vi/` `index.html` 생성, `sitemap.xml` 회사소개서 항목과 `sitemap-naver.xml` 갱신 |
 | `tools/build_naver_sitemap.py` | `sitemap.xml` → `sitemap-naver.xml`(네이버 서치어드바이저용 표준 Sitemap 0.9: `<loc>` `<lastmod>` `<changefreq>` `<priority>`만, 같은 URL 수·순서). `build_home_pages.py`·`build_video_library.py`가 함께 실행하고 `check_search_content.py`가 검증 |
 | `tools/render_book.py` | 쪽별 PNG 렌더 + 넘침 검사 (`RENDER_BASE=http://127.0.0.1:8765` 로 http 경유 시 다국어) |
-| `images/ci/` | 글로벌 레퍼런스 고객사 CI 106종(반도체·디스플레이·자동차·PCB·화학·2차전지·기타). 기본 `실적 CI.pptx`(2021-09) + 대표이사 Micron 브리프 2026 Ver 2.0E(2026-07)의 최신 10종(tsmc·UMC·Corning·Kia 신CI·HL Mando·Renault Korea·SK on·LG Energy Solution·SAMSUNG SDI·LG Innotek), 모두 `07-영업자료/07.제안자료/대표이사_출장_260609/`. 사내 자료에 로고가 없던 5종은 웹에서 수집 — onsemi(위키미디어 커먼즈 `Onsemi logo 2021.svg`), Nanya(nanya.com), Mosel Vitelic/MVC(moselvitelic.com), KINSUS(kinsus.com.tw), SI-FLEX(siflex.co.kr). 흰 배경 투명화. 미확보: LG-TORAY·Volta·MAX CHIP(사이트 접속 불가) |
+| `images/ci/` | 글로벌 레퍼런스 고객사 CI 106종(반도체·디스플레이·자동차·PCB·화학·2차전지·기타). 기본 `실적 CI.pptx`(2021-09) + 대표이사 Micron 브리프 2026 Ver 2.0E(2026-07)의 최신 10종(tsmc·UMC·Corning·Kia 신CI·HL Mando·Renault Korea·SK on·LG Energy Solution·SAMSUNG SDI·LG Innotek), 모두 `13.영업자료/제안자료/대표이사_출장_260609/`. 사내 자료에 로고가 없던 5종은 웹에서 수집 — onsemi(위키미디어 커먼즈 `Onsemi logo 2021.svg`), Nanya(nanya.com), Mosel Vitelic/MVC(moselvitelic.com), KINSUS(kinsus.com.tw), SI-FLEX(siflex.co.kr). 흰 배경 투명화. 미확보: LG-TORAY·Volta·MAX CHIP(사이트 접속 불가) |
 | `images/company/ems_factory.jpg` | 뒷표지(연락처) EMS 공장 외관 사진 — 2026 간결판 회사소개서 2장과 같은 사진. PC는 오른쪽 위 250×274, 휴대폰은 문구 아래 전체 폭 |
-| `images/proof/install_semi_2026.jpg` | 회사소개(p2) 현장 사진 — 원본 `07-영업자료/02.사진/00.설치사진/3상/WD-2026-CIP-50K.jpg`(2026 설치, 150kVA). 구 `install_semi.jpg`(2010년대)는 구 시안 `all-new-intro.html`(261030 `_build/`로 이동)만 참조 |
+| `images/proof/install_semi_2026.jpg` | 회사소개(p2) 현장 사진 — 원본 `13.영업자료/사진/설치사진/3상/WD-2026-CIP-50K.jpg`(2026 설치, 150kVA). 구 `install_semi.jpg`(2010년대)는 구 시안 `all-new-intro.html`(261030 `_build/`로 이동)만 참조 |
 | `images/og-image.jpg` | 링크 미리보기(카카오톡·메신저·SNS) 이미지 1200×630 — 워드마크 + TSP 라인업(`product/lineup_wide.png`) + 핵심 수치. 생성 `tools/make_og.py`(Pillow, 나눔스퀘어) |
 | `images/world-map.png` | 글로벌 네트워크 지도 밑그림 — 본사→대리점 연결선·라벨은 `index.html` 안 SVG 오버레이(픽셀 실측 좌표) |
 | `blog/` | 기술 자료 글 (별도 유지, 생성기 `~/apps/wesco-blog/publish/build_blog.py`) |
@@ -82,7 +82,7 @@
 
 ## 데이터 출처
 WESCO-사업소개서-2025-Ver3.5 · 검증 수치만 사용(50,000+ Units · 900+ Companies · 15+ Countries · 2001년 설립)
-글로벌 네트워크 거점은 `07-영업자료/13.대리점 관리/WESCO-대리점 LIST-V3.0.xlsx` 기준 — 대외 페이지에는 국가·도시만 표기하고 대리점 회사명은 넣지 않는다.
+글로벌 네트워크 거점은 `13.영업자료/대리점 관리/WESCO-대리점 LIST-V3.0.xlsx` 기준 — 대외 페이지에는 국가·도시만 표기하고 대리점 회사명은 넣지 않는다.
 
 ## Contact
 - 영업: sh.han@wesco.co.kr
