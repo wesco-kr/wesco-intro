@@ -1516,7 +1516,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 <div class="pnav" id="pnav"><button type="button" id="pprev" aria-label="prev">‹</button><span id="ppg">1 / 13</span><button type="button" id="pnext" aria-label="next">›</button><button type="button" id="pexit" aria-label="exit">ESC</button></div>
 
 
-<script src="launcher.js?v=3" data-mount="#sites-mount"></script>
+<script src="launcher.js?v=4" data-mount="#sites-mount"></script>
 <script>
 (function(){
   var pages=[].slice.call(document.querySelectorAll('.page'));
@@ -1697,5 +1697,10 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 })();
 </script>
 <script src="i18n.js?v=3"></script>
+<script>/* entry tag: a valid ?s= the visitor arrived with (QR, newsletter) replaces the button labels on inquiry/catalogue links */
+(function(){var s=new URLSearchParams(location.search).get('s')||'';if(!/^[a-z0-9_-]{1,40}$/i.test(s))return;
+function keep(){document.querySelectorAll('a[href^="https://tsp.wesco.works/"]').forEach(function(a){var u;try{u=new URL(a.getAttribute('href'))}catch(e){return}
+if(u.origin!=='https://tsp.wesco.works'||!/^\/(ko|en|cn|vn)\/$/.test(u.pathname))return;u.searchParams.set('s',s);a.setAttribute('href',u.href)})}
+keep();document.addEventListener('wesco:i18n',keep)})();</script>
 </body>
 </html>
