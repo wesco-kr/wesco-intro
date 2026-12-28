@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Industrial Robots and Voltage Sags: Stopping and Restarting Are Different Problems</title><meta name="description" content="Recovery time is a separate question from the sag itself."><link rel="canonical" href="https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/"><meta property="og:type" content="article"><meta property="og:title" content="Industrial Robots and Voltage Sags: Stopping and Restarting Are Different Problems"><meta property="og:description" content="Recovery time is a separate question from the sag itself."><meta property="og:url" content="https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Industrial Robots and Voltage Sags: Stopping and Restarting Are Different Problems"><meta name="twitter:description" content="Recovery time is a separate question from the sag itself."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Industrial Robots and Voltage Sags: Stopping and Restarting Are Different Problems", "description": "Recovery time is a separate question from the sag itself.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "mainEntityOfPage": "https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do robot cells trip before other factory equipment during a voltage sag?", "acceptedAnswer": {"@type": "Answer", "text": "Inverters and servos trip within about 0.01 seconds at roughly 10-20% sag depth, and PLCs trip within 0.01-0.05 seconds at roughly 20-30% depth."}}, {"@type": "Question", "name": "Why does a robot cell stay down so long after a voltage sag?", "acceptedAnswer": {"@type": "Answer", "text": "Recovery time depends on that cell's own stop and restart conditions, not on the duration of the sag event. It has to be checked against the equipment's manual and trip records; this evidence cannot generalize a specific cell's recovery duration."}}, {"@type": "Question", "name": "Does installing a TSP shorten a robot cell's recovery time?", "acceptedAnswer": {"@type": "Answer", "text": "TSP compensates a voltage sag before it trips the servo or PLC. It is not a device that directly shortens the procedure or time a cell needs to return to a runnable state once it has already stopped."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/en/">Company Profile</a><a href="https://intro.wesco.works/blog/en/">Technical Guides</a><a href="/videos/#en">Videos</a><a class="nav-cta" href="https://tsp.wesco.works/en/?s=nav_blog_en_industrial-robot-voltage-sag#contact">Contact us</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>Industrial Robots and Voltage Sags: Stopping and Restarting Are Different Problems</h1><p class="sub">Why servo drives and PLCs trip first, and what to check before assuming recovery time</p><div class="post-meta"><span>2026-12-29</span><div class="tags"><span class="tag">industrial robots</span><span class="tag">automation</span><span class="tag">voltage sag</span><span class="tag">robot cell recovery</span><span class="tag">EDLC</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/">한국어</a></div></div></section><article class="post-body"><div class="wrap"><p>Industrial robot cells react to voltage sags earlier than most other factory equipment. But tripping is not the whole story. How long a stopped robot cell takes to return to normal production is a separate question from the sag event itself, and it can only be answered by checking that cell&rsquo;s own recovery conditions and records. This article explains why robot cells trip first, and what records to check before assuming a stop and a restart are the same problem.</p>
+<h2>Why robot cells trip before other equipment</h2>
+<p>When voltage drops by roughly 10-20% from rated, inverters and servos trip within about 0.01 seconds; PLCs trip at roughly 20-30% depth, within 0.01-0.05 seconds. Both windows are far shorter than a person can perceive.</p>
+<p>In voltage-sag protection frameworks, variable speed drives, monitoring, measurement and control equipment are classified as Category-2 critical sensitive loads — the primary target for voltage sag compensation.</p>
+<p>Compared with equipment like monitors (roughly 45% depth, 0.1-0.5 s) or relays (roughly 35-40% depth, 0.02-0.1 s), robot drive trains react first because a shallower sag over a shorter duration is already enough to meet their trip condition.</p>
+<h2>Welding, transfer and assembly cells</h2>
+<p>Welding cells, transfer/handling cells and assembly cells differ in purpose and surrounding equipment.</p>
+<p>The reverse is also true: a process name alone doesn&rsquo;t tell you which cell is more exposed. Which component tripped, under what voltage condition, and after how many seconds is something only that cell&rsquo;s own trip record can answer.</p>
+<h2>Stopping and restarting are different questions</h2>
+<p>A voltage sag itself lasts between 0.5 cycle and one minute. A servo or PLC trip happens faster still — within roughly 0.01 to 0.05 seconds. But how long a stopped cell takes to return to normal production is not explained by the duration of the sag event.</p>
+<p>Recovery time depends on that cell&rsquo;s own stop and restart conditions, not on the sag. What signal stopped it, and what procedure has to complete before it&rsquo;s considered ready to run again, varies by equipment and by control configuration. The evidence behind this article cannot generalize a specific robot cell&rsquo;s recovery procedure or duration — the equipment&rsquo;s own documentation and trip records are the only way to check that.</p>
+<h2>Records worth checking</h2>
+<p>Before concluding a sag caused a stop, the records need to line up:</p>
+<ul>
+<li>Voltage records synchronized to the stop time, for the relevant bus or panel</li>
+<li>Which component signaled the stop first (servo drive alarm, PLC alarm, E-stop input, and the alarm log around it)</li>
+<li>Whether other cells or equipment on the same circuit were affected at the same time</li>
+<li>What conditions the restart procedure requires, per the manufacturer&rsquo;s documentation</li>
+</ul>
+<p>A single stopped cell doesn&rsquo;t by itself prove a sag was the cause, and several cells stopping together doesn&rsquo;t by itself prove a grid-side fault. Lining up voltage and alarm records comes first.</p>
+<h2>What TSP addresses</h2>
+<p>WESCO&rsquo;s TSP® is an EDLC (ultra-capacitor) based voltage sag compensator — a battery-free design. Under normal conditions, utility power feeds the load directly and TSP only monitors; when a sag is detected, it disconnects the grid via SCR and discharges stored EDLC energy to make up the shortfall. The grid disconnect-and-return (bypass) transfer itself completes within 2 ms, and the compensation duration lasts either 1 or 3 seconds depending on the model.</p>
+<p>TSP is installed ahead of low-voltage (≤1 kV) equipment to protect Category-2 sensitive loads — servo and inverter variable speed drives, and control/measurement equipment — from voltage sags. What TSP addresses is compensating the sag before it trips the servo or PLC; it is not a device that shortens the procedure or time a cell needs to return to a runnable state once it has already stopped. That recovery condition depends on the robot cell&rsquo;s own control and safety design.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>A sag&rsquo;s duration and a cell&rsquo;s recovery time are separate questions; recovery conditions vary by equipment.</li>
+<li>Diagnosing the cause starts with lining up voltage and alarm records, not with the count of cells that stopped.</li>
+<li>TSP compensates the sag before it trips a servo or PLC; it does not shorten the restart procedure once a cell has already stopped.</li>
+</ul><h2>Frequently Asked Questions</h2><dl class="faq"><dt>Q. Why do robot cells trip before other factory equipment during a voltage sag?</dt><dd>Inverters and servos trip within about 0.01 seconds at roughly 10-20% sag depth, and PLCs trip within 0.01-0.05 seconds at roughly 20-30% depth.</dd><dt>Q. Why does a robot cell stay down so long after a voltage sag?</dt><dd>Recovery time depends on that cell&#x27;s own stop and restart conditions, not on the duration of the sag event. It has to be checked against the equipment&#x27;s manual and trip records; this evidence cannot generalize a specific cell&#x27;s recovery duration.</dd><dt>Q. Does installing a TSP shorten a robot cell&#x27;s recovery time?</dt><dd>TSP compensates a voltage sag before it trips the servo or PLC. It is not a device that directly shortens the procedure or time a cell needs to return to a runnable state once it has already stopped.</dd></dl><div class="cta"><h4>Need protection against voltage sags?</h4><p>WESCO has manufactured battery-free voltage sag protectors (TSP&reg;) for 25 years. We can help you size and deploy the right unit for your line.</p><a class="btn" href="https://tsp.wesco.works/en/?s=blog-industrial-robot-voltage-sag">Request a quote</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Aindustrial-robot-voltage-sag%5D%20TSP%20inquiry">Email us</a></div><div class="related"><h2>Related posts</h2><a class="rel" href="https://intro.wesco.works/blog/en/voltage-sag-monitoring/">You Can&#x27;t Fix What You Can&#x27;t See: Measuring and Monitoring Voltage Sags</a><a class="rel" href="https://intro.wesco.works/blog/en/supercapacitor-tech-explained/">How Ultracapacitors (EDLC) Replace Batteries in Sag Protection</a><a class="rel" href="https://intro.wesco.works/blog/en/ev-battery-plant-power-quality/">Power Quality in EV Battery Plants: Why Sags on Electrode and Assembly Lines Turn Into Batch Losses</a><a class="rel discovery-video" href="/en/videos/tsp-product/">Watch: TSP® Voltage Sag Protector | 3D Product Introduction | WESCO</a><p class="product">TSP® principle and specifications: <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">Battery-free voltage sag protection (TSP®)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>

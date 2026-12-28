@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>산업용 로봇과 순간전압강하 — 정지와 재가동은 다른 문제다</title><meta name="description" content="정지와 재가동은 별개의 문제이며, 복귀 시간은 전압강하가 아니라 설비 자체의 기록으로 확인해야 한다."><link rel="canonical" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/"><meta property="og:type" content="article"><meta property="og:title" content="산업용 로봇과 순간전압강하 — 정지와 재가동은 다른 문제다"><meta property="og:description" content="정지와 재가동은 별개의 문제이며, 복귀 시간은 전압강하가 아니라 설비 자체의 기록으로 확인해야 한다."><meta property="og:url" content="https://intro.wesco.works/blog/industrial-robot-voltage-sag/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="산업용 로봇과 순간전압강하 — 정지와 재가동은 다른 문제다"><meta name="twitter:description" content="정지와 재가동은 별개의 문제이며, 복귀 시간은 전압강하가 아니라 설비 자체의 기록으로 확인해야 한다."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "산업용 로봇과 순간전압강하 — 정지와 재가동은 다른 문제다", "description": "정지와 재가동은 별개의 문제이며, 복귀 시간은 전압강하가 아니라 설비 자체의 기록으로 확인해야 한다.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "ko", "mainEntityOfPage": "https://intro.wesco.works/blog/industrial-robot-voltage-sag/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "로봇 셀이 다른 설비보다 전압강하에 먼저 멈추는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전압이 정격 대비 약 10~20% 떨어지면 인버터, 서보는 0.01초대에서, PLC는 약 20~30% 저하 시 0.01~0.05초대에서 정지한다."}}, {"@type": "Question", "name": "전압강하로 멈춘 로봇 셀은 왜 바로 복구되지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "복귀까지 걸리는 시간은 전압강하 사고 자체의 길이와는 별개로, 그 셀 고유의 정지, 복귀 조건에 달려 있다. 설비 매뉴얼과 트립 기록을 확인해야 알 수 있으며, 이 자료만으로 특정 셀의 복귀 소요 시간을 일반화할 수 없다."}}, {"@type": "Question", "name": "TSP를 설치하면 로봇 셀의 복귀 시간도 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "TSP는 전압강하가 서보나 PLC를 정지시키기 전에 보상하는 장치이며, 일단 멈춘 셀이 다시 가동 가능한 상태로 복귀하기까지의 절차나 시간을 직접 줄여주는 장치는 아니다."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/">회사소개서</a><a href="https://intro.wesco.works/blog/">기술 자료</a><a href="/videos/#ko">영상</a><a class="nav-cta" href="https://tsp.wesco.works/ko/?s=nav_blog_industrial-robot-voltage-sag#contact">문의하기</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>산업용 로봇과 순간전압강하 — 정지와 재가동은 다른 문제다</h1><p class="sub">서보, PLC가 먼저 멈추는 이유와 복귀까지 확인해야 할 기록</p><div class="post-meta"><span>2026-12-29</span><div class="tags"><span class="tag">산업용 로봇</span><span class="tag">자동화</span><span class="tag">순간전압강하</span><span class="tag">재가동</span><span class="tag">전압강하 보상</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/">English</a></div></div></section><article class="post-body"><div class="wrap"><p>산업용 로봇 셀은 전압강하(Voltage Sag)에 유독 민감하게 반응한다. 문제는 정지 자체가 아니다. 멈춘 로봇 셀이 언제 다시 정상 생산으로 돌아오는지는 전압강하 사고의 길이와는 별개의 문제이며, 그 셀의 복귀 조건과 기록을 확인해야 알 수 있다. 이 글은 로봇 셀이 전압강하에 먼저 반응하는 구조적 이유와, 정지와 재가동을 구분해 확인해야 할 기록을 정리한다.</p>
+<h2>로봇 셀이 유독 먼저 멈추는 이유</h2>
+<p>전압이 정격 대비 약 10~20% 떨어지면 인버터, 서보는 0.01초대에서 정지하고, PLC는 약 20~30% 저하, 0.01~0.05초대에서 정지한다. 둘 다 사람이 인지하기 어려운 짧은 시간이다.</p>
+<p>전압강하 대책 체계에서도 가변속 드라이브(Variable Speed Drives), 감시, 계측, 제어 장치는 Category-2(Critical Sensitive Loads)로 분류되어 순간전압강하 보상장치의 주된 적용 대상이 된다.</p>
+<p>다른 설비(예: Monitor 약 45% 저하, 0.1~0.5초 / Relay 약 35~40% 저하, 0.02~0.1초)보다 로봇 구동계가 먼저 반응하는 것은, 얕은 전압강하와 짧은 시간에도 이미 정지 조건에 들어가기 때문이다.</p>
+<h2>용접, 이송, 조립</h2>
+<p>용접 셀, 이송(핸들링) 셀, 조립 셀은 로봇의 동작 목적과 주변 설비 구성이 서로 다르다.</p>
+<p>반대로 말하면, 어떤 셀이 전압강하에 더 취약한지를 공정 이름만으로 판단할 수는 없다. 실제로 어떤 설비가, 어떤 전압 조건에서, 몇 초 만에 정지했는지는 해당 셀의 트립 기록을 확인해야 알 수 있다.</p>
+<h2>정지와 재가동은 다른 질문이다</h2>
+<p>전압강하 자체는 0.5사이클에서 1분 사이에 끝나는 짧은 사고다. 서보나 PLC가 정지하는 데 걸리는 시간은 그보다도 더 짧다(0.01~0.05초대). 그러나 멈춘 셀이 언제 다시 정상 생산 상태로 돌아오는지는 이 전압강하 사고의 길이로 설명되지 않는다.</p>
+<p>복귀까지 걸리는 시간은 전압강하가 아니라 그 셀 고유의 정지, 복귀 조건에 달려 있다. 어떤 신호로 정지했는지, 어떤 절차를 거쳐야 재가동 가능한 상태로 인정되는지는 설비마다, 제어 구성마다 다르다. 이 글의 근거 자료만으로는 특정 로봇 셀의 복귀 절차나 소요 시간을 일반화할 수 없다. 해당 설비의 매뉴얼과 트립 기록이 유일한 확인 수단이다.</p>
+<h2>확인할 기록</h2>
+<p>전압강하가 원인인지, 셀 자체의 결함인지 판단하려면 먼저 기록을 맞춰봐야 한다.</p>
+<ul>
+<li>정지 시각과 동기화된 전압 기록(해당 모선, 분전반 구간)</li>
+<li>어떤 설비가 먼저 정지 신호를 냈는지(서보 드라이브 알람, PLC 알람, 비상정지 입력 등 알람 로그)</li>
+<li>같은 시각에 다른 셀이나 설비도 함께 영향을 받았는지</li>
+<li>복귀 절차상 요구되는 조건(제조사 문서 기준)</li>
+</ul>
+<p>하나의 셀만 멈췄다고 해서 전압강하가 원인이라고 단정할 수 없고, 여러 셀이 함께 멈췄다고 해서 반드시 계통 사고라고 단정할 수도 없다. 전압, 알람 기록을 맞춰보는 것이 먼저다.</p>
+<h2>TSP가 다루는 범위</h2>
+<p>WESCO TSP®는 EDLC(울트라커패시터) 기반 순간전압강하 보상장치로, 배터리를 쓰지 않는다. 평상시에는 상용전원이 부하로 직결되고 TSP는 감시만 하다가, 전압강하가 감지되면 SCR로 계통을 분리하고 EDLC에 저장된 에너지로 부족분을 보상한다. 계통 분리와 복귀(바이패스 전환) 자체는 2ms 이내에 이루어지며, 보상이 지속되는 시간은 모델에 따라 1초 또는 3초로 다르다.</p>
+<p>TSP는 저압(1kV 이하) 설비 앞단에 설치해 Category-2 민감 부하(서보, 인버터 등 가변속 드라이브, 제어, 계측 장치)를 전압강하로부터 보호하는 장치다. 다만 TSP가 다루는 범위는 전압강하가 서보, PLC를 정지시키기 전에 보상하는 것이며, 일단 멈춘 셀이 다시 가동 가능한 상태로 복귀하기까지의 절차와 시간을 줄여주는 장치는 아니다. 그 복귀 조건은 로봇 셀 자체의 제어, 안전 설계에 달려 있다.</p>
+<h2>정리</h2>
+<ul>
+<li>전압강하 사고의 길이와 셀의 복귀 소요 시간은 별개의 문제이며, 복귀 조건은 설비마다 다르다.</li>
+<li>원인 판단은 전압, 알람 기록을 맞춰보는 데서 시작하며, 셀 한 대 정지나 여러 대 동시 정지만으로 단정할 수 없다.</li>
+<li>TSP는 서보, PLC가 전압강하로 정지하기 전 단계를 보상하는 장치이며, 정지 이후 복귀 절차 자체를 줄여주지는 않는다.</li>
+</ul><h2>자주 묻는 질문 (FAQ)</h2><dl class="faq"><dt>Q. 로봇 셀이 다른 설비보다 전압강하에 먼저 멈추는 이유는 무엇인가요?</dt><dd>전압이 정격 대비 약 10~20% 떨어지면 인버터, 서보는 0.01초대에서, PLC는 약 20~30% 저하 시 0.01~0.05초대에서 정지한다.</dd><dt>Q. 전압강하로 멈춘 로봇 셀은 왜 바로 복구되지 않나요?</dt><dd>복귀까지 걸리는 시간은 전압강하 사고 자체의 길이와는 별개로, 그 셀 고유의 정지, 복귀 조건에 달려 있다. 설비 매뉴얼과 트립 기록을 확인해야 알 수 있으며, 이 자료만으로 특정 셀의 복귀 소요 시간을 일반화할 수 없다.</dd><dt>Q. TSP를 설치하면 로봇 셀의 복귀 시간도 줄어드나요?</dt><dd>TSP는 전압강하가 서보나 PLC를 정지시키기 전에 보상하는 장치이며, 일단 멈춘 셀이 다시 가동 가능한 상태로 복귀하기까지의 절차나 시간을 직접 줄여주는 장치는 아니다.</dd></dl><div class="cta"><h4>순간전압강하 대응이 필요하신가요?</h4><p>WESCO는 25년간 전력 품질 분야에서 순간전압보상장치(TSP)를 제조해 왔습니다. 라인 환경에 맞는 용량 선정과 도입을 상담해 드립니다.</p><a class="btn" href="https://tsp.wesco.works/ko/?s=blog-industrial-robot-voltage-sag">도입 문의하기</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Aindustrial-robot-voltage-sag%5D%20TSP%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">메일로 문의</a></div><div class="related"><h2>관련 글</h2><a class="rel" href="https://intro.wesco.works/blog/outage-vs-voltage-sag/">순간전압강하 순간정전 차이, 지속시간과 설비 영향으로 구분하는 법</a><a class="rel" href="https://intro.wesco.works/blog/momentary-power-outage/">순간정전이란? 원인·피해·공장 대책 총정리</a><a class="rel" href="https://intro.wesco.works/blog/summer-lightning-season/">여름 낙뢰철, 공장 전기는 무엇을 준비해야 하나</a><a class="rel discovery-video" href="/videos/tsp-product/">영상으로 확인: 순간정전보상장치 TSP® 제품소개 | 3D 애니메이션 | WESCO 웨스코</a><p class="product product-ko"><a href="https://intro.wesco.works/?lang=ko#p9">TSP 제품 라인업 보기 (한국어)</a></p><p class="product">TSP® 제품 원리와 사양은 <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">배터리 없는 순간전압강하 보상장치 TSP® 상세 보기 (영문)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>
