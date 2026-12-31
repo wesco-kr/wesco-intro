@@ -24,7 +24,7 @@ d.text((x,y+56),'순간정전·순간전압강하',font=f36,fill=STONE)
 d.text((x,y+106),'보상장치 전문기업',font=f36,fill=STONE)
 d.text((x,y+180),'배터리 없는 EDLC 방식',font=fR,fill=BROWN)
 d.text((x,y+214),'단상 0.5kVA ~ 삼상 2,400kVA',font=fR,fill=BROWN)
-d.text((x,y+248),'25년 · 150,000대+ · 900+ 고객사 · 15개국+',font=fR,fill=BROWN)
+d.text((x,y+248),'25년 · 50,000대+ · 900+ 고객사 · 15개국+',font=fR,fill=BROWN)
 d.text((x,H-56),'intro.wesco.works',font=fS,fill=MUTE)
 bg.convert('RGB').save(R+'og-image.jpg',quality=88,optimize=True)
 
