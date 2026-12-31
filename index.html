@@ -1247,7 +1247,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       <div class="sub"><i></i><span data-i18n="pl.s1">공장 안에서 막기 어려운 이유</span></div>
       <ul class="li">
         <li data-i18n="pl.m1">원인은 대부분 공장 밖에서 시작됩니다</li>
-        <li data-i18n="pl.m2">대부분 1초 이내에 끝납니다. 그 1초를 버티면 됩니다</li>
+        <li data-i18n="pl.l4">순간전압강하는 대부분 1초 이내에 끝납니다. 그 1초를 버티면 설비는 계속 가동할 수 있습니다</li>
       </ul>
     </div>
     <button type="button" class="filmcard" data-film data-r style="--d:7">
@@ -1286,7 +1286,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <text class="ttl" x="500" y="282" text-anchor="end" data-i18n="ps.xl">지속시간(초) — 순간정전이 지속된 시간</text>
       </svg>
       <ul class="tolg">
-        <li class="w"><i class="s-tsp"></i><span data-i18n="ps.tspl2">정격 1초 모델 기준, 잔여전압 0%(100% 정전)까지 보상</span></li>
+        <li class="w"><i class="s-tsp"></i><span data-i18n="ps.tspl2">정격 1초 모델, 정격 부하 이내에서 잔여전압 0%(100% 정전)까지 보상</span></li>
         <li class="w"><i class="s-ok"></i><span data-i18n="ps.okl">고객사 자체 기준을 적용한 장비가 견뎌야 하는 영역</span></li>
         <li><i class="s-pv"></i><span data-i18n="ps.pvl">고객사 자체 기준(1초 완전정전)</span></li>
         <li><i class="s-f47"></i><span>SEMI F47</span></li>
@@ -1412,7 +1412,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
     </div>
     <div class="pills" data-r style="grid-template-columns:1fr;--d:2">
       <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms 이내 무순단 절체<small data-i18n="p6.m1">보상 시간 표준 1초, 삼상 100~200kVA 3초</small></span></div>
-      <div class="pill"><b>2</b><span data-i18n="p6.p2">배터리 없음<small data-i18n="p6.m2">울트라커패시터 권장 사용기간 7~10년</small></span></div>
+      <div class="pill"><b>2</b><span data-i18n="p6.p2">배터리 없음<small data-i18n="p6.m2">울트라커패시터 권장 사용기간 7~10년(사용 조건별)</small></span></div>
       <div class="pill"><b>3</b><span data-i18n="p6.p3">효율 98% 이상, 냉각팬 없음(50kVA 이하)</span></div>
       <div class="pill"><b>4</b><span data-i18n="p6.p4">설비 옆 분산 설치</span></div>
       <div class="pill"><b>5</b><span data-i18n="p6.p5">보상 이력 자동 기록</span></div>
@@ -1536,7 +1536,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.c1">주배전반</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.c2">300~2,400kVA</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.c3">배전반에 연결된 모든 부하</dd></dl>
     </div>
   </div>
-  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">혼합 적용</b><span data-i18n="pc.m">세 방식은 한 공장 안에서 섞어 쓸 수 있습니다.</span></div>
+  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">혼합 적용</b><span data-i18n="pc.m">세 방식은 한 공장 안에서 섞어 쓸 수 있습니다. 200kVA 초과 300kVA 미만은 별도 협의합니다.</span></div>
   <div class="pop" id="pop-sol" popover role="dialog" aria-labelledby="pop-sol-t"><div class="hd"><b id="pop-sol-t" data-i18n="pc.h">TSP® 적용 방식 3가지 — 개별, 그룹, 중앙보상</b><button type="button" popovertarget="pop-sol" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><table class="tb"><tr><th></th><th data-i18n="pc.a">개별보상</th><th data-i18n="pc.b">그룹보상</th><th data-i18n="pc.c">중앙보상</th></tr><tr><th data-i18n="pc.k1">설치 위치</th><td data-i18n="pc.a1">설비 앞</td><td data-i18n="pc.b1">분전반</td><td data-i18n="pc.c1">주배전반</td></tr><tr><th data-i18n="pc.k2">용량</th><td data-i18n="pc.a2">0.5~200kVA</td><td data-i18n="pc.b2">200kVA 이하</td><td data-i18n="pc.c2">300~2,400kVA</td></tr><tr><th data-i18n="pc.k3">보호 범위</th><td data-i18n="pc.a3">선택한 설비</td><td data-i18n="pc.b3">해당 분전반의 설비</td><td data-i18n="pc.c3">배전반에 연결된 모든 부하</td></tr><tr><th data-i18n="pc.k4">설치 시 정전 범위</th><td data-i18n="pc.a4">해당 설비</td><td data-i18n="pc.b4">해당 분전반</td><td data-i18n="pc.c4">배전반 전체</td></tr><tr><th data-i18n="pc.k5">확장</th><td data-i18n="pc.a5">예산에 맞춰 설비 단위</td><td data-i18n="pc.b5">분전반 단위</td><td data-i18n="pc.c5">처음부터 전체 용량</td></tr></table><p data-i18n="pc.mixd">세 방식은 한 공장 안에서 섞어 쓸 수 있습니다. 중요 설비가 일부라면 그룹보상이나 개별보상으로 예산, 설치 공간, 전기공사를 줄일 수 있습니다(현장 조건에 따라 다름). 200kVA 초과 300kVA 미만은 별도 협의합니다.</p></div>
   <div class="band"><span data-i18n="pc.band">필요한 설비만, 필요한 범위만큼. 설비 한 대부터 배전반 전체까지</span><span class="n">10</span></div>
 </section>
@@ -1751,14 +1751,18 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   // 자세히 보기 팝업: 브라우저 기본 popover 를 쓰고, 없는 브라우저만 class 로 여닫는다
   var POP=[].slice.call(document.querySelectorAll('.pop')),NOPOP=!('popover' in HTMLElement.prototype);
   function popOpen(){return POP.some(function(x){return NOPOP?x.classList.contains('on'):x.matches(':popover-open')})}
-  function popClose(){POP.forEach(function(x){if(NOPOP)x.classList.remove('on');else if(x.matches(':popover-open'))x.hidePopover()})}
+  var popFrom=null;
+  function popClose(){POP.forEach(function(x){if(NOPOP){if(x.classList.contains('on')){x.classList.remove('on');popMark(x,false);if(popFrom)popFrom.focus({preventScroll:true})}}else if(x.matches(':popover-open'))x.hidePopover()})}
+  function popMark(x,on){var b=document.querySelector('.moreb[popovertarget="'+x.id+'"]');if(b)b.setAttribute('aria-expanded',on)}
   if(NOPOP)document.documentElement.classList.add('nopop');
+  POP.forEach(function(x){popMark(x,false);x.addEventListener('toggle',function(e){popMark(x,e.newState==='open')})});
   document.querySelectorAll('[popovertarget]').forEach(function(b){
     b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
-    if(NOPOP)b.addEventListener('click',function(){var x=document.getElementById(b.getAttribute('popovertarget')),on=!x.classList.contains('on');popClose();x.classList.toggle('on',on&&b.className==='moreb')});
+    if(NOPOP)b.addEventListener('click',function(){var x=document.getElementById(b.getAttribute('popovertarget')),open=b.classList.contains('moreb')&&!x.classList.contains('on');popClose();if(open){popFrom=b;x.classList.add('on');popMark(x,true);x.querySelector('.hd button').focus()}});
   });
+  if(NOPOP)addEventListener('keydown',function(e){if(e.key==='Escape'&&popOpen()&&!document.body.classList.contains('present'))popClose()});
   function filmOpen(){return !document.getElementById('film').hidden}
-  function show(i){cur=Math.max(0,Math.min(pages.length-1,i));if(document.body.classList.contains('reflow'))scrollTo(0,0);pages.forEach(function(p,j){p.classList.toggle('cur',j===cur);if(j===cur){p.classList.add('in');countAll(p)}});setCur(cur)}
+  function show(i){popClose();cur=Math.max(0,Math.min(pages.length-1,i));if(document.body.classList.contains('reflow'))scrollTo(0,0);pages.forEach(function(p,j){p.classList.toggle('cur',j===cur);if(j===cur){p.classList.add('in');countAll(p)}});setCur(cur)}
   // 261003: 발표 버튼(사용자 동작)일 때 전체화면 + 폰이면 가로 고정(안드로이드 크롬만 지원, 아이폰은 조용히 실패 → 「가로로 돌리세요」 안내가 대신한다)
   function full(){var d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock&&matchMedia('(pointer:coarse)').matches)return screen.orientation.lock('landscape')}).catch(function(){})}
   function enter(fs){var i=visibleIndex();document.body.classList.add('present');if(fs)full();fit();show(i);}
