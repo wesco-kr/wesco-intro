@@ -29,7 +29,7 @@ The new multilingual introduction and installation series consists of AI-assiste
 - [이차전지 공장의 순간전압강하](https://intro.wesco.works/blog/ev-battery-plant-power-quality/): Power-quality considerations in battery manufacturing. [English](https://intro.wesco.works/blog/en/ev-battery-plant-power-quality/).
 - [순간정전 피해 사례와 설비별 정지 기준](https://intro.wesco.works/blog/factory-outage-damage/): Equipment sensitivity and production impact. [English](https://intro.wesco.works/blog/en/factory-outage-damage/).
 - [순간전압강하와 순간정전의 차이](https://intro.wesco.works/blog/outage-vs-voltage-sag/): Terminology and equipment impact. [English](https://intro.wesco.works/blog/en/outage-vs-voltage-sag/).
-- [UPS와 순간전압강하 보상장치의 역할](https://intro.wesco.works/blog/ups-vs-outage-compensator/): Protection requirements and energy-storage approaches. [English](https://intro.wesco.works/blog/en/ups-vs-outage-compensator/).
+- [UPS와 순간정전보상장치의 역할](https://intro.wesco.works/blog/ups-vs-outage-compensator/): Protection requirements and energy-storage approaches. [English](https://intro.wesco.works/blog/en/ups-vs-outage-compensator/).
 - [순간정전보상장치의 종류와 선택 기준](https://intro.wesco.works/blog/momentary-outage-compensator-guide/): Product selection and protection scope. [English](https://intro.wesco.works/blog/en/momentary-outage-compensator-guide/).
 - [순간정전의 원인과 공장 대책](https://intro.wesco.works/blog/momentary-power-outage/): Disturbance sources and preparation. [English](https://intro.wesco.works/blog/en/momentary-power-outage/).
 - [여름 낙뢰철 전력품질 점검](https://intro.wesco.works/blog/summer-lightning-season/): Seasonal preparation and equipment requirements. [English](https://intro.wesco.works/blog/en/summer-lightning-season/).

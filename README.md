@@ -28,7 +28,7 @@
 | `images/world-map.png` | 글로벌 네트워크 지도 밑그림 — 본사→대리점 연결선·라벨은 `index.html` 안 SVG 오버레이(픽셀 실측 좌표) |
 | `blog/` | 기술 자료 글 (별도 유지, 생성기 `~/apps/wesco-blog/publish/build_blog.py`) |
 | `launcher.js` | 공용 사이트 런처. 다른 wesco.works 사이트도 `<script src="https://intro.wesco.works/launcher.js?v=1" defer data-mount="[data-wesco-launcher]">` 한 줄로 같은 서랍을 붙인다 |
-| `images/film/before-after_*.webp` | 05쪽 적용 전후 영상 카드 그림(언어별). 영상은 단추를 누를 때만 youtube-nocookie로 불러온다(`film.id`) |
+| `images/film/product_*.webp` | 05쪽 적용 전후 영상 카드 그림(언어별). 영상은 단추를 누를 때만 youtube-nocookie로 불러온다(`film.id`) |
 | `sites.json` | WESCO 공개 사이트 목록 — 상단 「WESCO 사이트」 서랍과 뒷표지 「다음 단계」 카드가 이 한 파일을 읽는다. 사이트가 늘면 여기만 고친다. 사내·거래처 전용 시스템(quote·works·partner·cs)은 넣지 않는다 |
 
 `_build/` 는 렌더 산출물·작업 로그로 git 에 올리지 않는다.
@@ -89,3 +89,9 @@ WESCO-사업소개서-2025-Ver3.5 · 검증 수치만 사용(50,000+ Units · 90
 - 영업: sh.han@wesco.co.kr
 - 대표: wesco@wesco.co.kr
 - 사이트: https://www.wesco.co.kr
+
+## 자세히 보기 팝업 (261231)
+
+- 04, 05, 06, 07, 08, 10쪽은 화면에 제목, 한 줄 설명, 그림만 두고 상세 설명은 `.pop`(HTML 기본 `popover`)에 둔다. 새 설명이 생기면 화면이 아니라 팝업에 넣는다.
+- 표지 단추와 05쪽 영상은 제품 소개 영상이다. 언어별 영상과 표지 그림은 `i18n/*.json`의 `film.*` 키로 정한다.
+- 국문 제품명은 «순간정전보상장치 TSP®»로 통일한다.

@@ -971,6 +971,26 @@ body:not(.present) .hist:not(.open) .era li{font-size:14px;line-height:1.55;padd
 .pg-use .uses{grid-template-columns:repeat(3,1fr)!important;margin-top:14px}
 .pg-use .uses span{padding:8px 10px!important;font-size:12px!important}
 /* 적용 전후 영상 */
+/* 자세히 보기(261231): 화면에는 제목, 한 줄, 그림만 두고 상세 설명은 팝업으로 */
+.leadrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.moreb{flex:none;padding:7px 14px;border:1px solid var(--stone);background:transparent;color:var(--stone);font:inherit;font-size:13px;font-weight:700;line-height:1.3;border-radius:2px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.moreb:hover,.moreb:focus-visible{background:var(--stone);color:var(--ivory)}.moreb:active{transform:translateY(1px)}
+.pop{position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 32px));height:fit-content;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;padding:0 28px 26px;border:0;border-top:4px solid var(--red);background:#FDFCF9;color:var(--body);font-size:14.5px;line-height:1.65;box-shadow:0 24px 80px rgba(28,25,23,.45);z-index:60;zoom:1}
+.pop::backdrop{background:rgba(28,25,23,.6)}
+.pop .hd{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 12px;background:#FDFCF9;border-bottom:1px solid var(--line);margin-bottom:14px}
+.pop .hd b{font-size:19px;color:var(--stone);line-height:1.35}
+.pop .hd button{flex:none;border:1px solid var(--stone);background:transparent;color:var(--stone);font:inherit;font-size:13px;padding:7px 14px;border-radius:2px;cursor:pointer}
+.pop .hd button:hover,.pop .hd button:focus-visible{background:var(--stone);color:var(--ivory)}
+.pop p{margin:0 0 12px}.pop p small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}.pop h4{margin:18px 0 6px;font-size:15px;color:var(--stone)}
+.pop dl{margin:12px 0}.pop dl div{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.pop dt{font-weight:700;color:var(--stone)}.pop dd{margin:0}
+.pop .tb{margin:0 0 14px;width:100%}
+body.reflow .pop .tb{table-layout:fixed;font-size:12px}body.reflow .pop .tb th,body.reflow .pop .tb td{width:auto;padding:7px 4px 7px 0;overflow-wrap:anywhere;white-space:normal;font-size:12px}
+.nopop .pop{display:none}.nopop .pop.on{display:block}
+body:not(.reflow) .pg-loss .chain{margin:14px 0 34px}body:not(.reflow) .pg-loss .chain .ch{min-height:138px}body:not(.reflow) .pg-loss .chain .ch strong{font-size:15.5px}
+body:not(.reflow) .pg-sol .sch{height:178px;margin:8px auto}body:not(.reflow) .pg-sol dl.kv{font-size:14.5px;gap:6px 14px;padding-top:12px}
+@media print{.moreb,.pop{display:none!important}}
+body.reflow .leadrow{flex-direction:column;align-items:flex-start;gap:12px}body.reflow .moreb{padding:11px 16px;font-size:13.5px}
+body.reflow .pop{padding:0 18px 20px;font-size:14px}body.reflow .pop dl div{grid-template-columns:1fr;gap:2px}
 .filmcard{display:block;width:100%;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .filmcard{display:grid!important;grid-template-columns:348px 1fr;gap:16px;align-items:center}
 .filmcard .ph{position:relative;display:block;overflow:hidden;background:#292524}
@@ -1080,7 +1100,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       <p class="val" data-r style="--d:2" data-i18n="c.val" data-i18n-html>0.1 秒的电压暂降，<br>可能导致数小时的停产。</p>
       <div class="sl" data-r style="--d:2" data-i18n="c.sl">WESCO 电压暂降补偿装置 TSP®，守护您宝贵的生产设备。</div>
       <div class="ctas" data-r style="--d:3">
-        <button type="button" class="cta1" data-film data-i18n="c.film">观看 TSP® 应用前后对比</button>
+        <button type="button" class="cta1" data-film data-i18n="c.film">观看 TSP® 产品介绍视频</button>
         <a class="cta2" href="https://tsp.wesco.works/cn/?s=intro_review#contact" data-i18n-href="c.revUrl" data-i18n="c.rev">评估我的设备</a>
         <a class="cta3" href="https://tsp.wesco.works/cn/?s=intro_catalog#catalog" data-i18n-href="c.catUrl" data-i18n="c.cat">索取产品目录</a>
       </div>
@@ -1105,10 +1125,9 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   <div class="grid2">
     <div data-r style="--d:1">
       <img class="logo" src="../images/wesco_wordmark.png" alt="WESCO">
-      <p class="intro" data-i18n="p2.intro">WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。TSP® 是 The Second POWER 的简称。产品系列覆盖单相 0.5kVA 至三相 2,400kVA。</p>
+      <p class="intro" data-i18n="p2.intro">WESCO 成立于 2001 年，专业制造电压暂降补偿装置 TSP®。产品覆盖单相 0.5kVA 至三相 2,400kVA。</p>
       <table class="tb">
         <tr><th data-i18n="p2.k1">成立</th><td data-i18n="p2.v1">2001 年 1 月</td></tr>
-        <tr><th data-i18n="p2.k2">业务</th><td data-i18n="p2.v2">电压暂降补偿装置 TSP® 制造、电能质量咨询</td></tr>
         <tr><th data-i18n="p2.k3">办公地点</th><td data-i18n="p2.v3">总部·研究所 京畿道安养</td></tr>
         <tr><th data-i18n="p2.k4">认证</th><td data-i18n="p2.v4">ISO 9001、ISO 14001、INNO-BIZ、KC、CE、S-Mark、NRTL（产品认证因型号而异）</td></tr>
         <tr><th data-i18n="p2.k5">海外</th><td data-i18n="p2.v5">供货 15 个以上市场、千万美元出口塔奖（2018）</td></tr>
@@ -1129,7 +1148,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page hist" data-t="发展历程" data-tk="thumb.3">
   <div class="eyebrow">WESCO</div>
   <div class="h"><span class="no">03</span><span data-i18n="p3.h">发展历程</span></div>
-  <p class="lead" data-i18n="p3.lead">2001 年起步于电压暂降补偿装置业务，如今 TSP® 已供货 15 个以上市场。</p>
+  <p class="lead" data-i18n="p3.lead">自 2001 年起，专注电压暂降补偿装置。</p>
   <div class="rule"></div>
   <div class="tl" id="histtl">
     <div class="era" data-r style="--d:1"><div class="y">2001<small data-i18n="p3.e1">创立期 · ~2010</small></div><ul>
@@ -1175,7 +1194,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-use" data-t="设备为何停机" data-tk="thumb.4">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">04</span><span data-i18n="p4.h">0.1 秒电压暂降，设备为何停机</span></div>
-  <p class="lead" data-i18n="p4.lead" data-i18n-html>电压暂降（晃电）是指电压短时跌落至额定值的 10~90%；短时中断是指电压不足 10%、几乎断电。大多在 1 秒内结束，但生产设备可能就在此时停机。<small>依据 IEEE 1159。电压暂降持续 0.5 周波~1 分钟，短时中断持续 0.5 周波~3 秒</small></p>
+  <div class="leadrow"><p class="lead" data-i18n="p4.l">大多在 1 秒内结束，但设备可能就在这期间停机。</p><button type="button" class="moreb" popovertarget="pop-use" data-i18n="bar.more">查看详情</button></div>
   <div class="rule"></div>
   <div class="grid2">
     <div data-r style="--d:1">
@@ -1191,23 +1210,23 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <text class="t red" x="255" y="110" text-anchor="middle">Voltage Sag</text>
       </svg>
       <ul class="li">
-        <li data-i18n="p4.li1">控制电源、接触器、PLC、电机驱动器在短暂的电压跌落时也可能断开或保护停机</li>
-        <li data-i18n="p4.li2">停机的设备需要重新启动和重新验证，视工艺需数小时至数日</li>
-        <li data-i18n="p4.li3">依赖真空、温度、气体条件的工艺，一旦停机可能需要从头开始</li>
+        <li data-i18n="p4.m1">控制电源、PLC、电机驱动器可能断开</li>
+        <li data-i18n="p4.m2">重新启动可能需要数小时至数天</li>
       </ul>
     </div>
     <div data-r style="--d:2">
-      <div class="sub"><i></i><span data-i18n="p4.s2">各行业的表现</span></div>
+      <div class="sub"><i></i><span data-i18n="p4.s2">各行业可能出现的影响</span></div>
       <div class="indl">
-        <a href="/blog/en/semiconductor-fab-voltage-sag/" data-i18n-href="p4.d1u"><b data-i18n="p4.i1">半导体</b><span data-i18n="p4.d1">检测到电压异常时设备自行停机，真空和气体条件被破坏</span></a>
-        <a href="/blog/en/display-fab-power-quality/" data-i18n-href="p4.d2u"><b data-i18n="p4.i2">显示器</b><span data-i18n="p4.d2">24 小时连续生产，短暂停机也可能造成在制品损失</span></a>
-        <a href="/blog/en/ev-battery-plant-power-quality/" data-i18n-href="p4.d3u"><b data-i18n="p4.i3">二次电池</b><span data-i18n="p4.d3">电极涂布与装配为连续产线，不良可能按卷、按批扩散</span></a>
-        <a href="/blog/en/automotive-line-voltage-sag/" data-i18n-href="p4.d4u"><b data-i18n="p4.i4">汽车</b><span data-i18n="p4.d4">焊接、涂装线的机器人控制器和 PLC 可能停机</span></a>
-        <a href="/blog/en/pcb-plant-voltage-sag/" data-i18n-href="p4.d5u"><b data-i18n="p4.i5">PCB</b><span data-i18n="p4.d5">依据设备规格、控制回路和电压记录，先找出薄弱设备</span></a>
+        <a href="/blog/en/semiconductor-fab-voltage-sag/" data-i18n-href="p4.d1u"><b data-i18n="p4.i1">半导体</b><span data-i18n="p4.e1">真空、气体条件偏离</span></a>
+        <a href="/blog/en/display-fab-power-quality/" data-i18n-href="p4.d2u"><b data-i18n="p4.i2">显示器</b><span data-i18n="p4.e2">在制品损失</span></a>
+        <a href="/blog/en/ev-battery-plant-power-quality/" data-i18n-href="p4.d3u"><b data-i18n="p4.i3">二次电池</b><span data-i18n="p4.e3">批次性不良</span></a>
+        <a href="/blog/en/automotive-line-voltage-sag/" data-i18n-href="p4.d4u"><b data-i18n="p4.i4">汽车</b><span data-i18n="p4.e4">机器人、PLC 停止</span></a>
+        <a href="/blog/en/pcb-plant-voltage-sag/" data-i18n-href="p4.d5u"><b data-i18n="p4.i5">PCB</b><span data-i18n="p4.e5">控制设备停止</span></a>
       </div>
       <div class="uses"><span data-i18n="p4.i6">钢铁、金属</span><span data-i18n="p4.i7">轮胎、化工</span><span data-i18n="p4.i8">国家基础设施</span></div>
     </div>
   </div>
+  <div class="pop" id="pop-use" popover role="dialog" aria-labelledby="pop-use-t"><div class="hd"><b id="pop-use-t" data-i18n="p4.h">0.1 秒电压暂降，设备为何停机</b><button type="button" popovertarget="pop-use" popovertargetaction="hide" data-i18n="film.x">关闭</button></div><p data-i18n="p4.lead" data-i18n-html>电压暂降（晃电）是指电压短时跌落至额定值的 10~90%；短时中断是指电压不足 10%、几乎断电。大多在 1 秒内结束，但生产设备可能就在此时停机。<small>依据 IEEE 1159。电压暂降持续 0.5 周波~1 分钟，短时中断持续 0.5 周波~3 秒</small></p><ul class="li"><li data-i18n="p4.li1">控制电源、接触器、PLC、电机驱动器在短暂的电压跌落时也可能断开或保护停机</li><li data-i18n="p4.li2">停机的设备需要重新启动和重新验证，视工艺需数小时至数日</li><li data-i18n="p4.li3">依赖真空、温度、气体条件的工艺，一旦停机可能需要从头开始</li></ul><dl><div><dt data-i18n="p4.i1">半导体</dt><dd data-i18n="p4.d1">检测到电压异常时设备自行停机，真空和气体条件被破坏</dd></div><div><dt data-i18n="p4.i2">显示器</dt><dd data-i18n="p4.d2">24 小时连续生产，短暂停机也可能造成在制品损失</dd></div><div><dt data-i18n="p4.i3">二次电池</dt><dd data-i18n="p4.d3">电极涂布与装配为连续产线，不良可能按卷、按批扩散</dd></div><div><dt data-i18n="p4.i4">汽车</dt><dd data-i18n="p4.d4">焊接、涂装线的机器人控制器和 PLC 可能停机</dd></div><div><dt data-i18n="p4.i5">PCB</dt><dd data-i18n="p4.d5">依据设备规格、控制回路和电压记录，先找出薄弱设备</dd></div></dl></div>
   <div class="band"><span data-i18n="p4.band">停电统计中看不到，但生产现场会停下来</span><span class="n">04</span></div>
 </section>
 
@@ -1215,31 +1234,30 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-loss" data-t="事故损失" data-tk="thumb.loss">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">05</span><span data-i18n="pl.h">瞬时停电事故带来的损失</span></div>
-  <p class="lead" data-i18n="pl.lead">一台设备停机，损失不止于当时的产品，还可能波及产线、交期和客户信任。</p>
+  <div class="leadrow"><p class="lead" data-i18n="pl.l">损失不止于一台停机设备。</p><button type="button" class="moreb" popovertarget="pop-loss" data-i18n="bar.more">查看详情</button></div>
   <div class="rule"></div>
   <!-- 손실의 다섯 단계. 정본 = TSP 카탈로그 p.7 「Sag의 발생피해」 -->
   <div class="chain">
-    <div class="ch" data-r style="--d:1"><b>1</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M10 15h20M8 20h24M10 25h20M15 7v26M20 6v28M25 7v26" class="t"/><path d="M8 32L32 8" class="r"/></svg><strong data-i18n="pl.c1">在制品报废</strong><span data-i18n="pl.c1s">视工艺情况，加工中的晶圆、面板、电芯可能报废</span></div>
-    <div class="ch" data-r style="--d:2"><b>2</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 15h26M12 31v3M28 31v3"/><path d="M21 15l-4 6 5 3-4 7" class="r"/></svg><strong data-i18n="pl.c2">主要生产设备受损</strong><span data-i18n="pl.c2s">急停、真空破坏、加热器偏差会给设备带来负担</span></div>
-    <div class="ch" data-r style="--d:3"><b>3</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/><path d="M16 4h8M33 9l2-2" /><path d="M27 31l6 4" class="r"/></svg><strong data-i18n="pl.c3">产出损失、重启成本</strong><span data-i18n="pl.c3s">完成重启和重新验证之前，产线处于停顿</span></div>
-    <div class="ch" data-r style="--d:4"><b>4</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h27M7 33V7"/><path d="M10 28l7-6 6 3 9-12" class="r"/><path d="M27 13h5v5" class="r"/></svg><strong data-i18n="pl.c4">不良率上升</strong><span data-i18n="pl.c4s">重启初期的工艺偏差可能使不良增加</span></div>
-    <div class="ch" data-r style="--d:5"><b>5</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M21 11l-3 7 4 3-3 7" class="r"/></svg><strong data-i18n="pl.c5">交期延误、客户信任下降</strong><span data-i18n="pl.c5s">交期和品质问题会影响客户的信任</span></div>
+    <div class="ch" data-r style="--d:1"><b>1</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M10 15h20M8 20h24M10 25h20M15 7v26M20 6v28M25 7v26" class="t"/><path d="M8 32L32 8" class="r"/></svg><strong data-i18n="pl.c1">在制品报废</strong></div>
+    <div class="ch" data-r style="--d:2"><b>2</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 15h26M12 31v3M28 31v3"/><path d="M21 15l-4 6 5 3-4 7" class="r"/></svg><strong data-i18n="pl.c2">主要生产设备受损</strong></div>
+    <div class="ch" data-r style="--d:3"><b>3</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/><path d="M16 4h8M33 9l2-2" /><path d="M27 31l6 4" class="r"/></svg><strong data-i18n="pl.c3">产出损失、重启成本</strong></div>
+    <div class="ch" data-r style="--d:4"><b>4</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h27M7 33V7"/><path d="M10 28l7-6 6 3 9-12" class="r"/><path d="M27 13h5v5" class="r"/></svg><strong data-i18n="pl.c4">不良率上升</strong></div>
+    <div class="ch" data-r style="--d:5"><b>5</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M21 11l-3 7 4 3-3 7" class="r"/></svg><strong data-i18n="pl.c5">交期延误、客户信任下降</strong></div>
   </div>
   <div class="grid2">
     <div data-r style="--d:6">
       <div class="sub"><i></i><span data-i18n="pl.s1">为何难以在厂内避免</span></div>
       <ul class="li">
-        <li data-i18n="pl.l1">主要原因是雷击、台风、暴雪等自然现象和输配电系统故障，大多始于厂外</li>
-        <li data-i18n="pl.l2">在隔离故障区段的短暂时间内，正常区段的电压也会一同跌落</li>
-        <li data-i18n="pl.l3">邻近工厂的故障或大容量负载启动，也会经同一电网传导</li>
-        <li data-i18n="pl.l4">电压暂降大多在 1 秒内结束。撑过这 1 秒，设备就能继续运行</li>
+        <li data-i18n="pl.m1">原因大多始于厂外</li>
+        <li data-i18n="pl.m2">大多在 1 秒内结束，关键是撑过这 1 秒</li>
       </ul>
     </div>
     <button type="button" class="filmcard" data-film data-r style="--d:7">
-      <span class="ph"><img src="/images/film/before-after_cn.webp" data-i18n="film.thumb" data-i18n-attr="src" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i></span>
-      <span class="tx"><b data-i18n="film.t">TSP® 应用前后对比视频</b><small data-i18n="film.d">对比电压跌落时，未安装与已安装 TSP® 的设备。画面为 AI 情景再现。</small></span>
+      <span class="ph"><img src="/images/film/product_cn.webp" data-i18n="film.thumb" data-i18n-attr="src" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i></span>
+      <span class="tx"><b data-i18n="film.t">TSP® 产品介绍视频</b><small data-i18n="film.d">3D 展示内部结构与动作，约 4 分钟</small></span>
     </button>
   </div>
+  <div class="pop" id="pop-loss" popover role="dialog" aria-labelledby="pop-loss-t"><div class="hd"><b id="pop-loss-t" data-i18n="pl.h">瞬时停电事故带来的损失</b><button type="button" popovertarget="pop-loss" popovertargetaction="hide" data-i18n="film.x">关闭</button></div><p data-i18n="pl.lead">一台设备停机，损失不止于当时的产品，还可能波及产线、交期和客户信任。</p><dl><div><dt data-i18n="pl.c1">在制品报废</dt><dd data-i18n="pl.c1s">视工艺情况，加工中的晶圆、面板、电芯可能报废</dd></div><div><dt data-i18n="pl.c2">主要生产设备受损</dt><dd data-i18n="pl.c2s">急停、真空破坏、加热器偏差会给设备带来负担</dd></div><div><dt data-i18n="pl.c3">产出损失、重启成本</dt><dd data-i18n="pl.c3s">完成重启和重新验证之前，产线处于停顿</dd></div><div><dt data-i18n="pl.c4">不良率上升</dt><dd data-i18n="pl.c4s">重启初期的工艺偏差可能使不良增加</dd></div><div><dt data-i18n="pl.c5">交期延误、客户信任下降</dt><dd data-i18n="pl.c5s">交期和品质问题会影响客户的信任</dd></div></dl><h4 data-i18n="pl.s1">为何难以在厂内避免</h4><ul class="li"><li data-i18n="pl.l1">主要原因是雷击、台风、暴雪等自然现象和输配电系统故障，大多始于厂外</li><li data-i18n="pl.l2">在隔离故障区段的短暂时间内，正常区段的电压也会一同跌落</li><li data-i18n="pl.l3">邻近工厂的故障或大容量负载启动，也会经同一电网传导</li><li data-i18n="pl.l4">电压暂降大多在 1 秒内结束。撑过这 1 秒，设备就能继续运行</li></ul></div>
   <div class="band"><span data-i18n="pl.band">停下的是一台设备，损失却波及整条产线</span><span class="n">05</span></div>
 </section>
 
@@ -1247,7 +1265,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-spec" data-t="规格书要求" data-tk="thumb.spec">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">06</span><span data-i18n="ps.h">写入设备通用规格书的瞬时停电耐受要求</span></div>
-  <p class="lead" data-i18n="ps.lead">半导体、显示、电池企业在采购设备时，常以规格书要求电压暂降耐受能力。国际标准 SEMI F47 与客户自定的 1 秒完全停电基准，是两种不同的要求。</p>
+  <div class="leadrow"><p class="lead" data-i18n="ps.l">许多企业在设备采购规格书中要求电压暂降耐受能力。</p><button type="button" class="moreb" popovertarget="pop-spec" data-i18n="bar.more">查看详情</button></div>
   <div class="rule"></div>
   <div class="grid2">
     <div data-r style="--d:1">
@@ -1276,10 +1294,8 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <li><i class="s-f47"></i><span>SEMI F47</span></li>
         <li><i class="s-itic"></i><span>ITIC / CBEMA</span></li>
       </ul>
-      <p class="note" data-i18n="ps.svgnote">纵轴为相对额定值的残余电压（0% = 完全停电），横轴为持续时间。SEMI F47 并不要求耐受 1 秒完全停电。部分半导体厂商在自有规格书中另行要求耐受 1 秒 100% 停电，TSP® 在额定负载以内可补偿该条件。</p>
     </div>
     <div class="pills" data-r style="--d:2">
-      <div class="pill"><b>1</b><span data-i18n="ps.p1">规格书中的条款<small data-i18n="ps.p1s">「设备在 SEMI F47 等电压暂降标准所定义的跌落深度和持续时间条件下，须保持正常运行」</small></span></div>
       <div class="f47">
         <div class="f47h" data-i18n="f47.h">按跌落深度的条件：SEMI F47 与客户自定基准（1 秒完全停电）</div>
         <table class="f47t">
@@ -1291,9 +1307,10 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
           </tbody>
         </table>
       </div>
-      <div class="pill"><b>2</b><span data-i18n="ps.p4">解决方案：在设备前端加装 TSP®<small data-i18n="ps.p4s">标准补偿 1 秒，三相 100~200kVA 为 3 秒。持有 SEMI F47 评估报告（仅限评估型号）</small></span></div>
+      <div class="pill"><span data-i18n="ps.p4">解决方案：在设备前端加装 TSP®<small data-i18n="ps.p4m">标准补偿 1 秒，三相 100~200kVA 为 3 秒</small></span></div>
     </div>
   </div>
+  <div class="pop" id="pop-spec" popover role="dialog" aria-labelledby="pop-spec-t"><div class="hd"><b id="pop-spec-t" data-i18n="ps.h">写入设备通用规格书的瞬时停电耐受要求</b><button type="button" popovertarget="pop-spec" popovertargetaction="hide" data-i18n="film.x">关闭</button></div><p data-i18n="ps.lead">半导体、显示、电池企业在采购设备时，常以规格书要求电压暂降耐受能力。国际标准 SEMI F47 与客户自定的 1 秒完全停电基准，是两种不同的要求。</p><dl><div><dt data-i18n="ps.p1">规格书中的条款</dt><dd data-i18n="ps.p1s">「设备在 SEMI F47 等电压暂降标准所定义的跌落深度和持续时间条件下，须保持正常运行」</dd></div><div><dt data-i18n="ps.p4">解决方案：在设备前端加装 TSP®</dt><dd data-i18n="ps.p4s">标准补偿 1 秒，三相 100~200kVA 为 3 秒。持有 SEMI F47 评估报告（仅限评估型号）</dd></div></dl><p data-i18n="ps.svgnote">纵轴为相对额定值的残余电压（0% = 完全停电），横轴为持续时间。SEMI F47 并不要求耐受 1 秒完全停电。部分半导体厂商在自有规格书中另行要求耐受 1 秒 100% 停电，TSP® 在额定负载以内可补偿该条件。</p></div>
   <div class="band"><span data-i18n="ps.band">规格书要求的是「不停机」，TSP® 满足这一条件</span><span class="n">06</span></div>
 </section>
 
@@ -1301,7 +1318,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-adv key" data-t="工作原理" data-tk="thumb.6">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">07</span><span data-i18n="p6.h">TSP® 这样守护设备</span></div>
-  <p class="lead" data-i18n="p6.lead">平时将电网电源直接供给设备；电压跌落时切换至储存的能量，维持设备供电。</p>
+  <div class="leadrow"><p class="lead" data-i18n="p6.l">电压跌落时，以储存的能量维持设备供电。</p><button type="button" class="moreb" popovertarget="pop-how" data-i18n="bar.more">查看详情</button></div>
   <div class="rule"></div>
   <!-- 동작 5단계. 정본 = tsp-principle. 그림의 단계(data-phase)와 같이 켜진다 -->
   <ol class="flow5" id="flow5" data-r style="--d:1"><li><b>1</b><span data-i18n="p6.f1">正常运行</span></li><li><b>2</b><span data-i18n="p6.f2">发生电压暂降</span></li><li><b>3</b><span data-i18n="p6.f3">TSP® 补偿</span></li><li><b>4</b><span data-i18n="p6.f4">电网恢复</span></li><li><b>5</b><span data-i18n="p6.f5">恢复正常运行</span></li></ol>
@@ -1396,14 +1413,14 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       </div>
     </div>
     <div class="pills" data-r style="grid-template-columns:1fr;--d:2">
-      <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms 以内无缝切换<small data-i18n="p6.p1s">从检测到电压暂降至切换到补偿电源。补偿时间标准 1 秒，三相 100~200kVA 为 3 秒</small></span></div>
-      <div class="pill"><b>2</b><span data-i18n="p6.p2">无电池<small data-i18n="p6.p2s">超级电容（EDLC）建议使用期 7~10 年，因安装环境和运行条件而异</small></span></div>
-      <div class="pill"><b>3</b><span data-i18n="p6.p3">效率 98% 以上，无冷却风扇（50kVA 以下）<small data-i18n="p6.p3s">依据制造规格书。50kVA 以上（不含）型号使用冷却风扇</small></span></div>
-      <div class="pill"><b>4</b><span data-i18n="p6.p4">设备旁分散安装<small data-i18n="p6.p4s">从最需要的设备开始，分步导入</small></span></div>
-      <div class="pill"><b>5</b><span data-i18n="p6.p5">补偿履历自动记录<small data-i18n="p6.p5s">发生时间、电压、持续时间均留存为数据</small></span></div>
+      <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms 以内无缝切换<small data-i18n="p6.m1">补偿时间标准 1 秒，三相 100~200kVA 为 3 秒</small></span></div>
+      <div class="pill"><b>2</b><span data-i18n="p6.p2">无电池<small data-i18n="p6.m2">超级电容建议使用期 7~10 年</small></span></div>
+      <div class="pill"><b>3</b><span data-i18n="p6.p3">效率 98% 以上，无冷却风扇（50kVA 以下）</span></div>
+      <div class="pill"><b>4</b><span data-i18n="p6.p4">设备旁分散安装</span></div>
+      <div class="pill"><b>5</b><span data-i18n="p6.p5">补偿履历自动记录</span></div>
     </div>
   </div>
-  <dl class="gloss" data-r style="--d:3"><div><dt>SCR</dt><dd data-i18n="p6.g1">可瞬间接通和切断电源的半导体开关</dd></div><div><dt>EDLC</dt><dd data-i18n="p6.g2">代替电池储存能量的大容量电容器（超级电容）</dd></div><div><dt data-i18n="p6.g3k">逆变器</dt><dd data-i18n="p6.g3">将储存的直流电转换为设备使用的交流电</dd></div></dl>
+  <div class="pop" id="pop-how" popover role="dialog" aria-labelledby="pop-how-t"><div class="hd"><b id="pop-how-t" data-i18n="p6.h">TSP® 这样守护设备</b><button type="button" popovertarget="pop-how" popovertargetaction="hide" data-i18n="film.x">关闭</button></div><p data-i18n="p6.lead">平时将电网电源直接供给设备；电压跌落时切换至储存的能量，维持设备供电。</p><dl><div><dt data-i18n="p6.p1">2ms 以内无缝切换</dt><dd data-i18n="p6.p1s">从检测到电压暂降至切换到补偿电源。补偿时间标准 1 秒，三相 100~200kVA 为 3 秒</dd></div><div><dt data-i18n="p6.p2">无电池</dt><dd data-i18n="p6.p2s">超级电容（EDLC）建议使用期 7~10 年，因安装环境和运行条件而异</dd></div><div><dt data-i18n="p6.p3">效率 98% 以上，无冷却风扇（50kVA 以下）</dt><dd data-i18n="p6.p3s">依据制造规格书。50kVA 以上（不含）型号使用冷却风扇</dd></div><div><dt data-i18n="p6.p4">设备旁分散安装</dt><dd data-i18n="p6.p4s">从最需要的设备开始，分步导入</dd></div><div><dt data-i18n="p6.p5">补偿履历自动记录</dt><dd data-i18n="p6.p5s">发生时间、电压、持续时间均留存为数据</dd></div></dl><dl><div><dt>SCR</dt><dd data-i18n="p6.g1">可瞬间接通和切断电源的半导体开关</dd></div><div><dt>EDLC</dt><dd data-i18n="p6.g2">代替电池储存能量的大容量电容器（超级电容）</dd></div><div><dt data-i18n="p6.g3k">逆变器</dt><dd data-i18n="p6.g3">将储存的直流电转换为设备使用的交流电</dd></div></dl></div>
   <div class="band"><span data-i18n="p6.band">平时待机，仅在电压跌落的瞬间动作</span><span class="n">07</span></div>
 </section>
 
@@ -1411,7 +1428,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-ups" data-t="TSP 与 UPS" data-tk="thumb.ups">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">08</span><span data-i18n="pu.h">TSP® 与 UPS — 目的不同的两种电源保护</span></div>
-  <p class="lead" data-i18n="pu.lead">常有人问：「已经有 UPS，还需要 TSP® 吗？」两者目的不同。长时间停电用 UPS，生产设备的电压暂降用 TSP®。</p>
+  <div class="leadrow"><p class="lead" data-i18n="pu.l">两者目的不同。</p><button type="button" class="moreb" popovertarget="pop-ups" data-i18n="bar.more">查看详情</button></div>
   <div class="rule"></div>
   <table class="tb cmp" data-r style="--d:1">
     <thead><tr><th data-i18n="pu.c0">项目</th><th class="a" data-i18n="pu.c1">TSP® 电压暂降补偿装置</th><th data-i18n="pu.c2">UPS 不间断电源</th></tr></thead>
@@ -1420,11 +1437,11 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <tr><th data-i18n="pu.r2k">平时</th><td class="em" data-i18n="pu.r2a">电网电源直接通过（SCR 旁路），效率 98% 以上</td><td data-i18n="pu.r2b">在线式持续进行电力变换，产生变换损耗</td></tr>
         <tr><th data-i18n="pu.r3k">储能</th><td class="em" data-i18n="pu.r3a">EDLC（超级电容）</td><td data-i18n="pu.r3b">电池（铅酸、锂）</td></tr>
         <tr><th data-i18n="pu.r4k">补偿时间</th><td class="em" data-i18n="pu.r4a">标准 1 秒，三相 100~200kVA 为 3 秒，300kVA 以上因型号而异</td><td data-i18n="pu.r4b">数分钟以上（因电池容量而异）</td></tr>
-        <tr><th data-i18n="pu.r5k">大容量应用</th><td class="em" data-i18n="pu.r5a">从单台设备到主配电盘级 2,400kVA</td><td data-i18n="pu.r5b">容量越大，电池和安装空间也随之增加</td></tr>
         <tr><th data-i18n="pu.r6k">维护</th><td class="em" data-i18n="pu.r6a">无需更换电池。超级电容建议使用期 7~10 年，定期检查</td><td data-i18n="pu.r6b">需要管理电池寿命并定期更换</td></tr>
     </tbody>
   </table>
-  <div class="mix" data-r style="--d:2"><b data-i18n="pu.mix">TSP® + UPS</b><span data-i18n="pu.mixd">两者不能互相替代。需要停电备用的服务器和控制系统用 UPS，产线上的生产设备用 TSP®。已使用 UPS 的工厂，也可以为 UPS 未覆盖的设备加装 TSP®。</span></div>
+  <div class="mix" data-r style="--d:2"><b data-i18n="pu.mix">TSP® + UPS</b><span data-i18n="pu.m">两者不能互相替代，可在同一工厂内并用。</span></div>
+  <div class="pop" id="pop-ups" popover role="dialog" aria-labelledby="pop-ups-t"><div class="hd"><b id="pop-ups-t" data-i18n="pu.h">TSP® 与 UPS — 目的不同的两种电源保护</b><button type="button" popovertarget="pop-ups" popovertargetaction="hide" data-i18n="film.x">关闭</button></div><p data-i18n="pu.lead">常有人问：「已经有 UPS，还需要 TSP® 吗？」两者目的不同。长时间停电用 UPS，生产设备的电压暂降用 TSP®。</p><p data-i18n="pu.mixd">两者不能互相替代。需要停电备用的服务器和控制系统用 UPS，产线上的生产设备用 TSP®。已使用 UPS 的工厂，也可以为 UPS 未覆盖的设备加装 TSP®。</p><h4 data-i18n="pu.r5k">大容量应用</h4><dl><div><dt>TSP®</dt><dd data-i18n="pu.r5a">从单台设备到主配电盘级 2,400kVA</dd></div><div><dt>UPS</dt><dd data-i18n="pu.r5b">容量越大，电池和安装空间也随之增加</dd></div></dl></div>
   <div class="band"><span data-i18n="pu.band">长时间停电用 UPS，电压暂降用 TSP®</span><span class="n">08</span></div>
 </section>
 
@@ -1432,18 +1449,18 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section id="p9" class="page pg-line" data-t="系列" data-tk="thumb.5">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">09</span><span data-i18n="p5.h">产品系列</span></div>
-  <p class="lead" data-i18n="p5.lead">从守护单台设备的单相 0.5kVA，到主配电盘级的三相 2,400kVA。</p>
+  <p class="lead" data-i18n="p5.lead">从单台设备到主配电盘。</p>
   <div class="rule"></div>
   <div class="tiers">
-    <div class="tier" data-r style="--d:1"><div class="ph"><img src="../images/product/single_phase_v2.png" alt="단상 TSP"></div><div class="k">SINGLE PHASE</div><b>0.5 ~ 20<i>kVA</i></b><p data-i18n="p5.t1">单相 110~240V（因型号而异）。迷你、壁挂、立式。单台设备或控制电源</p></div>
-    <div class="tier em" data-r style="--d:2"><div class="ph"><img src="../images/product/three_phase_main.png" alt="삼상 TSP"></div><div class="k">THREE PHASE</div><b>5 ~ 200<i>kVA</i></b><p data-i18n="p5.t2">三相 208、220、380、440、480V（因型号而异）。机柜式。设备群或分配电盘</p></div>
-    <div class="tier" data-r style="--d:3"><div class="ph"><img src="../images/product/large_v2.png" alt="대용량 TSP"></div><div class="k">LARGE</div><b>300 ~ 2,400<i>kVA</i></b><p data-i18n="p5.t3">三相 208~480V（因型号而异）。主配电盘</p></div>
+    <div class="tier" data-r style="--d:1"><div class="ph"><img src="../images/product/single_phase_v2.png" alt="단상 TSP"></div><div class="k">SINGLE PHASE</div><b>0.5 ~ 20<i>kVA</i></b><p data-i18n="p5.t1" data-i18n-html>单相 110~240V（因型号而异）<br>单台设备、控制电源</p></div>
+    <div class="tier em" data-r style="--d:2"><div class="ph"><img src="../images/product/three_phase_main.png" alt="삼상 TSP"></div><div class="k">THREE PHASE</div><b>5 ~ 200<i>kVA</i></b><p data-i18n="p5.t2" data-i18n-html>三相 208~480V（因型号而异）<br>设备群、分配电盘</p></div>
+    <div class="tier" data-r style="--d:3"><div class="ph"><img src="../images/product/large_v2.png" alt="대용량 TSP"></div><div class="k">LARGE</div><b>300 ~ 2,400<i>kVA</i></b><p data-i18n="p5.t3" data-i18n-html>三相 208~480V（因型号而异）<br>主配电盘</p></div>
   </div>
   <dl class="common" data-r style="--d:4">
     <div><dt data-i18n="p5.k1">补偿时间</dt><dd data-i18n="p5.v1">标准 1 秒，三相 100~200kVA 为 3 秒。300kVA 以上为 1 秒或 3 秒（因型号而异）</dd></div>
     <div><dt data-i18n="p5.k2">切换时间</dt><dd data-i18n="p5.v2">2ms 以内无缝切换</dd></div>
     <div><dt data-i18n="p5.k3">储能</dt><dd data-i18n="p5.v3">EDLC（超级电容），无电池</dd></div>
-    <div><dt data-i18n="p5.k4">认证</dt><dd data-i18n="p5.v4">KC、CE、S-Mark、NRTL。认证范围因型号而异</dd></div>
+    <div><dt data-i18n="p5.k4">认证</dt><dd data-i18n="p5.v4">KC、CE、S-Mark、NRTL（因型号而异）</dd></div>
   </dl>
   <div class="band"><span data-i18n="p5.band">电压、容量和补偿时间在确认设备条件后按型号确定</span><span class="n">09</span></div>
 </section>
@@ -1453,7 +1470,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-sol" data-t="应用方式" data-tk="thumb.sol">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">10</span><span data-i18n="pc.h">TSP® 的三种应用方式 — 个别补偿、分组补偿、集中补偿</span></div>
-  <p class="lead" data-i18n="pc.lead">根据重要设备的数量和分布，从个别、分组、集中补偿中提出适合现场的方式。图中红色区域为 TSP® 的保护范围。</p>
+  <div class="leadrow"><p class="lead" data-i18n="pc.lead">按重要设备的数量和位置选择。红色区域为保护范围。</p><button type="button" class="moreb" popovertarget="pop-sol" data-i18n="bar.more">查看详情</button></div>
   <div class="rule"></div>
   <div class="sol3">
     <div class="sol" data-r style="--d:1">
@@ -1476,7 +1493,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <line class="w" x1="255" y1="88" x2="255" y2="98"/><rect class="tsp" x="239" y="98" width="32" height="17"/><text class="tl xs" x="255" y="110.5" text-anchor="middle">TSP</text><line class="w" x1="255" y1="115" x2="255" y2="125"/>
         <circle class="ld" cx="255" cy="138" r="13"/><text class="tl xs" x="255" y="142" text-anchor="middle">EQ</text>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">安装位置</dt><dd data-i18n="pc.a1">设备前端</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.a2">0.5~200kVA</dd><dt data-i18n="pc.k3">保护范围</dt><dd data-i18n="pc.a3">所选设备</dd><dt data-i18n="pc.k4">安装时停电范围</dt><dd data-i18n="pc.a4">该设备</dd><dt data-i18n="pc.k5">扩展</dt><dd data-i18n="pc.a5">按预算逐台扩展</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">安装位置</dt><dd data-i18n="pc.a1">设备前端</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.a2">0.5~200kVA</dd><dt data-i18n="pc.k3">保护范围</dt><dd data-i18n="pc.a3">所选设备</dd></dl>
     </div>
     <div class="sol" data-r style="--d:2">
       <div class="tag"><i>B</i><span data-i18n="pc.b">分组补偿</span></div>
@@ -1497,7 +1514,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <line class="w" x1="255" y1="88" x2="255" y2="125"/>
         <circle class="ld gen" cx="255" cy="138" r="13"/>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">安装位置</dt><dd data-i18n="pc.b1">分配电柜</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.b2">200kVA 以下</dd><dt data-i18n="pc.k3">保护范围</dt><dd data-i18n="pc.b3">该分配电柜下的设备</dd><dt data-i18n="pc.k4">安装时停电范围</dt><dd data-i18n="pc.b4">该分配电柜</dd><dt data-i18n="pc.k5">扩展</dt><dd data-i18n="pc.b5">以分配电柜为单位</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">安装位置</dt><dd data-i18n="pc.b1">分配电柜</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.b2">200kVA 以下</dd><dt data-i18n="pc.k3">保护范围</dt><dd data-i18n="pc.b3">该分配电柜下的设备</dd></dl>
     </div>
     <div class="sol" data-r style="--d:3">
       <div class="tag"><i>C</i><span data-i18n="pc.c">集中补偿</span></div>
@@ -1518,10 +1535,11 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <line class="w" x1="255" y1="88" x2="255" y2="125"/>
         <circle class="ld gen" cx="255" cy="138" r="13"/>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">安装位置</dt><dd data-i18n="pc.c1">主配电柜</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.c2">300~2,400kVA</dd><dt data-i18n="pc.k3">保护范围</dt><dd data-i18n="pc.c3">主配电柜所接全部负载</dd><dt data-i18n="pc.k4">安装时停电范围</dt><dd data-i18n="pc.c4">整个主配电柜</dd><dt data-i18n="pc.k5">扩展</dt><dd data-i18n="pc.c5">一次配齐全部容量</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">安装位置</dt><dd data-i18n="pc.c1">主配电柜</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.c2">300~2,400kVA</dd><dt data-i18n="pc.k3">保护范围</dt><dd data-i18n="pc.c3">主配电柜所接全部负载</dd></dl>
     </div>
   </div>
-  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">组合应用</b><span data-i18n="pc.mixd">三种方式可在同一工厂内组合使用。若只有部分设备重要，采用分组补偿或个别补偿可减少预算、安装空间和电气施工（视现场条件而定）。大于 200kVA 且小于 300kVA 的容量请另行咨询。</span></div>
+  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">组合应用</b><span data-i18n="pc.m">三种方式可在同一工厂内组合使用。</span></div>
+  <div class="pop" id="pop-sol" popover role="dialog" aria-labelledby="pop-sol-t"><div class="hd"><b id="pop-sol-t" data-i18n="pc.h">TSP® 的三种应用方式 — 个别补偿、分组补偿、集中补偿</b><button type="button" popovertarget="pop-sol" popovertargetaction="hide" data-i18n="film.x">关闭</button></div><table class="tb"><tr><th></th><th data-i18n="pc.a">个别补偿</th><th data-i18n="pc.b">分组补偿</th><th data-i18n="pc.c">集中补偿</th></tr><tr><th data-i18n="pc.k1">安装位置</th><td data-i18n="pc.a1">设备前端</td><td data-i18n="pc.b1">分配电柜</td><td data-i18n="pc.c1">主配电柜</td></tr><tr><th data-i18n="pc.k2">容量</th><td data-i18n="pc.a2">0.5~200kVA</td><td data-i18n="pc.b2">200kVA 以下</td><td data-i18n="pc.c2">300~2,400kVA</td></tr><tr><th data-i18n="pc.k3">保护范围</th><td data-i18n="pc.a3">所选设备</td><td data-i18n="pc.b3">该分配电柜下的设备</td><td data-i18n="pc.c3">主配电柜所接全部负载</td></tr><tr><th data-i18n="pc.k4">安装时停电范围</th><td data-i18n="pc.a4">该设备</td><td data-i18n="pc.b4">该分配电柜</td><td data-i18n="pc.c4">整个主配电柜</td></tr><tr><th data-i18n="pc.k5">扩展</th><td data-i18n="pc.a5">按预算逐台扩展</td><td data-i18n="pc.b5">以分配电柜为单位</td><td data-i18n="pc.c5">一次配齐全部容量</td></tr></table><p data-i18n="pc.mixd">三种方式可在同一工厂内组合使用。若只有部分设备重要，采用分组补偿或个别补偿可减少预算、安装空间和电气施工（视现场条件而定）。大于 200kVA 且小于 300kVA 的容量请另行咨询。</p></div>
   <div class="band"><span data-i18n="pc.band">只保护需要的设备和范围，从单台设备到整个配电盘</span><span class="n">10</span></div>
 </section>
 
@@ -1529,7 +1547,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-hmi sag" data-t="Sag-VIEWER" data-tk="thumb.7">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">11</span><span data-i18n="p7.h">通过 Sag-VIEWER™ 与产品屏幕查看补偿记录</span></div>
-  <p class="lead" data-i18n="p7.lead">以下为实际产品画面。在 SAG EVENT 中，可通过波形确认电网电压跌落的瞬间 TSP® 输出保持不变。</p>
+  <p class="lead" data-i18n="p7.lead">实际产品画面：电网电压跌落时，TSP® 输出保持不变。</p>
   <div class="rule"></div>
   <div class="grid2">
     <div class="shot" data-r style="--d:1" id="hmi-box" role="button" tabindex="0" aria-label="next screen"><span class="badge" id="hmi-badge" aria-hidden="true">2/5 &rsaquo;</span><img id="hmi-shot" src="../images/hmi/hmi_sag.webp" alt="TSP HMI" width="800" height="480"><span class="mk" aria-hidden="true"><i style="left:28.5%;top:27%">1</i><i style="left:28.5%;top:42%">2</i><i style="left:28.5%;top:58%">3</i><i style="left:28.5%;top:73%">4</i><i style="left:36.5%;top:21%">5</i><i style="left:36.5%;top:53%">6</i></span></div>
@@ -1543,7 +1561,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <button type="button" role="tab" data-s="setting" aria-selected="false">SETTING</button>
       </div>
       <p class="cap" id="hmi-cap" data-i18n="p7.c2">电压跌落至 0.3%、持续 0.970 秒的记录。上方输入中断，下方输出保持不变。</p>
-      <ol class="read" id="hmi-read"><li><b>1</b><span data-i18n="p7.r1">发生时间：电压暂降开始的时刻</span></li><li><b>2</b><span data-i18n="p7.r2">残余电压：跌落后剩余的电压</span></li><li><b>3</b><span data-i18n="p7.r3">持续时间：电压处于低位的时间</span></li><li><b>4</b><span data-i18n="p7.r4">电网恢复：在设定时间内恢复供电</span></li><li><b>5</b><span data-i18n="p7.r5">输入波形：来自电网的电压</span></li><li><b>6</b><span data-i18n="p7.r6">输出波形：TSP® 供给设备的电压</span></li></ol>
+      <ol class="read" id="hmi-read"><li><b>1</b><span data-i18n="p7.r1">发生时间</span></li><li><b>2</b><span data-i18n="p7.r2">残余电压</span></li><li><b>3</b><span data-i18n="p7.r3">持续时间</span></li><li><b>4</b><span data-i18n="p7.r4">电网恢复</span></li><li><b>5</b><span data-i18n="p7.r5">输入波形</span></li><li><b>6</b><span data-i18n="p7.r6">输出波形</span></li></ol>
       <div class="store" hidden>
         <span data-i18n="p7.c1">在同一画面查看输入输出电压、电流、直流充电率、检测与恢复电平。</span>
         <span data-i18n="p7.c2">电压跌落至 0.3%、持续 0.970 秒的记录。上方输入中断，下方输出保持不变。</span>
@@ -1553,7 +1571,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       </div>
     </div>
   </div>
-  <div class="hv" data-r style="--d:3"><div><b data-i18n="p7.v1k">产品屏幕（HMI）</b><span data-i18n="p7.v1">在产品自带的屏幕上查看状态、事件波形和历史。画面构成因型号而异。</span></div><div><b data-i18n="p7.v2k">Sag-VIEWER™（PC 软件）</b><span data-i18n="p7.v2">在办公室 PC 上汇总查看多台 TSP® 的事件数据。是否支持通信因型号而异。</span></div></div>
+  <div class="hv" data-r style="--d:3"><div><b data-i18n="p7.v1k">产品屏幕（HMI）</b><span data-i18n="p7.v1">在产品上查看状态、事件波形和历史（画面因型号而异）</span></div><div><b data-i18n="p7.v2k">Sag-VIEWER™（PC 软件）</b><span data-i18n="p7.v2">在 PC 上查看多台记录（通信支持因型号而异）</span></div></div>
   <div class="band"><span data-i18n="p7.band">何时发生、跌落多少、设备供电是否维持，均有记录可查</span><span class="n">11</span></div>
 </section>
 
@@ -1578,7 +1596,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page net" data-t="全球网络" data-tk="thumb.9">
   <div class="eyebrow">REFERENCE</div>
   <div class="h"><span class="no">13</span><span data-i18n="p9.h">全球网络</span></div>
-  <p class="lead" data-i18n="p9.lead">安养总部、上海技术支持中心、海外代理网络和韩国国内 8 家授权合作伙伴为客户提供支持。有供货业绩的市场不等于设有当地支持网点，支持方式将按市场另行说明。</p>
+  <p class="lead" data-i18n="p9.lead">安养总部、上海技术支持中心、海外代理网络和韩国国内 8 家合作伙伴提供支持。</p>
   <div class="rule"></div>
   <!-- 거점 정본 = 13.영업자료/대리점 관리/WESCO-대리점 LIST-V3.0.xlsx (2026-07-21). 대외 페이지엔 국가·도시만 표기(회사명·거래조건 비노출). 좌표는 world-map.png 픽셀 기준 -->
   <div class="mapwrap" data-r style="--d:1">
@@ -1625,19 +1643,19 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 </div>
 </div>
 
-<!-- 적용 전후 영상 창. 단추([data-film])를 누를 때만 YouTube 를 부른다 -->
+<!-- 제품 소개 영상 창. 단추([data-film])를 누를 때만 YouTube 를 부른다 -->
 <div class="film" id="film" role="dialog" aria-modal="true" aria-labelledby="film-t" hidden>
   <div class="box">
-    <div class="hd"><b id="film-t" data-i18n="film.t">TSP® 应用前后对比视频</b><button type="button" id="film-x" data-i18n="film.x">关闭</button></div>
+    <div class="hd"><b id="film-t" data-i18n="film.t">TSP® 产品介绍视频</b><button type="button" id="film-x" data-i18n="film.x">关闭</button></div>
     <div class="fr" id="film-fr"></div>
-    <a id="film-go" href="/zh-cn/videos/tsp-before-after/" data-i18n-href="film.page" data-i18n="film.go" target="_blank" rel="noopener">视频无法显示？请打开视频页面</a>
-    <meta id="film-id" data-i18n="film.id" data-i18n-attr="content" content="c45UkHi8Um4">
+    <a id="film-go" href="https://www.youtube.com/watch?v=kubIZ_Yg0q4" data-i18n-href="film.page" data-i18n="film.go" target="_blank" rel="noopener">视频无法显示时请点击这里</a>
+    <meta id="film-id" data-i18n="film.id" data-i18n-attr="content" content="kubIZ_Yg0q4">
   </div>
 </div>
 <div class="pnav" id="pnav"><button type="button" id="pprev" aria-label="prev">‹</button><span id="ppg">1 / 13</span><button type="button" id="pnext" aria-label="next">›</button><button type="button" id="pexit" aria-label="exit">ESC</button></div>
 
 
-<script>window.__dict={"meta.description": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。了解面向半导体、显示及一般制造业的产品系列、工作原理、应用案例和公司信息。", "meta.title": "TSP® 电压暂降补偿装置 | WESCO", "meta.ogTitle": "TSP® 电压暂降补偿装置 | WESCO", "meta.ogDescription": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。了解面向半导体、显示及一般制造业的产品系列、工作原理、应用案例和公司信息。", "meta.ogImageAlt": "WESCO TSP 电压暂降补偿装置产品阵容", "meta.twitterTitle": "TSP® 电压暂降补偿装置 | WESCO", "meta.twitterDescription": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。了解面向半导体、显示及一般制造业的产品系列、工作原理、应用案例和公司信息。", "bar.sub": "公司简介 · 2026", "bar.present": "演示模式", "bar.fxOn": "特效 ON", "bar.blog": "技术资料", "bar.contact": "联系我们", "bar.blogUrl": "/blog/en/", "bar.videosUrl": "/videos/#zh-CN", "bar.contactUrl": "https://tsp.wesco.works/cn/?s=nav_intro#contact", "thumb.1": "封面", "c.eyebrow": "COMPANY PROFILE · 2026", "c.h1": "电压暂降补偿装置<br><em>TSP®<\/em>", "c.sl": "WESCO 电压暂降补偿装置 TSP®，守护您宝贵的生产设备。", "c.cat": "索取产品目录", "c.catUrl": "https://tsp.wesco.works/cn/?s=intro_catalog#catalog", "c.s1": "UNITS", "c.s2": "COMPANIES", "c.s3": "GLOBAL MARKETS", "c.s4": "SINCE 2001", "c.ft": "WESCO Co., Ltd. · 安养总部", "thumb.2": "公司简介", "p2.h": "公司简介", "p2.intro": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。TSP® 是 The Second POWER 的简称。产品系列覆盖单相 0.5kVA 至三相 2,400kVA。", "p2.k1": "成立", "p2.v1": "2001 年 1 月", "p2.k2": "业务", "p2.v2": "电压暂降补偿装置 TSP® 制造、电能质量咨询", "p2.k3": "办公地点", "p2.v3": "总部·研究所 京畿道安养", "p2.k4": "认证", "p2.v4": "ISO 9001、ISO 14001、INNO-BIZ、KC、CE、S-Mark、NRTL（产品认证因型号而异）", "p2.k5": "海外", "p2.v5": "供货 15 个以上市场、千万美元出口塔奖（2018）", "p2.m1": "累计供货台数", "p2.m2": "供货企业数", "p2.band": "25 年 · 一个领域", "thumb.3": "发展历程", "p3.h": "发展历程", "p3.lead": "2001 年起步于电压暂降补偿装置业务，如今 TSP® 已供货 15 个以上市场。", "p3.e1": "创立期 · ~2010", "p3.e1a": "韩光浩代表创立（2001）", "p3.e1b": "开展电压暂降补偿装置业务", "p3.e1c": "ISO 9001 · 14001 · INNO-BIZ 认证", "p3.e1d": "供货 DB HiTek", "p3.e1e": "向现代制铁唐津供应 TSP®", "p3.e2": "技术确立 · ~2017", "p3.e2a": "升格为企业附属研究所", "p3.e2b": "TSP® 商标注册 · CE · S-Mark 认证", "p3.e2c": "现代·起亚 / LG Display 国内外供货", "p3.e2d": "出口 SONY（日本）", "p3.e2e": "供货三星电机 · LG Innotek · Simmtech", "p3.e2f": "供货 LG 新能源 韩国·波兰", "p3.e3": "全球扩张 · ~2022", "p3.e3a": "荣获千万美元出口塔奖（2018）", "p3.e3b": "出口 NXP · X-FAB（马来西亚）", "p3.e3c": "出口 BOE · 维信诺（中国）", "p3.e3d": "出口 Volta Energy Solution（匈牙利）", "p3.e3e": "供货 SK Chemicals · onsemi · 乐天世界", "p3.e3f": "供货 TSMC · ASE · UMC · INNOLUX（台湾）", "p3.e3g": "供货 MAX CHIP（中国）", "p3.e4": "全球深化 · ~2024", "p3.e4a": "供货 Nanya PCB · KINSUS（台湾）", "p3.e4i": "供货 TSMC（台湾）", "p3.e4b": "供货万都（墨西哥）", "p3.e4c": "出口 Hana Micron · SI-FLEX（越南）", "p3.e4d": "出口 LG-TORAY（匈牙利）", "p3.e4e": "现代·起亚 3 年独家供货", "p3.e4f": "供货乐天蚕室 · 三星爱宝乐园", "p3.e5": "25 周年 · 现在（2025～）", "p3.e5a": "供货 Nanya Technology · Mosel Vitelic（台湾）", "p3.e4g": "取得美国 NRTL 认证 · Sag-VIEWER™ 升级", "p3.e5b": "创立 25 周年（2026）", "p3.e4h": "累计供货 50,000 台 · 900 家客户 · 全球 15 个以上市场", "p3.band": "2001 年成立 — 2026 年 25 周年", "thumb.4": "设备为何停机", "p4.h": "0.1 秒电压暂降，设备为何停机", "p4.lead": "电压暂降（晃电）是指电压短时跌落至额定值的 10~90%；短时中断是指电压不足 10%、几乎断电。大多在 1 秒内结束，但生产设备可能就在此时停机。<small>依据 IEEE 1159。电压暂降持续 0.5 周波~1 分钟，短时中断持续 0.5 周波~3 秒<\/small>", "p4.s1": "电压恢复了，产线却不能马上恢复", "p4.li1": "控制电源、接触器、PLC、电机驱动器在短暂的电压跌落时也可能断开或保护停机", "p4.li2": "停机的设备需要重新启动和重新验证，视工艺需数小时至数日", "p4.li3": "依赖真空、温度、气体条件的工艺，一旦停机可能需要从头开始", "p4.s2": "各行业的表现", "p4.i1": "半导体", "p4.i2": "显示器", "p4.i3": "二次电池", "p4.i4": "汽车", "p4.i5": "PCB", "p4.i6": "钢铁、金属", "p4.i7": "轮胎、化工", "p4.i8": "国家基础设施", "p4.band": "停电统计中看不到，但生产现场会停下来", "thumb.loss": "事故损失", "pl.h": "瞬时停电事故带来的损失", "pl.lead": "一台设备停机，损失不止于当时的产品，还可能波及产线、交期和客户信任。", "pl.c1": "在制品报废", "pl.c1s": "视工艺情况，加工中的晶圆、面板、电芯可能报废", "pl.c2": "主要生产设备受损", "pl.c2s": "急停、真空破坏、加热器偏差会给设备带来负担", "pl.c3": "产出损失、重启成本", "pl.c3s": "完成重启和重新验证之前，产线处于停顿", "pl.c4": "不良率上升", "pl.c4s": "重启初期的工艺偏差可能使不良增加", "pl.c5": "交期延误、客户信任下降", "pl.c5s": "交期和品质问题会影响客户的信任", "pl.s1": "为何难以在厂内避免", "pl.l1": "主要原因是雷击、台风、暴雪等自然现象和输配电系统故障，大多始于厂外", "pl.l2": "在隔离故障区段的短暂时间内，正常区段的电压也会一同跌落", "pl.l3": "邻近工厂的故障或大容量负载启动，也会经同一电网传导", "pl.l4": "电压暂降大多在 1 秒内结束。撑过这 1 秒，设备就能继续运行", "pl.band": "停下的是一台设备，损失却波及整条产线", "thumb.spec": "规格书要求", "ps.h": "写入设备通用规格书的瞬时停电耐受要求", "ps.lead": "半导体、显示、电池企业在采购设备时，常以规格书要求电压暂降耐受能力。国际标准 SEMI F47 与客户自定的 1 秒完全停电基准，是两种不同的要求。", "ps.tspl1": "TSP® 补偿区域", "ps.tspl2": "以额定 1 秒型号为准，可补偿至残余电压 0%（100% 停电）", "ps.pvd": "1 秒 · 100% 停电", "ps.okl": "适用客户自定基准的设备须耐受的区域", "ps.pvl": "客户自定基准（1 秒完全停电）", "ps.xl": "持续时间（秒）— 瞬时停电持续的时间", "ps.yl": "残余电压（额定 %）· 0 = 完全停电", "ps.svgnote": "纵轴为相对额定值的残余电压（0% = 完全停电），横轴为持续时间。SEMI F47 并不要求耐受 1 秒完全停电。部分半导体厂商在自有规格书中另行要求耐受 1 秒 100% 停电，TSP® 在额定负载以内可补偿该条件。", "ps.p1s": "「设备在 SEMI F47 等电压暂降标准所定义的跌落深度和持续时间条件下，须保持正常运行」", "ps.p1": "规格书中的条款", "ps.p2s": "以 SEMI F47 · IEC 61000-4-11 · ITIC 为基础，部分半导体厂商进一步要求耐受 1 秒完全断电", "ps.p2": "比国际标准更严格的自有规格", "ps.p4s": "标准补偿 1 秒，三相 100~200kVA 为 3 秒。持有 SEMI F47 评估报告（仅限评估型号）", "ps.p4": "解决方案：在设备前端加装 TSP®", "ps.band": "规格书要求的是「不停机」，TSP® 满足这一条件", "thumb.5": "系列", "p5.h": "产品系列", "p5.lead": "从守护单台设备的单相 0.5kVA，到主配电盘级的三相 2,400kVA。", "p5.t1": "单相 110~240V（因型号而异）。迷你、壁挂、立式。单台设备或控制电源", "p5.t2": "三相 208、220、380、440、480V（因型号而异）。机柜式。设备群或分配电盘", "p5.t3": "三相 208~480V（因型号而异）。主配电盘", "p5.band": "电压、容量和补偿时间在确认设备条件后按型号确定", "thumb.6": "工作原理", "p6.h": "TSP® 这样守护设备", "p6.lead": "平时将电网电源直接供给设备；电压跌落时切换至储存的能量，维持设备供电。", "p6.badge": "2ms 以内切换，标准补偿 1 秒", "p6.st1": "平时 · SCR 导通（旁路）", "p6.st2": "检测到电压暂降", "p6.st3": "SCR 断开 → EDLC 补偿", "p6.st4": "电网恢复 · EDLC 充电", "p6.level": "EDLC 充放电状态（动作示意）", "p6.edlcReady": "EDLC 已充满 · 待机", "p6.edlcDischarge": "EDLC 放电中 → 为负载设备供电", "p6.edlcRecharge": "电网供电 → EDLC 充电中", "p6.load": "设备正常运行", "p6.loadc": "暂降期间持续运行", "p6.slow": "为便于理解，时间已放慢", "p6.svgnote": "平时 SCR 导通(旁路)  ·  停电时断开 SCR → EDLC · 逆变器 · TR 向负载供电", "p6.p1s": "从检测到电压暂降至切换到补偿电源。补偿时间标准 1 秒，三相 100~200kVA 为 3 秒", "p6.p1": "2ms 以内无缝切换", "p6.p2s": "超级电容（EDLC）建议使用期 7~10 年，因安装环境和运行条件而异", "p6.p2": "无电池", "p6.p3s": "依据制造规格书。50kVA 以上（不含）型号使用冷却风扇", "p6.p3": "效率 98% 以上，无冷却风扇（50kVA 以下）", "p6.p4s": "从最需要的设备开始，分步导入", "p6.p4": "设备旁分散安装", "p6.p5s": "发生时间、电压、持续时间均留存为数据", "p6.p5": "补偿履历自动记录", "p6.band": "平时待机，仅在电压跌落的瞬间动作", "thumb.ups": "TSP 与 UPS", "pu.h": "TSP® 与 UPS — 目的不同的两种电源保护", "pu.lead": "常有人问：「已经有 UPS，还需要 TSP® 吗？」两者目的不同。长时间停电用 UPS，生产设备的电压暂降用 TSP®。", "pu.c0": "项目", "pu.c1": "TSP® 电压暂降补偿装置", "pu.c2": "UPS 不间断电源", "pu.r1k": "核心目的", "pu.r1a": "在电压暂降和短时中断时维持生产设备供电", "pu.r1b": "停电时维持负载（备用电源）、稳定电源", "pu.r2k": "平时", "pu.r2a": "电网电源直接通过（SCR 旁路），效率 98% 以上", "pu.r2b": "在线式持续进行电力变换，产生变换损耗", "pu.r3k": "储能", "pu.r3a": "EDLC（超级电容）", "pu.r3b": "电池（铅酸、锂）", "pu.r4k": "补偿时间", "pu.r4a": "标准 1 秒，三相 100~200kVA 为 3 秒，300kVA 以上因型号而异", "pu.r4b": "数分钟以上（因电池容量而异）", "pu.r5k": "大容量应用", "pu.r5a": "从单台设备到主配电盘级 2,400kVA", "pu.r5b": "容量越大，电池和安装空间也随之增加", "pu.r6k": "维护", "pu.r6a": "无需更换电池。超级电容建议使用期 7~10 年，定期检查", "pu.r6b": "需要管理电池寿命并定期更换", "pu.mix": "TSP® + UPS", "pu.mixd": "两者不能互相替代。需要停电备用的服务器和控制系统用 UPS，产线上的生产设备用 TSP®。已使用 UPS 的工厂，也可以为 UPS 未覆盖的设备加装 TSP®。", "pu.band": "长时间停电用 UPS，电压暂降用 TSP®", "thumb.sol": "应用方式", "pc.h": "TSP® 的三种应用方式 — 个别补偿、分组补偿、集中补偿", "pc.lead": "根据重要设备的数量和分布，从个别、分组、集中补偿中提出适合现场的方式。图中红色区域为 TSP® 的保护范围。", "pc.a": "个别补偿", "pc.as": "重要设备较少或分散时", "pc.k1": "安装位置", "pc.k2": "容量", "pc.k3": "保护范围", "pc.k4": "安装时停电范围", "pc.k5": "扩展", "pc.a1": "设备前端", "pc.a2": "0.5~200kVA", "pc.a3": "所选设备", "pc.a4": "该设备", "pc.a5": "按预算逐台扩展", "pc.b": "分组补偿", "pc.bs": "重要设备集中在同一分配电柜时", "pc.b1": "分配电柜", "pc.b2": "200kVA 以下", "pc.b3": "该分配电柜下的设备", "pc.b4": "该分配电柜", "pc.b5": "以分配电柜为单位", "pc.c": "集中补偿", "pc.cs": "几乎所有设备都重要时", "pc.c1": "主配电柜", "pc.c2": "300~2,400kVA", "pc.c3": "主配电柜所接全部负载", "pc.c4": "整个主配电柜", "pc.c5": "一次配齐全部容量", "pc.mix": "组合应用", "pc.mixd": "三种方式可在同一工厂内组合使用。若只有部分设备重要，采用分组补偿或个别补偿可减少预算、安装空间和电气施工（视现场条件而定）。大于 200kVA 且小于 300kVA 的容量请另行咨询。", "pc.band": "只保护需要的设备和范围，从单台设备到整个配电盘", "thumb.7": "Sag-VIEWER", "p7.h": "通过 Sag-VIEWER™ 与产品屏幕查看补偿记录", "p7.lead": "以下为实际产品画面。在 SAG EVENT 中，可通过波形确认电网电压跌落的瞬间 TSP® 输出保持不变。", "p7.c1": "在同一画面查看输入输出电压、电流、直流充电率、检测与恢复电平。", "p7.c2": "电压跌落至 0.3%、持续 0.970 秒的记录。上方输入中断，下方输出保持不变。", "p7.c3": "断路器开合、启动、停止的历史连同时间一并保存。", "p7.c4": "按时、日、月、年查看视在、有功、无功功率和累计电量。", "p7.c5": "查看并调整检测电平、恢复滞后和补偿时间。", "p7.hint": "点击菜单可切换实际画面", "p7.band": "何时发生、跌落多少、设备供电是否维持，均有记录可查", "thumb.8": "全球业绩", "p8.h": "全球业绩", "p8.lead": "累计 50,000 台以上 · 900 家以上企业 · 全球 15 个以上市场。", "p8.g1": "半导体", "p8.g2": "显示 · 玻璃", "p8.g3": "汽车", "p8.g4": "PCB", "p8.g5": "化工 · 二次电池", "p8.g6": "多种产业领域", "p8.note": "客户标识排列不分先后，包含直接交易及通过设备制造商供货的业绩。", "p8.band": "与全球顶级制造商同行的 25 年", "thumb.9": "全球网络", "p9.h": "全球网络", "p9.lead": "安养总部、上海技术支持中心、海外代理网络和韩国国内 8 家授权合作伙伴为客户提供支持。有供货业绩的市场不等于设有当地支持网点，支持方式将按市场另行说明。", "p9.n0": "韩国 · 总部（安养）", "p9.n1": "日本", "p9.n2": "中国上海 · 技术支持中心", "p9.n3": "台湾", "p9.n4": "越南", "p9.n5": "马来西亚", "p9.n6": "新加坡", "p9.lg1": "总部", "p9.lg2": "代理、技术支持中心", "p9.lg3": "有供货业绩的市场（非当地网点）", "p9.c0": "韩国 · 总部", "p9.k1": "技术支持中心", "p9.k1a": "中国上海", "p9.k2": "海外代理网络", "p9.c2": "日本", "p9.c1": "中国", "p9.c3": "台湾", "p9.c4": "越南", "p9.c5": "马来西亚", "p9.c16": "新加坡", "p9.k3": "韩国国内授权合作伙伴 · 8 家", "p9.k4": "全球供货实绩", "p9.c6": "印度尼西亚", "p9.c7": "印度", "p9.c8": "美国", "p9.c9": "墨西哥", "p9.c10": "德国", "p9.c11": "波兰", "p9.c12": "捷克", "p9.c13": "斯洛伐克", "p9.c14": "匈牙利", "p9.c15": "土耳其", "p9.band": "如需当地支持，请在咨询时注明安装地点", "thumb.10": "联系方式", "b.h": "瞬时停电无法阻止，<br><em>但损失可以避免。<\/em>", "b.a1": "京畿道安养市万安区 (总部·研究所)", "b.s1": "事业开发本部 Earl Han", "b.tel": "+82-31-460-0000", "b.cta": "<b>TSP® 选型咨询<\/b>——只需告知电压、相数（单相/三相）、负载 kVA、所需补偿时间四项，我们即可推荐合适的型号。", "b.yt": "YouTube 频道", "b.yts": "观看公司·产品视频", "bar.fxOff": "特效 OFF", "bar.rotate": "横屏观看效果更佳", "f47.h": "按跌落深度的条件：SEMI F47 与客户自定基准（1 秒完全停电）", "f47.c1": "残余电压", "f47.c2": "跌落幅度", "f47.c3": "持续时间", "f47.pv": "客户自定基准", "f47.t1": "0.2 秒", "f47.t2": "0.5 秒", "f47.t3": "1 秒", "bar.videos": "视频", "c.val": "0.1 秒的电压暂降，<br>可能导致数小时的停产。", "c.film": "观看 TSP® 应用前后对比", "c.rev": "评估我的设备", "c.revUrl": "https://tsp.wesco.works/cn/?s=intro_review#contact", "film.id": "c45UkHi8Um4", "film.page": "/zh-cn/videos/tsp-before-after/", "film.thumb": "/images/film/before-after_cn.webp", "film.t": "TSP® 应用前后对比视频", "film.d": "对比电压跌落时，未安装与已安装 TSP® 的设备。画面为 AI 情景再现。", "film.x": "关闭", "film.go": "视频无法显示？请打开视频页面", "p3.more": "查看详细历程", "p3.less": "仅看主要历程", "p4.d1": "检测到电压异常时设备自行停机，真空和气体条件被破坏", "p4.d2": "24 小时连续生产，短暂停机也可能造成在制品损失", "p4.d3": "电极涂布与装配为连续产线，不良可能按卷、按批扩散", "p4.d4": "焊接、涂装线的机器人控制器和 PLC 可能停机", "p4.d5": "依据设备规格、控制回路和电压记录，先找出薄弱设备", "p6.f1": "正常运行", "p6.f2": "发生电压暂降", "p6.f3": "TSP® 补偿", "p6.f4": "电网恢复", "p6.f5": "恢复正常运行", "p6.g1": "可瞬间接通和切断电源的半导体开关", "p6.g2": "代替电池储存能量的大容量电容器（超级电容）", "p6.g3k": "逆变器", "p6.g3": "将储存的直流电转换为设备使用的交流电", "p5.k1": "补偿时间", "p5.v1": "标准 1 秒，三相 100~200kVA 为 3 秒。300kVA 以上为 1 秒或 3 秒（因型号而异）", "p5.k2": "切换时间", "p5.v2": "2ms 以内无缝切换", "p5.k3": "储能", "p5.v3": "EDLC（超级电容），无电池", "p5.k4": "认证", "p5.v4": "KC、CE、S-Mark、NRTL。认证范围因型号而异", "p7.r1": "发生时间：电压暂降开始的时刻", "p7.r2": "残余电压：跌落后剩余的电压", "p7.r3": "持续时间：电压处于低位的时间", "p7.r4": "电网恢复：在设定时间内恢复供电", "p7.r5": "输入波形：来自电网的电压", "p7.r6": "输出波形：TSP® 供给设备的电压", "p7.v1k": "产品屏幕（HMI）", "p7.v1": "在产品自带的屏幕上查看状态、事件波形和历史。画面构成因型号而异。", "p7.v2k": "Sag-VIEWER™（PC 软件）", "p7.v2": "在办公室 PC 上汇总查看多台 TSP® 的事件数据。是否支持通信因型号而异。", "p4.d1u": "/blog/en/semiconductor-fab-voltage-sag/", "p4.d2u": "/blog/en/display-fab-power-quality/", "p4.d3u": "/blog/en/ev-battery-plant-power-quality/", "p4.d4u": "/blog/en/automotive-line-voltage-sag/", "p4.d5u": "/blog/en/pcb-plant-voltage-sag/"};</script>
+<script>window.__dict={"meta.description": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。了解面向半导体、显示及一般制造业的产品系列、工作原理、应用案例和公司信息。", "meta.title": "TSP® 电压暂降补偿装置 | WESCO", "meta.ogTitle": "TSP® 电压暂降补偿装置 | WESCO", "meta.ogDescription": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。了解面向半导体、显示及一般制造业的产品系列、工作原理、应用案例和公司信息。", "meta.ogImageAlt": "WESCO TSP 电压暂降补偿装置产品阵容", "meta.twitterTitle": "TSP® 电压暂降补偿装置 | WESCO", "meta.twitterDescription": "WESCO 成立于 2001 年，是电压暂降补偿装置 TSP® 的专业制造商。了解面向半导体、显示及一般制造业的产品系列、工作原理、应用案例和公司信息。", "bar.sub": "公司简介 · 2026", "bar.present": "演示模式", "bar.fxOn": "特效 ON", "bar.blog": "技术资料", "bar.contact": "联系我们", "bar.blogUrl": "/blog/en/", "bar.videosUrl": "/videos/#zh-CN", "bar.contactUrl": "https://tsp.wesco.works/cn/?s=nav_intro#contact", "thumb.1": "封面", "c.eyebrow": "COMPANY PROFILE · 2026", "c.h1": "电压暂降补偿装置<br><em>TSP®<\/em>", "c.sl": "WESCO 电压暂降补偿装置 TSP®，守护您宝贵的生产设备。", "c.cat": "索取产品目录", "c.catUrl": "https://tsp.wesco.works/cn/?s=intro_catalog#catalog", "c.s1": "UNITS", "c.s2": "COMPANIES", "c.s3": "GLOBAL MARKETS", "c.s4": "SINCE 2001", "c.ft": "WESCO Co., Ltd. · 安养总部", "thumb.2": "公司简介", "p2.h": "公司简介", "p2.intro": "WESCO 成立于 2001 年，专业制造电压暂降补偿装置 TSP®。产品覆盖单相 0.5kVA 至三相 2,400kVA。", "p2.k1": "成立", "p2.v1": "2001 年 1 月", "p2.k3": "办公地点", "p2.v3": "总部·研究所 京畿道安养", "p2.k4": "认证", "p2.v4": "ISO 9001、ISO 14001、INNO-BIZ、KC、CE、S-Mark、NRTL（产品认证因型号而异）", "p2.k5": "海外", "p2.v5": "供货 15 个以上市场、千万美元出口塔奖（2018）", "p2.m1": "累计供货台数", "p2.m2": "供货企业数", "p2.band": "25 年 · 一个领域", "thumb.3": "发展历程", "p3.h": "发展历程", "p3.lead": "自 2001 年起，专注电压暂降补偿装置。", "p3.e1": "创立期 · ~2010", "p3.e1a": "韩光浩代表创立（2001）", "p3.e1b": "开展电压暂降补偿装置业务", "p3.e1c": "ISO 9001 · 14001 · INNO-BIZ 认证", "p3.e1d": "供货 DB HiTek", "p3.e1e": "向现代制铁唐津供应 TSP®", "p3.e2": "技术确立 · ~2017", "p3.e2a": "升格为企业附属研究所", "p3.e2b": "TSP® 商标注册 · CE · S-Mark 认证", "p3.e2c": "现代·起亚 / LG Display 国内外供货", "p3.e2d": "出口 SONY（日本）", "p3.e2e": "供货三星电机 · LG Innotek · Simmtech", "p3.e2f": "供货 LG 新能源 韩国·波兰", "p3.e3": "全球扩张 · ~2022", "p3.e3a": "荣获千万美元出口塔奖（2018）", "p3.e3b": "出口 NXP · X-FAB（马来西亚）", "p3.e3c": "出口 BOE · 维信诺（中国）", "p3.e3d": "出口 Volta Energy Solution（匈牙利）", "p3.e3e": "供货 SK Chemicals · onsemi · 乐天世界", "p3.e3f": "供货 TSMC · ASE · UMC · INNOLUX（台湾）", "p3.e3g": "供货 MAX CHIP（中国）", "p3.e4": "全球深化 · ~2024", "p3.e4a": "供货 Nanya PCB · KINSUS（台湾）", "p3.e4i": "供货 TSMC（台湾）", "p3.e4b": "供货万都（墨西哥）", "p3.e4c": "出口 Hana Micron · SI-FLEX（越南）", "p3.e4d": "出口 LG-TORAY（匈牙利）", "p3.e4e": "现代·起亚 3 年独家供货", "p3.e4f": "供货乐天蚕室 · 三星爱宝乐园", "p3.e5": "25 周年 · 现在（2025～）", "p3.e5a": "供货 Nanya Technology · Mosel Vitelic（台湾）", "p3.e4g": "取得美国 NRTL 认证 · Sag-VIEWER™ 升级", "p3.e5b": "创立 25 周年（2026）", "p3.e4h": "累计供货 50,000 台 · 900 家客户 · 全球 15 个以上市场", "p3.band": "2001 年成立 — 2026 年 25 周年", "thumb.4": "设备为何停机", "p4.h": "0.1 秒电压暂降，设备为何停机", "p4.lead": "电压暂降（晃电）是指电压短时跌落至额定值的 10~90%；短时中断是指电压不足 10%、几乎断电。大多在 1 秒内结束，但生产设备可能就在此时停机。<small>依据 IEEE 1159。电压暂降持续 0.5 周波~1 分钟，短时中断持续 0.5 周波~3 秒<\/small>", "p4.s1": "电压恢复了，产线却不能马上恢复", "p4.li1": "控制电源、接触器、PLC、电机驱动器在短暂的电压跌落时也可能断开或保护停机", "p4.li2": "停机的设备需要重新启动和重新验证，视工艺需数小时至数日", "p4.li3": "依赖真空、温度、气体条件的工艺，一旦停机可能需要从头开始", "p4.s2": "各行业可能出现的影响", "p4.i1": "半导体", "p4.i2": "显示器", "p4.i3": "二次电池", "p4.i4": "汽车", "p4.i5": "PCB", "p4.i6": "钢铁、金属", "p4.i7": "轮胎、化工", "p4.i8": "国家基础设施", "p4.band": "停电统计中看不到，但生产现场会停下来", "thumb.loss": "事故损失", "pl.h": "瞬时停电事故带来的损失", "pl.lead": "一台设备停机，损失不止于当时的产品，还可能波及产线、交期和客户信任。", "pl.c1": "在制品报废", "pl.c1s": "视工艺情况，加工中的晶圆、面板、电芯可能报废", "pl.c2": "主要生产设备受损", "pl.c2s": "急停、真空破坏、加热器偏差会给设备带来负担", "pl.c3": "产出损失、重启成本", "pl.c3s": "完成重启和重新验证之前，产线处于停顿", "pl.c4": "不良率上升", "pl.c4s": "重启初期的工艺偏差可能使不良增加", "pl.c5": "交期延误、客户信任下降", "pl.c5s": "交期和品质问题会影响客户的信任", "pl.s1": "为何难以在厂内避免", "pl.l1": "主要原因是雷击、台风、暴雪等自然现象和输配电系统故障，大多始于厂外", "pl.l2": "在隔离故障区段的短暂时间内，正常区段的电压也会一同跌落", "pl.l3": "邻近工厂的故障或大容量负载启动，也会经同一电网传导", "pl.l4": "电压暂降大多在 1 秒内结束。撑过这 1 秒，设备就能继续运行", "pl.band": "停下的是一台设备，损失却波及整条产线", "thumb.spec": "规格书要求", "ps.h": "写入设备通用规格书的瞬时停电耐受要求", "ps.lead": "半导体、显示、电池企业在采购设备时，常以规格书要求电压暂降耐受能力。国际标准 SEMI F47 与客户自定的 1 秒完全停电基准，是两种不同的要求。", "ps.tspl1": "TSP® 补偿区域", "ps.tspl2": "以额定 1 秒型号为准，可补偿至残余电压 0%（100% 停电）", "ps.pvd": "1 秒 · 100% 停电", "ps.okl": "适用客户自定基准的设备须耐受的区域", "ps.pvl": "客户自定基准（1 秒完全停电）", "ps.xl": "持续时间（秒）— 瞬时停电持续的时间", "ps.yl": "残余电压（额定 %）· 0 = 完全停电", "ps.svgnote": "纵轴为相对额定值的残余电压（0% = 完全停电），横轴为持续时间。SEMI F47 并不要求耐受 1 秒完全停电。部分半导体厂商在自有规格书中另行要求耐受 1 秒 100% 停电，TSP® 在额定负载以内可补偿该条件。", "ps.p1s": "「设备在 SEMI F47 等电压暂降标准所定义的跌落深度和持续时间条件下，须保持正常运行」", "ps.p1": "规格书中的条款", "ps.p2s": "以 SEMI F47 · IEC 61000-4-11 · ITIC 为基础，部分半导体厂商进一步要求耐受 1 秒完全断电", "ps.p2": "比国际标准更严格的自有规格", "ps.p4s": "标准补偿 1 秒，三相 100~200kVA 为 3 秒。持有 SEMI F47 评估报告（仅限评估型号）", "ps.p4": "解决方案：在设备前端加装 TSP®", "ps.band": "规格书要求的是「不停机」，TSP® 满足这一条件", "thumb.5": "系列", "p5.h": "产品系列", "p5.lead": "从单台设备到主配电盘。", "p5.t1": "单相 110~240V（因型号而异）<br>单台设备、控制电源", "p5.t2": "三相 208~480V（因型号而异）<br>设备群、分配电盘", "p5.t3": "三相 208~480V（因型号而异）<br>主配电盘", "p5.band": "电压、容量和补偿时间在确认设备条件后按型号确定", "thumb.6": "工作原理", "p6.h": "TSP® 这样守护设备", "p6.lead": "平时将电网电源直接供给设备；电压跌落时切换至储存的能量，维持设备供电。", "p6.badge": "2ms 以内切换，标准补偿 1 秒", "p6.st1": "平时 · SCR 导通（旁路）", "p6.st2": "检测到电压暂降", "p6.st3": "SCR 断开 → EDLC 补偿", "p6.st4": "电网恢复 · EDLC 充电", "p6.level": "EDLC 充放电状态（动作示意）", "p6.edlcReady": "EDLC 已充满 · 待机", "p6.edlcDischarge": "EDLC 放电中 → 为负载设备供电", "p6.edlcRecharge": "电网供电 → EDLC 充电中", "p6.load": "设备正常运行", "p6.loadc": "暂降期间持续运行", "p6.slow": "为便于理解，时间已放慢", "p6.svgnote": "平时 SCR 导通(旁路)  ·  停电时断开 SCR → EDLC · 逆变器 · TR 向负载供电", "p6.p1s": "从检测到电压暂降至切换到补偿电源。补偿时间标准 1 秒，三相 100~200kVA 为 3 秒", "p6.p1": "2ms 以内无缝切换", "p6.p2s": "超级电容（EDLC）建议使用期 7~10 年，因安装环境和运行条件而异", "p6.p2": "无电池", "p6.p3s": "依据制造规格书。50kVA 以上（不含）型号使用冷却风扇", "p6.p3": "效率 98% 以上，无冷却风扇（50kVA 以下）", "p6.p4s": "从最需要的设备开始，分步导入", "p6.p4": "设备旁分散安装", "p6.p5s": "发生时间、电压、持续时间均留存为数据", "p6.p5": "补偿履历自动记录", "p6.band": "平时待机，仅在电压跌落的瞬间动作", "thumb.ups": "TSP 与 UPS", "pu.h": "TSP® 与 UPS — 目的不同的两种电源保护", "pu.lead": "常有人问：「已经有 UPS，还需要 TSP® 吗？」两者目的不同。长时间停电用 UPS，生产设备的电压暂降用 TSP®。", "pu.c0": "项目", "pu.c1": "TSP® 电压暂降补偿装置", "pu.c2": "UPS 不间断电源", "pu.r1k": "核心目的", "pu.r1a": "在电压暂降和短时中断时维持生产设备供电", "pu.r1b": "停电时维持负载（备用电源）、稳定电源", "pu.r2k": "平时", "pu.r2a": "电网电源直接通过（SCR 旁路），效率 98% 以上", "pu.r2b": "在线式持续进行电力变换，产生变换损耗", "pu.r3k": "储能", "pu.r3a": "EDLC（超级电容）", "pu.r3b": "电池（铅酸、锂）", "pu.r4k": "补偿时间", "pu.r4a": "标准 1 秒，三相 100~200kVA 为 3 秒，300kVA 以上因型号而异", "pu.r4b": "数分钟以上（因电池容量而异）", "pu.r5k": "大容量应用", "pu.r5a": "从单台设备到主配电盘级 2,400kVA", "pu.r5b": "容量越大，电池和安装空间也随之增加", "pu.r6k": "维护", "pu.r6a": "无需更换电池。超级电容建议使用期 7~10 年，定期检查", "pu.r6b": "需要管理电池寿命并定期更换", "pu.mix": "TSP® + UPS", "pu.mixd": "两者不能互相替代。需要停电备用的服务器和控制系统用 UPS，产线上的生产设备用 TSP®。已使用 UPS 的工厂，也可以为 UPS 未覆盖的设备加装 TSP®。", "pu.band": "长时间停电用 UPS，电压暂降用 TSP®", "thumb.sol": "应用方式", "pc.h": "TSP® 的三种应用方式 — 个别补偿、分组补偿、集中补偿", "pc.lead": "按重要设备的数量和位置选择。红色区域为保护范围。", "pc.a": "个别补偿", "pc.as": "重要设备较少或分散时", "pc.k1": "安装位置", "pc.k2": "容量", "pc.k3": "保护范围", "pc.k4": "安装时停电范围", "pc.k5": "扩展", "pc.a1": "设备前端", "pc.a2": "0.5~200kVA", "pc.a3": "所选设备", "pc.a4": "该设备", "pc.a5": "按预算逐台扩展", "pc.b": "分组补偿", "pc.bs": "重要设备集中在同一分配电柜时", "pc.b1": "分配电柜", "pc.b2": "200kVA 以下", "pc.b3": "该分配电柜下的设备", "pc.b4": "该分配电柜", "pc.b5": "以分配电柜为单位", "pc.c": "集中补偿", "pc.cs": "几乎所有设备都重要时", "pc.c1": "主配电柜", "pc.c2": "300~2,400kVA", "pc.c3": "主配电柜所接全部负载", "pc.c4": "整个主配电柜", "pc.c5": "一次配齐全部容量", "pc.mix": "组合应用", "pc.mixd": "三种方式可在同一工厂内组合使用。若只有部分设备重要，采用分组补偿或个别补偿可减少预算、安装空间和电气施工（视现场条件而定）。大于 200kVA 且小于 300kVA 的容量请另行咨询。", "pc.band": "只保护需要的设备和范围，从单台设备到整个配电盘", "thumb.7": "Sag-VIEWER", "p7.h": "通过 Sag-VIEWER™ 与产品屏幕查看补偿记录", "p7.lead": "实际产品画面：电网电压跌落时，TSP® 输出保持不变。", "p7.c1": "在同一画面查看输入输出电压、电流、直流充电率、检测与恢复电平。", "p7.c2": "电压跌落至 0.3%、持续 0.970 秒的记录。上方输入中断，下方输出保持不变。", "p7.c3": "断路器开合、启动、停止的历史连同时间一并保存。", "p7.c4": "按时、日、月、年查看视在、有功、无功功率和累计电量。", "p7.c5": "查看并调整检测电平、恢复滞后和补偿时间。", "p7.hint": "点击菜单可切换实际画面", "p7.band": "何时发生、跌落多少、设备供电是否维持，均有记录可查", "thumb.8": "全球业绩", "p8.h": "全球业绩", "p8.lead": "累计 50,000 台以上 · 900 家以上企业 · 全球 15 个以上市场。", "p8.g1": "半导体", "p8.g2": "显示 · 玻璃", "p8.g3": "汽车", "p8.g4": "PCB", "p8.g5": "化工 · 二次电池", "p8.g6": "多种产业领域", "p8.note": "客户标识排列不分先后，包含直接交易及通过设备制造商供货的业绩。", "p8.band": "与全球顶级制造商同行的 25 年", "thumb.9": "全球网络", "p9.h": "全球网络", "p9.lead": "安养总部、上海技术支持中心、海外代理网络和韩国国内 8 家合作伙伴提供支持。", "p9.n0": "韩国 · 总部（安养）", "p9.n1": "日本", "p9.n2": "中国上海 · 技术支持中心", "p9.n3": "台湾", "p9.n4": "越南", "p9.n5": "马来西亚", "p9.n6": "新加坡", "p9.lg1": "总部", "p9.lg2": "代理、技术支持中心", "p9.lg3": "有供货业绩的市场（非当地网点）", "p9.c0": "韩国 · 总部", "p9.k1": "技术支持中心", "p9.k1a": "中国上海", "p9.k2": "海外代理网络", "p9.c2": "日本", "p9.c1": "中国", "p9.c3": "台湾", "p9.c4": "越南", "p9.c5": "马来西亚", "p9.c16": "新加坡", "p9.k3": "韩国国内授权合作伙伴 · 8 家", "p9.k4": "全球供货实绩", "p9.c6": "印度尼西亚", "p9.c7": "印度", "p9.c8": "美国", "p9.c9": "墨西哥", "p9.c10": "德国", "p9.c11": "波兰", "p9.c12": "捷克", "p9.c13": "斯洛伐克", "p9.c14": "匈牙利", "p9.c15": "土耳其", "p9.band": "如需当地支持，请在咨询时注明安装地点", "thumb.10": "联系方式", "b.h": "瞬时停电无法阻止，<br><em>但损失可以避免。<\/em>", "b.a1": "京畿道安养市万安区 (总部·研究所)", "b.s1": "事业开发本部 Earl Han", "b.tel": "+82-31-460-0000", "b.cta": "<b>TSP® 选型咨询<\/b>——只需告知电压、相数（单相/三相）、负载 kVA、所需补偿时间四项，我们即可推荐合适的型号。", "b.yt": "YouTube 频道", "b.yts": "观看公司·产品视频", "bar.fxOff": "特效 OFF", "bar.rotate": "横屏观看效果更佳", "f47.h": "按跌落深度的条件：SEMI F47 与客户自定基准（1 秒完全停电）", "f47.c1": "残余电压", "f47.c2": "跌落幅度", "f47.c3": "持续时间", "f47.pv": "客户自定基准", "f47.t1": "0.2 秒", "f47.t2": "0.5 秒", "f47.t3": "1 秒", "bar.videos": "视频", "c.val": "0.1 秒的电压暂降，<br>可能导致数小时的停产。", "c.film": "观看 TSP® 产品介绍视频", "c.rev": "评估我的设备", "c.revUrl": "https://tsp.wesco.works/cn/?s=intro_review#contact", "film.id": "kubIZ_Yg0q4", "film.page": "https://www.youtube.com/watch?v=kubIZ_Yg0q4", "film.thumb": "/images/film/product_cn.webp", "film.t": "TSP® 产品介绍视频", "film.d": "3D 展示内部结构与动作，约 4 分钟", "film.x": "关闭", "film.go": "视频无法显示时请点击这里", "p3.more": "查看详细历程", "p3.less": "仅看主要历程", "p4.d1": "检测到电压异常时设备自行停机，真空和气体条件被破坏", "p4.d2": "24 小时连续生产，短暂停机也可能造成在制品损失", "p4.d3": "电极涂布与装配为连续产线，不良可能按卷、按批扩散", "p4.d4": "焊接、涂装线的机器人控制器和 PLC 可能停机", "p4.d5": "依据设备规格、控制回路和电压记录，先找出薄弱设备", "p6.f1": "正常运行", "p6.f2": "发生电压暂降", "p6.f3": "TSP® 补偿", "p6.f4": "电网恢复", "p6.f5": "恢复正常运行", "p6.g1": "可瞬间接通和切断电源的半导体开关", "p6.g2": "代替电池储存能量的大容量电容器（超级电容）", "p6.g3k": "逆变器", "p6.g3": "将储存的直流电转换为设备使用的交流电", "p5.k1": "补偿时间", "p5.v1": "标准 1 秒，三相 100~200kVA 为 3 秒。300kVA 以上为 1 秒或 3 秒（因型号而异）", "p5.k2": "切换时间", "p5.v2": "2ms 以内无缝切换", "p5.k3": "储能", "p5.v3": "EDLC（超级电容），无电池", "p5.k4": "认证", "p5.v4": "KC、CE、S-Mark、NRTL（因型号而异）", "p7.r1": "发生时间", "p7.r2": "残余电压", "p7.r3": "持续时间", "p7.r4": "电网恢复", "p7.r5": "输入波形", "p7.r6": "输出波形", "p7.v1k": "产品屏幕（HMI）", "p7.v1": "在产品上查看状态、事件波形和历史（画面因型号而异）", "p7.v2k": "Sag-VIEWER™（PC 软件）", "p7.v2": "在 PC 上查看多台记录（通信支持因型号而异）", "p4.d1u": "/blog/en/semiconductor-fab-voltage-sag/", "p4.d2u": "/blog/en/display-fab-power-quality/", "p4.d3u": "/blog/en/ev-battery-plant-power-quality/", "p4.d4u": "/blog/en/automotive-line-voltage-sag/", "p4.d5u": "/blog/en/pcb-plant-voltage-sag/", "bar.more": "查看详情", "p4.l": "大多在 1 秒内结束，但设备可能就在这期间停机。", "p4.m1": "控制电源、PLC、电机驱动器可能断开", "p4.m2": "重新启动可能需要数小时至数天", "p4.e1": "真空、气体条件偏离", "p4.e2": "在制品损失", "p4.e3": "批次性不良", "p4.e4": "机器人、PLC 停止", "p4.e5": "控制设备停止", "pl.l": "损失不止于一台停机设备。", "pl.m1": "原因大多始于厂外", "pl.m2": "大多在 1 秒内结束，关键是撑过这 1 秒", "ps.l": "许多企业在设备采购规格书中要求电压暂降耐受能力。", "ps.p4m": "标准补偿 1 秒，三相 100~200kVA 为 3 秒", "p6.l": "电压跌落时，以储存的能量维持设备供电。", "p6.m2": "超级电容建议使用期 7~10 年", "pu.l": "两者目的不同。", "pu.m": "两者不能互相替代，可在同一工厂内并用。", "pc.m": "三种方式可在同一工厂内组合使用。", "p6.m1": "补偿时间标准 1 秒，三相 100~200kVA 为 3 秒"};</script>
 <script src="../launcher.js?v=4" data-mount="#sites-mount"></script>
 <script>
 (function(){
@@ -1733,6 +1751,15 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 
   // 발표 모드 — 한 쪽씩
   var cur=0,pres=document.getElementById('present');
+  // 자세히 보기 팝업: 브라우저 기본 popover 를 쓰고, 없는 브라우저만 class 로 여닫는다
+  var POP=[].slice.call(document.querySelectorAll('.pop')),NOPOP=!('popover' in HTMLElement.prototype);
+  function popOpen(){return POP.some(function(x){return NOPOP?x.classList.contains('on'):x.matches(':popover-open')})}
+  function popClose(){POP.forEach(function(x){if(NOPOP)x.classList.remove('on');else if(x.matches(':popover-open'))x.hidePopover()})}
+  if(NOPOP)document.documentElement.classList.add('nopop');
+  document.querySelectorAll('[popovertarget]').forEach(function(b){
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
+    if(NOPOP)b.addEventListener('click',function(){var x=document.getElementById(b.getAttribute('popovertarget')),on=!x.classList.contains('on');popClose();x.classList.toggle('on',on&&b.className==='moreb')});
+  });
   function filmOpen(){return !document.getElementById('film').hidden}
   function show(i){cur=Math.max(0,Math.min(pages.length-1,i));if(document.body.classList.contains('reflow'))scrollTo(0,0);pages.forEach(function(p,j){p.classList.toggle('cur',j===cur);if(j===cur){p.classList.add('in');countAll(p)}});setCur(cur)}
   // 261003: 발표 버튼(사용자 동작)일 때 전체화면 + 폰이면 가로 고정(안드로이드 크롬만 지원, 아이폰은 조용히 실패 → 「가로로 돌리세요」 안내가 대신한다)
@@ -1744,6 +1771,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   document.getElementById('pnext').onclick=function(){show(cur+1)};document.getElementById('pprev').onclick=function(){show(cur-1)};
   addEventListener('keydown',function(e){
     if(filmOpen()){if(e.key==='Escape')filmClose();return}
+    if(popOpen()){if(e.key==='Escape'){e.preventDefault();popClose()}return}
     var on=document.body.classList.contains('present');
     if(e.key==='Escape'&&on)return exit();
     if(!on){if(e.key==='p'||e.key==='P')enter();return}
@@ -1755,7 +1783,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   if(new URLSearchParams(location.search).get('present')==='1')enter();
   // 터치 스와이프
   var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
-  addEventListener('touchend',function(e){if(tx==null||filmOpen()||!document.body.classList.contains('present'))return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+  addEventListener('touchend',function(e){if(tx==null||filmOpen()||popOpen()||!document.body.classList.contains('present'))return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
   // SLD: 평상시 감시 → 순간정전 감지 → SCR 차단·울트라커패시터 보상 → 계통 복귀(바이패스) 반복. ?phase= 로 한 단계에 멈춤(검수용)
   // 261003 Astra 검토 반영: 정지 조건(OFF·reduced-motion)이 ?phase 보다 먼저, OFF 즉시 정상 복귀, 화면에 들어올 때 normal 부터 시작
@@ -1793,7 +1821,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
     sync();
   })();
 
-  // 적용 전후 영상 창 — 현재 언어의 영상을 단추를 누른 뒤에만 불러온다. 발표 모드에서도 같은 창으로 뜬다
+  // 제품 소개 영상 창 — 현재 언어의 영상을 단추를 누른 뒤에만 불러온다. 발표 모드에서도 같은 창으로 뜬다
   var film=document.getElementById('film'),filmFr=document.getElementById('film-fr'),filmFrom=null;
   function openFilm(from){
     filmFrom=from;var f=document.createElement('iframe'),id=document.getElementById('film-id').content;

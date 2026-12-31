@@ -969,6 +969,26 @@ body:not(.present) .hist:not(.open) .era li{font-size:14px;line-height:1.55;padd
 .pg-use .uses{grid-template-columns:repeat(3,1fr)!important;margin-top:14px}
 .pg-use .uses span{padding:8px 10px!important;font-size:12px!important}
 /* 적용 전후 영상 */
+/* 자세히 보기(261231): 화면에는 제목, 한 줄, 그림만 두고 상세 설명은 팝업으로 */
+.leadrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.moreb{flex:none;padding:7px 14px;border:1px solid var(--stone);background:transparent;color:var(--stone);font:inherit;font-size:13px;font-weight:700;line-height:1.3;border-radius:2px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.moreb:hover,.moreb:focus-visible{background:var(--stone);color:var(--ivory)}.moreb:active{transform:translateY(1px)}
+.pop{position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 32px));height:fit-content;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;padding:0 28px 26px;border:0;border-top:4px solid var(--red);background:#FDFCF9;color:var(--body);font-size:14.5px;line-height:1.65;box-shadow:0 24px 80px rgba(28,25,23,.45);z-index:60;zoom:1}
+.pop::backdrop{background:rgba(28,25,23,.6)}
+.pop .hd{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 12px;background:#FDFCF9;border-bottom:1px solid var(--line);margin-bottom:14px}
+.pop .hd b{font-size:19px;color:var(--stone);line-height:1.35}
+.pop .hd button{flex:none;border:1px solid var(--stone);background:transparent;color:var(--stone);font:inherit;font-size:13px;padding:7px 14px;border-radius:2px;cursor:pointer}
+.pop .hd button:hover,.pop .hd button:focus-visible{background:var(--stone);color:var(--ivory)}
+.pop p{margin:0 0 12px}.pop p small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}.pop h4{margin:18px 0 6px;font-size:15px;color:var(--stone)}
+.pop dl{margin:12px 0}.pop dl div{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.pop dt{font-weight:700;color:var(--stone)}.pop dd{margin:0}
+.pop .tb{margin:0 0 14px;width:100%}
+body.reflow .pop .tb{table-layout:fixed;font-size:12px}body.reflow .pop .tb th,body.reflow .pop .tb td{width:auto;padding:7px 4px 7px 0;overflow-wrap:anywhere;white-space:normal;font-size:12px}
+.nopop .pop{display:none}.nopop .pop.on{display:block}
+body:not(.reflow) .pg-loss .chain{margin:14px 0 34px}body:not(.reflow) .pg-loss .chain .ch{min-height:138px}body:not(.reflow) .pg-loss .chain .ch strong{font-size:15.5px}
+body:not(.reflow) .pg-sol .sch{height:178px;margin:8px auto}body:not(.reflow) .pg-sol dl.kv{font-size:14.5px;gap:6px 14px;padding-top:12px}
+@media print{.moreb,.pop{display:none!important}}
+body.reflow .leadrow{flex-direction:column;align-items:flex-start;gap:12px}body.reflow .moreb{padding:11px 16px;font-size:13.5px}
+body.reflow .pop{padding:0 18px 20px;font-size:14px}body.reflow .pop dl div{grid-template-columns:1fr;gap:2px}
 .filmcard{display:block;width:100%;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .filmcard{display:grid!important;grid-template-columns:348px 1fr;gap:16px;align-items:center}
 .filmcard .ph{position:relative;display:block;overflow:hidden;background:#292524}
@@ -1078,7 +1098,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       <p class="val" data-r style="--d:2" data-i18n="c.val" data-i18n-html>0.1초의 전압강하가<br>수 시간의 생산 중단으로 이어질 수 있습니다.</p>
       <div class="sl" data-r style="--d:2" data-i18n="c.sl">WESCO의 순간정전보상장치 TSP®가 소중한 생산설비를 보호합니다.</div>
       <div class="ctas" data-r style="--d:3">
-        <button type="button" class="cta1" data-film data-i18n="c.film">TSP® 적용 전후 영상 보기</button>
+        <button type="button" class="cta1" data-film data-i18n="c.film">TSP® 제품 소개 영상 보기</button>
         <a class="cta2" href="https://tsp.wesco.works/ko/?s=intro_review#contact" data-i18n-href="c.revUrl" data-i18n="c.rev">우리 설비 적용 검토하기</a>
         <a class="cta3" href="https://tsp.wesco.works/ko/?s=intro_catalog#catalog" data-i18n-href="c.catUrl" data-i18n="c.cat">카탈로그 요청</a>
       </div>
@@ -1103,10 +1123,9 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   <div class="grid2">
     <div data-r style="--d:1">
       <img class="logo" src="images/wesco_wordmark.png" alt="WESCO">
-      <p class="intro" data-i18n="p2.intro">2001년 설립된 웨스코(WESCO)는 순간정전보상장치 TSP® 전문 제조사입니다. TSP®는 The Second POWER의 약칭이며, 단상 0.5kVA부터 삼상 2,400kVA까지 공급합니다.</p>
+      <p class="intro" data-i18n="p2.intro">2001년 설립한 순간정전보상장치 TSP® 전문 제조사입니다. 단상 0.5kVA부터 삼상 2,400kVA까지 공급합니다.</p>
       <table class="tb">
         <tr><th data-i18n="p2.k1">설립</th><td data-i18n="p2.v1">2001년 1월</td></tr>
-        <tr><th data-i18n="p2.k2">사업</th><td data-i18n="p2.v2">순간정전보상장치 TSP® 제조, 전력품질 컨설팅</td></tr>
         <tr><th data-i18n="p2.k3">사업장</th><td data-i18n="p2.v3">본사·연구소 경기 안양</td></tr>
         <tr><th data-i18n="p2.k4">인증</th><td data-i18n="p2.v4">ISO 9001, ISO 14001, INNO-BIZ, KC, CE, S마크, NRTL(제품 인증은 모델별)</td></tr>
         <tr><th data-i18n="p2.k5">해외</th><td data-i18n="p2.v5">15개국 이상 공급, 천만불 수출의 탑(2018)</td></tr>
@@ -1127,7 +1146,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page hist" data-t="연혁" data-tk="thumb.3">
   <div class="eyebrow">WESCO</div>
   <div class="h"><span class="no">03</span><span data-i18n="p3.h">연혁</span></div>
-  <p class="lead" data-i18n="p3.lead">2001년 순간정전보상장치 사업을 시작해, TSP®를 15개국 이상에 공급하기까지.</p>
+  <p class="lead" data-i18n="p3.lead">2001년부터 순간정전보상장치 한 분야를 이어 왔습니다.</p>
   <div class="rule"></div>
   <div class="tl" id="histtl">
     <div class="era" data-r style="--d:1"><div class="y">2001<small data-i18n="p3.e1">설립기 · ~2010</small></div><ul>
@@ -1173,7 +1192,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-use" data-t="설비가 멈추는 이유" data-tk="thumb.4">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">04</span><span data-i18n="p4.h">0.1초 전압강하에 설비가 멈추는 이유</span></div>
-  <p class="lead" data-i18n="p4.lead" data-i18n-html>순간전압강하는 전압이 정격의 10~90%로 잠시 떨어지는 현상이고, 순간정전은 10% 미만으로 거의 끊기는 현상입니다. 대부분 1초 안에 끝나지만 생산설비는 그 사이에 멈출 수 있습니다. <small>IEEE 1159 기준. 순간전압강하는 0.5사이클~1분, 순간정전은 0.5사이클~3초 지속</small></p>
+  <div class="leadrow"><p class="lead" data-i18n="p4.l">대부분 1초 안에 끝나지만, 설비는 그 사이에 멈출 수 있습니다.</p><button type="button" class="moreb" popovertarget="pop-use" data-i18n="bar.more">자세히 보기</button></div>
   <div class="rule"></div>
   <div class="grid2">
     <div data-r style="--d:1">
@@ -1189,23 +1208,23 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <text class="t red" x="255" y="110" text-anchor="middle">Voltage Sag</text>
       </svg>
       <ul class="li">
-        <li data-i18n="p4.li1">제어전원, 전자접촉기, PLC, 모터 드라이브는 짧은 전압 저하에도 꺼지거나 보호 정지할 수 있습니다</li>
-        <li data-i18n="p4.li2">멈춘 설비는 재가동과 재검증을 거쳐야 하고, 공정에 따라 수 시간에서 수일이 걸립니다</li>
-        <li data-i18n="p4.li3">진공, 온도, 가스 조건이 필요한 공정은 한 번 멈추면 처음부터 다시 시작해야 할 수 있습니다</li>
+        <li data-i18n="p4.m1">제어전원, PLC, 모터 드라이브가 꺼질 수 있습니다</li>
+        <li data-i18n="p4.m2">재가동에 수 시간에서 수일이 걸릴 수 있습니다</li>
       </ul>
     </div>
     <div data-r style="--d:2">
-      <div class="sub"><i></i><span data-i18n="p4.s2">산업별로 이렇게 나타납니다</span></div>
+      <div class="sub"><i></i><span data-i18n="p4.s2">산업별로 나타날 수 있는 피해</span></div>
       <div class="indl">
-        <a href="/blog/semiconductor-fab-voltage-sag/" data-i18n-href="p4.d1u"><b data-i18n="p4.i1">반도체</b><span data-i18n="p4.d1">전압 이상을 감지하면 장비가 스스로 멈추고 진공, 가스 조건이 깨집니다</span></a>
-        <a href="/blog/display-fab-power-quality/" data-i18n-href="p4.d2u"><b data-i18n="p4.i2">디스플레이</b><span data-i18n="p4.d2">24시간 연속공정이라 짧은 정지도 재공품 손실로 이어질 수 있습니다</span></a>
-        <a href="/blog/ev-battery-plant-power-quality/" data-i18n-href="p4.d3u"><b data-i18n="p4.i3">이차전지</b><span data-i18n="p4.d3">전극 코팅, 조립이 연속 라인이라 코일, 로트 단위로 불량이 번질 수 있습니다</span></a>
-        <a href="/blog/automotive-line-voltage-sag/" data-i18n-href="p4.d4u"><b data-i18n="p4.i4">자동차</b><span data-i18n="p4.d4">용접, 도장 라인의 로봇 컨트롤러와 PLC가 멈출 수 있습니다</span></a>
-        <a href="/blog/pcb-plant-voltage-sag/" data-i18n-href="p4.d5u"><b data-i18n="p4.i5">PCB</b><span data-i18n="p4.d5">설비 사양, 제어회로, 전압 기록으로 취약한 설비부터 확인합니다</span></a>
+        <a href="/blog/semiconductor-fab-voltage-sag/" data-i18n-href="p4.d1u"><b data-i18n="p4.i1">반도체</b><span data-i18n="p4.e1">진공, 가스 조건 이탈</span></a>
+        <a href="/blog/display-fab-power-quality/" data-i18n-href="p4.d2u"><b data-i18n="p4.i2">디스플레이</b><span data-i18n="p4.e2">재공품 손실</span></a>
+        <a href="/blog/ev-battery-plant-power-quality/" data-i18n-href="p4.d3u"><b data-i18n="p4.i3">이차전지</b><span data-i18n="p4.e3">로트 단위 불량</span></a>
+        <a href="/blog/automotive-line-voltage-sag/" data-i18n-href="p4.d4u"><b data-i18n="p4.i4">자동차</b><span data-i18n="p4.e4">로봇, PLC 정지</span></a>
+        <a href="/blog/pcb-plant-voltage-sag/" data-i18n-href="p4.d5u"><b data-i18n="p4.i5">PCB</b><span data-i18n="p4.e5">제어기기 정지</span></a>
       </div>
       <div class="uses"><span data-i18n="p4.i6">철강, 금속</span><span data-i18n="p4.i7">타이어, 화학</span><span data-i18n="p4.i8">국가 기반시설</span></div>
     </div>
   </div>
+  <div class="pop" id="pop-use" popover role="dialog" aria-labelledby="pop-use-t"><div class="hd"><b id="pop-use-t" data-i18n="p4.h">0.1초 전압강하에 설비가 멈추는 이유</b><button type="button" popovertarget="pop-use" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><p data-i18n="p4.lead" data-i18n-html>순간전압강하는 전압이 정격의 10~90%로 잠시 떨어지는 현상이고, 순간정전은 10% 미만으로 거의 끊기는 현상입니다. 대부분 1초 안에 끝나지만 생산설비는 그 사이에 멈출 수 있습니다. <small>IEEE 1159 기준. 순간전압강하는 0.5사이클~1분, 순간정전은 0.5사이클~3초 지속</small></p><ul class="li"><li data-i18n="p4.li1">제어전원, 전자접촉기, PLC, 모터 드라이브는 짧은 전압 저하에도 꺼지거나 보호 정지할 수 있습니다</li><li data-i18n="p4.li2">멈춘 설비는 재가동과 재검증을 거쳐야 하고, 공정에 따라 수 시간에서 수일이 걸립니다</li><li data-i18n="p4.li3">진공, 온도, 가스 조건이 필요한 공정은 한 번 멈추면 처음부터 다시 시작해야 할 수 있습니다</li></ul><dl><div><dt data-i18n="p4.i1">반도체</dt><dd data-i18n="p4.d1">전압 이상을 감지하면 장비가 스스로 멈추고 진공, 가스 조건이 깨집니다</dd></div><div><dt data-i18n="p4.i2">디스플레이</dt><dd data-i18n="p4.d2">24시간 연속공정이라 짧은 정지도 재공품 손실로 이어질 수 있습니다</dd></div><div><dt data-i18n="p4.i3">이차전지</dt><dd data-i18n="p4.d3">전극 코팅, 조립이 연속 라인이라 코일, 로트 단위로 불량이 번질 수 있습니다</dd></div><div><dt data-i18n="p4.i4">자동차</dt><dd data-i18n="p4.d4">용접, 도장 라인의 로봇 컨트롤러와 PLC가 멈출 수 있습니다</dd></div><div><dt data-i18n="p4.i5">PCB</dt><dd data-i18n="p4.d5">설비 사양, 제어회로, 전압 기록으로 취약한 설비부터 확인합니다</dd></div></dl></div>
   <div class="band"><span data-i18n="p4.band">정전 통계에는 잡히지 않지만, 생산 현장은 멈춥니다</span><span class="n">04</span></div>
 </section>
 
@@ -1213,31 +1232,30 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-loss" data-t="사고 손실" data-tk="thumb.loss">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">05</span><span data-i18n="pl.h">순간정전 사고가 미치는 손실</span></div>
-  <p class="lead" data-i18n="pl.lead">설비 한 대가 멈추면 손실은 그 제품에서 끝나지 않고 라인과 납기, 고객 신뢰까지 번질 수 있습니다.</p>
+  <div class="leadrow"><p class="lead" data-i18n="pl.l">손실은 멈춘 설비 한 대에서 끝나지 않습니다.</p><button type="button" class="moreb" popovertarget="pop-loss" data-i18n="bar.more">자세히 보기</button></div>
   <div class="rule"></div>
   <!-- 손실의 다섯 단계. 정본 = TSP 카탈로그 p.7 「Sag의 발생피해」 -->
   <div class="chain">
-    <div class="ch" data-r style="--d:1"><b>1</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M10 15h20M8 20h24M10 25h20M15 7v26M20 6v28M25 7v26" class="t"/><path d="M8 32L32 8" class="r"/></svg><strong data-i18n="pl.c1">생산 공정 제품 유실</strong><span data-i18n="pl.c1s">공정에 따라 진행 중이던 웨이퍼, 패널, 셀을 폐기할 수 있습니다</span></div>
-    <div class="ch" data-r style="--d:2"><b>2</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 15h26M12 31v3M28 31v3"/><path d="M21 15l-4 6 5 3-4 7" class="r"/></svg><strong data-i18n="pl.c2">주요 생산 장비 손상</strong><span data-i18n="pl.c2s">급정지, 진공 파손, 히터 편차가 장비에 부담을 줍니다</span></div>
-    <div class="ch" data-r style="--d:3"><b>3</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/><path d="M16 4h8M33 9l2-2" /><path d="M27 31l6 4" class="r"/></svg><strong data-i18n="pl.c3">생산 기회 손실, 재가동 비용</strong><span data-i18n="pl.c3s">재가동과 재검증을 마칠 때까지 라인이 쉽니다</span></div>
-    <div class="ch" data-r style="--d:4"><b>4</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h27M7 33V7"/><path d="M10 28l7-6 6 3 9-12" class="r"/><path d="M27 13h5v5" class="r"/></svg><strong data-i18n="pl.c4">제품 불량률 상승</strong><span data-i18n="pl.c4s">재가동 직후 공정 편차로 불량이 늘 수 있습니다</span></div>
-    <div class="ch" data-r style="--d:5"><b>5</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M21 11l-3 7 4 3-3 7" class="r"/></svg><strong data-i18n="pl.c5">납기 지연, 고객 신뢰 하락</strong><span data-i18n="pl.c5s">납기와 품질 문제가 고객과의 신뢰로 번집니다</span></div>
+    <div class="ch" data-r style="--d:1"><b>1</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M10 15h20M8 20h24M10 25h20M15 7v26M20 6v28M25 7v26" class="t"/><path d="M8 32L32 8" class="r"/></svg><strong data-i18n="pl.c1">생산 공정 제품 유실</strong></div>
+    <div class="ch" data-r style="--d:2"><b>2</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 15h26M12 31v3M28 31v3"/><path d="M21 15l-4 6 5 3-4 7" class="r"/></svg><strong data-i18n="pl.c2">주요 생산 장비 손상</strong></div>
+    <div class="ch" data-r style="--d:3"><b>3</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/><path d="M16 4h8M33 9l2-2" /><path d="M27 31l6 4" class="r"/></svg><strong data-i18n="pl.c3">생산 기회 손실, 재가동 비용</strong></div>
+    <div class="ch" data-r style="--d:4"><b>4</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h27M7 33V7"/><path d="M10 28l7-6 6 3 9-12" class="r"/><path d="M27 13h5v5" class="r"/></svg><strong data-i18n="pl.c4">제품 불량률 상승</strong></div>
+    <div class="ch" data-r style="--d:5"><b>5</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M21 11l-3 7 4 3-3 7" class="r"/></svg><strong data-i18n="pl.c5">납기 지연, 고객 신뢰 하락</strong></div>
   </div>
   <div class="grid2">
     <div data-r style="--d:6">
       <div class="sub"><i></i><span data-i18n="pl.s1">공장 안에서 막기 어려운 이유</span></div>
       <ul class="li">
-        <li data-i18n="pl.l1">낙뢰, 태풍, 폭설 같은 자연현상과 송배전 계통 사고가 주된 원인으로, 대부분 공장 밖에서 시작됩니다</li>
-        <li data-i18n="pl.l2">사고 구간을 분리하는 짧은 시간 동안 정상 구간의 전압도 함께 떨어집니다</li>
-        <li data-i18n="pl.l3">인접 공장의 사고나 대용량 부하의 기동도 같은 계통을 타고 전해집니다</li>
-        <li data-i18n="pl.l4">순간전압강하는 대부분 1초 이내에 끝납니다. 그 1초를 버티면 설비는 계속 가동할 수 있습니다</li>
+        <li data-i18n="pl.m1">원인은 대부분 공장 밖에서 시작됩니다</li>
+        <li data-i18n="pl.m2">대부분 1초 이내에 끝납니다. 그 1초를 버티면 됩니다</li>
       </ul>
     </div>
     <button type="button" class="filmcard" data-film data-r style="--d:7">
-      <span class="ph"><img src="/images/film/before-after_ko.webp" data-i18n="film.thumb" data-i18n-attr="src" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i></span>
-      <span class="tx"><b data-i18n="film.t">TSP® 적용 전후 비교 영상</b><small data-i18n="film.d">전압이 떨어질 때 TSP®가 없는 설비와 있는 설비를 비교합니다. AI로 재현한 상황입니다.</small></span>
+      <span class="ph"><img src="/images/film/product_ko.webp" data-i18n="film.thumb" data-i18n-attr="src" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i></span>
+      <span class="tx"><b data-i18n="film.t">TSP® 제품 소개 영상</b><small data-i18n="film.d">내부 구조와 동작을 3D로 봅니다. 약 4분</small></span>
     </button>
   </div>
+  <div class="pop" id="pop-loss" popover role="dialog" aria-labelledby="pop-loss-t"><div class="hd"><b id="pop-loss-t" data-i18n="pl.h">순간정전 사고가 미치는 손실</b><button type="button" popovertarget="pop-loss" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><p data-i18n="pl.lead">설비 한 대가 멈추면 손실은 그 제품에서 끝나지 않고 라인과 납기, 고객 신뢰까지 번질 수 있습니다.</p><dl><div><dt data-i18n="pl.c1">생산 공정 제품 유실</dt><dd data-i18n="pl.c1s">공정에 따라 진행 중이던 웨이퍼, 패널, 셀을 폐기할 수 있습니다</dd></div><div><dt data-i18n="pl.c2">주요 생산 장비 손상</dt><dd data-i18n="pl.c2s">급정지, 진공 파손, 히터 편차가 장비에 부담을 줍니다</dd></div><div><dt data-i18n="pl.c3">생산 기회 손실, 재가동 비용</dt><dd data-i18n="pl.c3s">재가동과 재검증을 마칠 때까지 라인이 쉽니다</dd></div><div><dt data-i18n="pl.c4">제품 불량률 상승</dt><dd data-i18n="pl.c4s">재가동 직후 공정 편차로 불량이 늘 수 있습니다</dd></div><div><dt data-i18n="pl.c5">납기 지연, 고객 신뢰 하락</dt><dd data-i18n="pl.c5s">납기와 품질 문제가 고객과의 신뢰로 번집니다</dd></div></dl><h4 data-i18n="pl.s1">공장 안에서 막기 어려운 이유</h4><ul class="li"><li data-i18n="pl.l1">낙뢰, 태풍, 폭설 같은 자연현상과 송배전 계통 사고가 주된 원인으로, 대부분 공장 밖에서 시작됩니다</li><li data-i18n="pl.l2">사고 구간을 분리하는 짧은 시간 동안 정상 구간의 전압도 함께 떨어집니다</li><li data-i18n="pl.l3">인접 공장의 사고나 대용량 부하의 기동도 같은 계통을 타고 전해집니다</li><li data-i18n="pl.l4">순간전압강하는 대부분 1초 이내에 끝납니다. 그 1초를 버티면 설비는 계속 가동할 수 있습니다</li></ul></div>
   <div class="band"><span data-i18n="pl.band">멈추는 것은 설비 한 대지만, 손실은 라인 전체로 번집니다</span><span class="n">05</span></div>
 </section>
 
@@ -1245,7 +1263,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-spec" data-t="사양서 요구" data-tk="thumb.spec">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">06</span><span data-i18n="ps.h">장비 공통 사양서에 명기되는 순간정전 내성</span></div>
-  <p class="lead" data-i18n="ps.lead">반도체, 디스플레이, 이차전지 기업은 장비를 발주할 때 순간전압강하 내성을 사양서로 요구하는 경우가 많습니다. 국제 규격인 SEMI F47과 고객사가 따로 정한 1초 완전정전 기준은 서로 다른 요구입니다.</p>
+  <div class="leadrow"><p class="lead" data-i18n="ps.l">장비 발주 사양서에 순간전압강하 내성을 요구하는 기업이 많습니다.</p><button type="button" class="moreb" popovertarget="pop-spec" data-i18n="bar.more">자세히 보기</button></div>
   <div class="rule"></div>
   <div class="grid2">
     <div data-r style="--d:1">
@@ -1274,10 +1292,8 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <li><i class="s-f47"></i><span>SEMI F47</span></li>
         <li><i class="s-itic"></i><span>ITIC / CBEMA</span></li>
       </ul>
-      <p class="note" data-i18n="ps.svgnote">세로축은 정격 대비 잔여 전압(0% = 완전 정전), 가로축은 지속시간입니다. SEMI F47은 1초 완전정전을 요구하지 않습니다. 일부 반도체 제조사가 자체 사양서로 1초, 100% 정전 내성을 따로 요구하며, TSP®는 정격 부하 이내에서 이 조건을 보상합니다.</p>
     </div>
     <div class="pills" data-r style="--d:2">
-      <div class="pill"><b>1</b><span data-i18n="ps.p1">사양서의 문장<small data-i18n="ps.p1s">「장비는 SEMI F47 등 순간전압강하 규격에 정의된 전압강하, 지속시간 조건에서 정상 작동을 유지해야 한다」</small></span></div>
       <div class="f47">
         <div class="f47h" data-i18n="f47.h">강하율별 조건: SEMI F47과 고객사 자체 기준(1초 완전정전)</div>
         <table class="f47t">
@@ -1289,9 +1305,10 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
           </tbody>
         </table>
       </div>
-      <div class="pill"><b>2</b><span data-i18n="ps.p4">해법: 장비 앞단에 TSP® 적용<small data-i18n="ps.p4s">표준 1초, 삼상 100~200kVA는 3초 보상. SEMI F47 평가보고서 보유(평가 모델에 한함)</small></span></div>
+      <div class="pill"><span data-i18n="ps.p4">해법: 장비 앞단에 TSP® 적용<small data-i18n="ps.p4m">표준 1초, 삼상 100~200kVA는 3초 보상</small></span></div>
     </div>
   </div>
+  <div class="pop" id="pop-spec" popover role="dialog" aria-labelledby="pop-spec-t"><div class="hd"><b id="pop-spec-t" data-i18n="ps.h">장비 공통 사양서에 명기되는 순간정전 내성</b><button type="button" popovertarget="pop-spec" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><p data-i18n="ps.lead">반도체, 디스플레이, 이차전지 기업은 장비를 발주할 때 순간전압강하 내성을 사양서로 요구하는 경우가 많습니다. 국제 규격인 SEMI F47과 고객사가 따로 정한 1초 완전정전 기준은 서로 다른 요구입니다.</p><dl><div><dt data-i18n="ps.p1">사양서의 문장</dt><dd data-i18n="ps.p1s">「장비는 SEMI F47 등 순간전압강하 규격에 정의된 전압강하, 지속시간 조건에서 정상 작동을 유지해야 한다」</dd></div><div><dt data-i18n="ps.p4">해법: 장비 앞단에 TSP® 적용</dt><dd data-i18n="ps.p4s">표준 1초, 삼상 100~200kVA는 3초 보상. SEMI F47 평가보고서 보유(평가 모델에 한함)</dd></div></dl><p data-i18n="ps.svgnote">세로축은 정격 대비 잔여 전압(0% = 완전 정전), 가로축은 지속시간입니다. SEMI F47은 1초 완전정전을 요구하지 않습니다. 일부 반도체 제조사가 자체 사양서로 1초, 100% 정전 내성을 따로 요구하며, TSP®는 정격 부하 이내에서 이 조건을 보상합니다.</p></div>
   <div class="band"><span data-i18n="ps.band">사양서가 요구하는 것은 「멈추지 않을 것」, TSP®가 그 조건을 채웁니다</span><span class="n">06</span></div>
 </section>
 
@@ -1299,7 +1316,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-adv key" data-t="동작 원리" data-tk="thumb.6">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">07</span><span data-i18n="p6.h">TSP®는 이렇게 설비를 지킵니다</span></div>
-  <p class="lead" data-i18n="p6.lead">평상시에는 계통 전원을 그대로 설비에 보내고, 전압이 떨어지면 저장해 둔 에너지로 전환해 설비 전원을 유지합니다.</p>
+  <div class="leadrow"><p class="lead" data-i18n="p6.l">전압이 떨어지면 저장해 둔 에너지로 설비 전원을 유지합니다.</p><button type="button" class="moreb" popovertarget="pop-how" data-i18n="bar.more">자세히 보기</button></div>
   <div class="rule"></div>
   <!-- 동작 5단계. 정본 = tsp-principle. 그림의 단계(data-phase)와 같이 켜진다 -->
   <ol class="flow5" id="flow5" data-r style="--d:1"><li><b>1</b><span data-i18n="p6.f1">정상 운전</span></li><li><b>2</b><span data-i18n="p6.f2">순간전압강하 발생</span></li><li><b>3</b><span data-i18n="p6.f3">TSP® 보상 동작</span></li><li><b>4</b><span data-i18n="p6.f4">계통 복전</span></li><li><b>5</b><span data-i18n="p6.f5">정상 운전 복귀</span></li></ol>
@@ -1394,14 +1411,14 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       </div>
     </div>
     <div class="pills" data-r style="grid-template-columns:1fr;--d:2">
-      <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms 이내 무순단 절체<small data-i18n="p6.p1s">전압강하 감지부터 보상 전원으로 절체하기까지. 보상 시간은 표준 1초, 삼상 100~200kVA는 3초</small></span></div>
-      <div class="pill"><b>2</b><span data-i18n="p6.p2">배터리 없음<small data-i18n="p6.p2s">울트라커패시터(EDLC) 권장 사용기간 7~10년. 설치 환경과 운전 조건에 따라 다릅니다</small></span></div>
-      <div class="pill"><b>3</b><span data-i18n="p6.p3">효율 98% 이상, 냉각팬 없음(50kVA 이하)<small data-i18n="p6.p3s">제작사양서 기준. 50kVA 초과 모델은 냉각팬을 사용합니다</small></span></div>
-      <div class="pill"><b>4</b><span data-i18n="p6.p4">설비 옆 분산 설치<small data-i18n="p6.p4s">필요한 설비부터 단계적으로 도입</small></span></div>
-      <div class="pill"><b>5</b><span data-i18n="p6.p5">보상 이력 자동 기록<small data-i18n="p6.p5s">발생 시각, 전압, 지속시간이 데이터로 남습니다</small></span></div>
+      <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms 이내 무순단 절체<small data-i18n="p6.m1">보상 시간 표준 1초, 삼상 100~200kVA 3초</small></span></div>
+      <div class="pill"><b>2</b><span data-i18n="p6.p2">배터리 없음<small data-i18n="p6.m2">울트라커패시터 권장 사용기간 7~10년</small></span></div>
+      <div class="pill"><b>3</b><span data-i18n="p6.p3">효율 98% 이상, 냉각팬 없음(50kVA 이하)</span></div>
+      <div class="pill"><b>4</b><span data-i18n="p6.p4">설비 옆 분산 설치</span></div>
+      <div class="pill"><b>5</b><span data-i18n="p6.p5">보상 이력 자동 기록</span></div>
     </div>
   </div>
-  <dl class="gloss" data-r style="--d:3"><div><dt>SCR</dt><dd data-i18n="p6.g1">전원을 순식간에 잇고 끊는 반도체 스위치</dd></div><div><dt>EDLC</dt><dd data-i18n="p6.g2">배터리 대신 에너지를 담는 대용량 커패시터(울트라커패시터)</dd></div><div><dt data-i18n="p6.g3k">인버터</dt><dd data-i18n="p6.g3">저장된 직류를 설비가 쓰는 교류로 바꾸는 장치</dd></div></dl>
+  <div class="pop" id="pop-how" popover role="dialog" aria-labelledby="pop-how-t"><div class="hd"><b id="pop-how-t" data-i18n="p6.h">TSP®는 이렇게 설비를 지킵니다</b><button type="button" popovertarget="pop-how" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><p data-i18n="p6.lead">평상시에는 계통 전원을 그대로 설비에 보내고, 전압이 떨어지면 저장해 둔 에너지로 전환해 설비 전원을 유지합니다.</p><dl><div><dt data-i18n="p6.p1">2ms 이내 무순단 절체</dt><dd data-i18n="p6.p1s">전압강하 감지부터 보상 전원으로 절체하기까지. 보상 시간은 표준 1초, 삼상 100~200kVA는 3초</dd></div><div><dt data-i18n="p6.p2">배터리 없음</dt><dd data-i18n="p6.p2s">울트라커패시터(EDLC) 권장 사용기간 7~10년. 설치 환경과 운전 조건에 따라 다릅니다</dd></div><div><dt data-i18n="p6.p3">효율 98% 이상, 냉각팬 없음(50kVA 이하)</dt><dd data-i18n="p6.p3s">제작사양서 기준. 50kVA 초과 모델은 냉각팬을 사용합니다</dd></div><div><dt data-i18n="p6.p4">설비 옆 분산 설치</dt><dd data-i18n="p6.p4s">필요한 설비부터 단계적으로 도입</dd></div><div><dt data-i18n="p6.p5">보상 이력 자동 기록</dt><dd data-i18n="p6.p5s">발생 시각, 전압, 지속시간이 데이터로 남습니다</dd></div></dl><dl><div><dt>SCR</dt><dd data-i18n="p6.g1">전원을 순식간에 잇고 끊는 반도체 스위치</dd></div><div><dt>EDLC</dt><dd data-i18n="p6.g2">배터리 대신 에너지를 담는 대용량 커패시터(울트라커패시터)</dd></div><div><dt data-i18n="p6.g3k">인버터</dt><dd data-i18n="p6.g3">저장된 직류를 설비가 쓰는 교류로 바꾸는 장치</dd></div></dl></div>
   <div class="band"><span data-i18n="p6.band">평상시에는 대기하고, 전압이 떨어지는 순간에만 동작합니다</span><span class="n">07</span></div>
 </section>
 
@@ -1409,20 +1426,20 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-ups" data-t="TSP vs UPS" data-tk="thumb.ups">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">08</span><span data-i18n="pu.h">TSP® 와 UPS — 목적이 다른 두 가지 전원 보호</span></div>
-  <p class="lead" data-i18n="pu.lead">「UPS가 있는데 TSP®가 필요한가」라는 질문을 많이 받습니다. 두 장치는 목적이 다릅니다. 긴 정전에는 UPS, 생산설비의 순간전압강하에는 TSP®가 맞습니다.</p>
+  <div class="leadrow"><p class="lead" data-i18n="pu.l">두 장치는 목적이 다릅니다.</p><button type="button" class="moreb" popovertarget="pop-ups" data-i18n="bar.more">자세히 보기</button></div>
   <div class="rule"></div>
   <table class="tb cmp" data-r style="--d:1">
-    <thead><tr><th data-i18n="pu.c0">구분</th><th class="a" data-i18n="pu.c1">TSP® 순간전압강하 보상장치</th><th data-i18n="pu.c2">UPS 무정전 전원장치</th></tr></thead>
+    <thead><tr><th data-i18n="pu.c0">구분</th><th class="a" data-i18n="pu.c1">TSP® 순간정전보상장치</th><th data-i18n="pu.c2">UPS 무정전 전원장치</th></tr></thead>
     <tbody>
         <tr><th data-i18n="pu.r1k">핵심 목적</th><td class="em" data-i18n="pu.r1a">순간정전, 순간전압강하에서 생산설비의 전원 유지</td><td data-i18n="pu.r1b">정전 시 부하 유지(백업), 전원 안정화</td></tr>
         <tr><th data-i18n="pu.r2k">평상시</th><td class="em" data-i18n="pu.r2a">계통 전원을 그대로 통전(SCR 바이패스), 효율 98% 이상</td><td data-i18n="pu.r2b">온라인형은 상시 전력 변환, 변환 손실 발생</td></tr>
         <tr><th data-i18n="pu.r3k">에너지 저장</th><td class="em" data-i18n="pu.r3a">EDLC(울트라커패시터)</td><td data-i18n="pu.r3b">배터리(납축, 리튬)</td></tr>
         <tr><th data-i18n="pu.r4k">보상 시간</th><td class="em" data-i18n="pu.r4a">표준 1초, 삼상 100~200kVA 3초, 300kVA 이상은 모델별</td><td data-i18n="pu.r4b">수 분 이상(배터리 용량에 따라 다름)</td></tr>
-        <tr><th data-i18n="pu.r5k">대용량 적용</th><td class="em" data-i18n="pu.r5a">설비 한 대부터 주배전반 단위 2,400kVA까지</td><td data-i18n="pu.r5b">용량이 커질수록 배터리와 설치 공간도 함께 증가</td></tr>
         <tr><th data-i18n="pu.r6k">유지관리</th><td class="em" data-i18n="pu.r6a">배터리 교체 없음. 울트라커패시터 권장 사용기간 7~10년, 정기 점검</td><td data-i18n="pu.r6b">배터리 수명 관리와 주기적 교체 필요</td></tr>
     </tbody>
   </table>
-  <div class="mix" data-r style="--d:2"><b data-i18n="pu.mix">TSP® + UPS</b><span data-i18n="pu.mixd">두 장치는 서로를 대체하지 않습니다. 정전 백업이 필요한 서버, 제어계는 UPS, 라인의 생산설비는 TSP®가 맡습니다. UPS를 쓰는 공장에서도 UPS가 보호하지 않는 설비에 TSP®를 적용할 수 있습니다.</span></div>
+  <div class="mix" data-r style="--d:2"><b data-i18n="pu.mix">TSP® + UPS</b><span data-i18n="pu.m">서로를 대체하지 않으며, 한 공장에서 함께 쓸 수 있습니다.</span></div>
+  <div class="pop" id="pop-ups" popover role="dialog" aria-labelledby="pop-ups-t"><div class="hd"><b id="pop-ups-t" data-i18n="pu.h">TSP® 와 UPS — 목적이 다른 두 가지 전원 보호</b><button type="button" popovertarget="pop-ups" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><p data-i18n="pu.lead">「UPS가 있는데 TSP®가 필요한가」라는 질문을 많이 받습니다. 두 장치는 목적이 다릅니다. 긴 정전에는 UPS, 생산설비의 순간전압강하에는 TSP®가 맞습니다.</p><p data-i18n="pu.mixd">두 장치는 서로를 대체하지 않습니다. 정전 백업이 필요한 서버, 제어계는 UPS, 라인의 생산설비는 TSP®가 맡습니다. UPS를 쓰는 공장에서도 UPS가 보호하지 않는 설비에 TSP®를 적용할 수 있습니다.</p><h4 data-i18n="pu.r5k">대용량 적용</h4><dl><div><dt>TSP®</dt><dd data-i18n="pu.r5a">설비 한 대부터 주배전반 단위 2,400kVA까지</dd></div><div><dt>UPS</dt><dd data-i18n="pu.r5b">용량이 커질수록 배터리와 설치 공간도 함께 증가</dd></div></dl></div>
   <div class="band"><span data-i18n="pu.band">긴 정전에는 UPS, 순간전압강하에는 TSP®</span><span class="n">08</span></div>
 </section>
 
@@ -1430,18 +1447,18 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section id="p9" class="page pg-line" data-t="라인업" data-tk="thumb.5">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">09</span><span data-i18n="p5.h">제품 라인업</span></div>
-  <p class="lead" data-i18n="p5.lead">설비 한 대를 지키는 단상 0.5kVA부터 주배전반 단위의 삼상 2,400kVA까지 공급합니다.</p>
+  <p class="lead" data-i18n="p5.lead">설비 한 대부터 주배전반까지 맞춰 공급합니다.</p>
   <div class="rule"></div>
   <div class="tiers">
-    <div class="tier" data-r style="--d:1"><div class="ph"><img src="images/product/single_phase_v2.png" alt="단상 TSP"></div><div class="k">SINGLE PHASE</div><b>0.5 ~ 20<i>kVA</i></b><p data-i18n="p5.t1">단상 110~240V(모델별). 미니, 벽걸이, 스탠드형. 설비 1대, 제어전원 단위</p></div>
-    <div class="tier em" data-r style="--d:2"><div class="ph"><img src="images/product/three_phase_main.png" alt="삼상 TSP"></div><div class="k">THREE PHASE</div><b>5 ~ 200<i>kVA</i></b><p data-i18n="p5.t2">삼상 208, 220, 380, 440, 480V(모델별). 캐비닛형. 설비군, 분전반 단위</p></div>
-    <div class="tier" data-r style="--d:3"><div class="ph"><img src="images/product/large_v2.png" alt="대용량 TSP"></div><div class="k">LARGE</div><b>300 ~ 2,400<i>kVA</i></b><p data-i18n="p5.t3">삼상 208~480V(모델별). 주배전반 단위</p></div>
+    <div class="tier" data-r style="--d:1"><div class="ph"><img src="images/product/single_phase_v2.png" alt="단상 TSP"></div><div class="k">SINGLE PHASE</div><b>0.5 ~ 20<i>kVA</i></b><p data-i18n="p5.t1" data-i18n-html>단상 110~240V(모델별)<br>설비 1대, 제어전원</p></div>
+    <div class="tier em" data-r style="--d:2"><div class="ph"><img src="images/product/three_phase_main.png" alt="삼상 TSP"></div><div class="k">THREE PHASE</div><b>5 ~ 200<i>kVA</i></b><p data-i18n="p5.t2" data-i18n-html>삼상 208~480V(모델별)<br>설비군, 분전반</p></div>
+    <div class="tier" data-r style="--d:3"><div class="ph"><img src="images/product/large_v2.png" alt="대용량 TSP"></div><div class="k">LARGE</div><b>300 ~ 2,400<i>kVA</i></b><p data-i18n="p5.t3" data-i18n-html>삼상 208~480V(모델별)<br>주배전반</p></div>
   </div>
   <dl class="common" data-r style="--d:4">
     <div><dt data-i18n="p5.k1">보상 시간</dt><dd data-i18n="p5.v1">표준 1초, 삼상 100~200kVA 3초. 300kVA 이상은 1초 또는 3초(모델별)</dd></div>
     <div><dt data-i18n="p5.k2">절체 시간</dt><dd data-i18n="p5.v2">2ms 이내 무순단 절체</dd></div>
     <div><dt data-i18n="p5.k3">에너지 저장</dt><dd data-i18n="p5.v3">EDLC(울트라커패시터), 배터리 없음</dd></div>
-    <div><dt data-i18n="p5.k4">인증</dt><dd data-i18n="p5.v4">KC, CE, S마크, NRTL. 취득 범위는 모델별로 다릅니다</dd></div>
+    <div><dt data-i18n="p5.k4">인증</dt><dd data-i18n="p5.v4">KC, CE, S마크, NRTL(모델별)</dd></div>
   </dl>
   <div class="band"><span data-i18n="p5.band">전압, 용량, 보상 시간은 설비 조건을 확인한 뒤 모델별로 확정합니다</span><span class="n">09</span></div>
 </section>
@@ -1451,7 +1468,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-sol" data-t="적용 방식" data-tk="thumb.sol">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">10</span><span data-i18n="pc.h">TSP® 적용 방식 3가지 — 개별, 그룹, 중앙보상</span></div>
-  <p class="lead" data-i18n="pc.lead">중요 설비가 얼마나 많고 어디에 모여 있는지에 따라 개별, 그룹, 중앙보상 가운데 현장에 맞는 방식을 제안합니다. 그림의 붉은 영역이 TSP®가 보호하는 범위입니다.</p>
+  <div class="leadrow"><p class="lead" data-i18n="pc.lead">중요 설비의 수와 위치에 맞춰 고릅니다. 붉은 영역이 보호 범위입니다.</p><button type="button" class="moreb" popovertarget="pop-sol" data-i18n="bar.more">자세히 보기</button></div>
   <div class="rule"></div>
   <div class="sol3">
     <div class="sol" data-r style="--d:1">
@@ -1474,7 +1491,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <line class="w" x1="255" y1="88" x2="255" y2="98"/><rect class="tsp" x="239" y="98" width="32" height="17"/><text class="tl xs" x="255" y="110.5" text-anchor="middle">TSP</text><line class="w" x1="255" y1="115" x2="255" y2="125"/>
         <circle class="ld" cx="255" cy="138" r="13"/><text class="tl xs" x="255" y="142" text-anchor="middle">EQ</text>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.a1">설비 앞</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.a2">0.5~200kVA</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.a3">선택한 설비</dd><dt data-i18n="pc.k4">설치 시 정전 범위</dt><dd data-i18n="pc.a4">해당 설비</dd><dt data-i18n="pc.k5">확장</dt><dd data-i18n="pc.a5">예산에 맞춰 설비 단위</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.a1">설비 앞</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.a2">0.5~200kVA</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.a3">선택한 설비</dd></dl>
     </div>
     <div class="sol" data-r style="--d:2">
       <div class="tag"><i>B</i><span data-i18n="pc.b">그룹보상</span></div>
@@ -1495,7 +1512,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <line class="w" x1="255" y1="88" x2="255" y2="125"/>
         <circle class="ld gen" cx="255" cy="138" r="13"/>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.b1">분전반</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.b2">200kVA 이하</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.b3">해당 분전반의 설비</dd><dt data-i18n="pc.k4">설치 시 정전 범위</dt><dd data-i18n="pc.b4">해당 분전반</dd><dt data-i18n="pc.k5">확장</dt><dd data-i18n="pc.b5">분전반 단위</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.b1">분전반</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.b2">200kVA 이하</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.b3">해당 분전반의 설비</dd></dl>
     </div>
     <div class="sol" data-r style="--d:3">
       <div class="tag"><i>C</i><span data-i18n="pc.c">중앙보상</span></div>
@@ -1516,10 +1533,11 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <line class="w" x1="255" y1="88" x2="255" y2="125"/>
         <circle class="ld gen" cx="255" cy="138" r="13"/>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.c1">주배전반</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.c2">300~2,400kVA</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.c3">배전반에 연결된 모든 부하</dd><dt data-i18n="pc.k4">설치 시 정전 범위</dt><dd data-i18n="pc.c4">배전반 전체</dd><dt data-i18n="pc.k5">확장</dt><dd data-i18n="pc.c5">처음부터 전체 용량</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">설치 위치</dt><dd data-i18n="pc.c1">주배전반</dd><dt data-i18n="pc.k2">용량</dt><dd data-i18n="pc.c2">300~2,400kVA</dd><dt data-i18n="pc.k3">보호 범위</dt><dd data-i18n="pc.c3">배전반에 연결된 모든 부하</dd></dl>
     </div>
   </div>
-  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">혼합 적용</b><span data-i18n="pc.mixd">세 방식은 한 공장 안에서 섞어 쓸 수 있습니다. 중요 설비가 일부라면 그룹보상이나 개별보상으로 예산, 설치 공간, 전기공사를 줄일 수 있습니다(현장 조건에 따라 다름). 200kVA 초과 300kVA 미만은 별도 협의합니다.</span></div>
+  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">혼합 적용</b><span data-i18n="pc.m">세 방식은 한 공장 안에서 섞어 쓸 수 있습니다.</span></div>
+  <div class="pop" id="pop-sol" popover role="dialog" aria-labelledby="pop-sol-t"><div class="hd"><b id="pop-sol-t" data-i18n="pc.h">TSP® 적용 방식 3가지 — 개별, 그룹, 중앙보상</b><button type="button" popovertarget="pop-sol" popovertargetaction="hide" data-i18n="film.x">닫기</button></div><table class="tb"><tr><th></th><th data-i18n="pc.a">개별보상</th><th data-i18n="pc.b">그룹보상</th><th data-i18n="pc.c">중앙보상</th></tr><tr><th data-i18n="pc.k1">설치 위치</th><td data-i18n="pc.a1">설비 앞</td><td data-i18n="pc.b1">분전반</td><td data-i18n="pc.c1">주배전반</td></tr><tr><th data-i18n="pc.k2">용량</th><td data-i18n="pc.a2">0.5~200kVA</td><td data-i18n="pc.b2">200kVA 이하</td><td data-i18n="pc.c2">300~2,400kVA</td></tr><tr><th data-i18n="pc.k3">보호 범위</th><td data-i18n="pc.a3">선택한 설비</td><td data-i18n="pc.b3">해당 분전반의 설비</td><td data-i18n="pc.c3">배전반에 연결된 모든 부하</td></tr><tr><th data-i18n="pc.k4">설치 시 정전 범위</th><td data-i18n="pc.a4">해당 설비</td><td data-i18n="pc.b4">해당 분전반</td><td data-i18n="pc.c4">배전반 전체</td></tr><tr><th data-i18n="pc.k5">확장</th><td data-i18n="pc.a5">예산에 맞춰 설비 단위</td><td data-i18n="pc.b5">분전반 단위</td><td data-i18n="pc.c5">처음부터 전체 용량</td></tr></table><p data-i18n="pc.mixd">세 방식은 한 공장 안에서 섞어 쓸 수 있습니다. 중요 설비가 일부라면 그룹보상이나 개별보상으로 예산, 설치 공간, 전기공사를 줄일 수 있습니다(현장 조건에 따라 다름). 200kVA 초과 300kVA 미만은 별도 협의합니다.</p></div>
   <div class="band"><span data-i18n="pc.band">필요한 설비만, 필요한 범위만큼. 설비 한 대부터 배전반 전체까지</span><span class="n">10</span></div>
 </section>
 
@@ -1527,7 +1545,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page pg-hmi sag" data-t="Sag-VIEWER" data-tk="thumb.7">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">11</span><span data-i18n="p7.h">Sag-VIEWER™와 제품 화면으로 보는 보상 기록</span></div>
-  <p class="lead" data-i18n="p7.lead">아래는 실제 제품 화면입니다. SAG EVENT에서는 계통 전압이 떨어진 순간에도 TSP® 출력이 유지된 모습을 파형으로 확인할 수 있습니다.</p>
+  <p class="lead" data-i18n="p7.lead">계통 전압이 떨어진 순간에도 TSP® 출력이 유지된 실제 제품 화면입니다.</p>
   <div class="rule"></div>
   <div class="grid2">
     <div class="shot" data-r style="--d:1" id="hmi-box" role="button" tabindex="0" aria-label="next screen"><span class="badge" id="hmi-badge" aria-hidden="true">2/5 &rsaquo;</span><img id="hmi-shot" src="images/hmi/hmi_sag.webp" alt="TSP HMI" width="800" height="480"><span class="mk" aria-hidden="true"><i style="left:28.5%;top:27%">1</i><i style="left:28.5%;top:42%">2</i><i style="left:28.5%;top:58%">3</i><i style="left:28.5%;top:73%">4</i><i style="left:36.5%;top:21%">5</i><i style="left:36.5%;top:53%">6</i></span></div>
@@ -1541,7 +1559,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
         <button type="button" role="tab" data-s="setting" aria-selected="false">SETTING</button>
       </div>
       <p class="cap" id="hmi-cap" data-i18n="p7.c2">0.970초 동안 전압이 0.3%까지 떨어진 기록입니다. 위쪽 입력은 끊겼지만 아래쪽 출력은 그대로입니다.</p>
-      <ol class="read" id="hmi-read"><li><b>1</b><span data-i18n="p7.r1">발생 시각: 전압강하가 시작된 때</span></li><li><b>2</b><span data-i18n="p7.r2">잔여전압: 떨어진 뒤 남은 전압</span></li><li><b>3</b><span data-i18n="p7.r3">지속시간: 전압이 떨어져 있던 시간</span></li><li><b>4</b><span data-i18n="p7.r4">계통 복귀: 설정 시간 안에 전원이 돌아옴</span></li><li><b>5</b><span data-i18n="p7.r5">입력 파형: 계통에서 들어온 전압</span></li><li><b>6</b><span data-i18n="p7.r6">출력 파형: TSP®가 설비에 공급한 전압</span></li></ol>
+      <ol class="read" id="hmi-read"><li><b>1</b><span data-i18n="p7.r1">발생 시각</span></li><li><b>2</b><span data-i18n="p7.r2">잔여전압</span></li><li><b>3</b><span data-i18n="p7.r3">지속시간</span></li><li><b>4</b><span data-i18n="p7.r4">계통 복귀</span></li><li><b>5</b><span data-i18n="p7.r5">입력 파형</span></li><li><b>6</b><span data-i18n="p7.r6">출력 파형</span></li></ol>
       <div class="store" hidden>
         <span data-i18n="p7.c1">입출력 전압, 전류, DC 충전율, 검출 레벨과 복귀 레벨을 한 화면에서 봅니다.</span>
         <span data-i18n="p7.c2">0.970초 동안 전압이 0.3%까지 떨어진 기록입니다. 위쪽 입력은 끊겼지만 아래쪽 출력은 그대로입니다.</span>
@@ -1551,7 +1569,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
       </div>
     </div>
   </div>
-  <div class="hv" data-r style="--d:3"><div><b data-i18n="p7.v1k">제품 화면(HMI)</b><span data-i18n="p7.v1">제품에 달린 화면에서 상태, 사고 파형, 이력을 확인합니다. 화면 구성은 모델에 따라 다릅니다.</span></div><div><b data-i18n="p7.v2k">Sag-VIEWER™(PC 프로그램)</b><span data-i18n="p7.v2">사무실 PC에서 여러 대의 TSP® 사고 데이터를 모아 봅니다. 통신 지원 여부는 모델별로 확인이 필요합니다.</span></div></div>
+  <div class="hv" data-r style="--d:3"><div><b data-i18n="p7.v1k">제품 화면(HMI)</b><span data-i18n="p7.v1">제품에서 상태, 사고 파형, 이력 확인(화면은 모델별)</span></div><div><b data-i18n="p7.v2k">Sag-VIEWER™(PC 프로그램)</b><span data-i18n="p7.v2">PC에서 여러 대의 기록 확인(통신 지원은 모델별)</span></div></div>
   <div class="band"><span data-i18n="p7.band">언제, 얼마나 떨어졌고, 설비 전원이 유지됐는지 기록으로 확인합니다</span><span class="n">11</span></div>
 </section>
 
@@ -1576,7 +1594,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 <section class="page net" data-t="글로벌 네트워크" data-tk="thumb.9">
   <div class="eyebrow">REFERENCE</div>
   <div class="h"><span class="no">13</span><span data-i18n="p9.h">글로벌 네트워크</span></div>
-  <p class="lead" data-i18n="p9.lead">안양 본사, 상하이 기술지원센터, 6개국 해외 대리점, 국내 공인 파트너 8개사가 고객을 지원합니다. 공급 실적 국가는 현지 지원 거점과 다르며, 지원 방법은 국가별로 안내합니다.</p>
+  <p class="lead" data-i18n="p9.lead">안양 본사, 상하이 기술지원센터, 6개국 대리점, 국내 파트너 8개사가 지원합니다.</p>
   <div class="rule"></div>
   <!-- 거점 정본 = 13.영업자료/대리점 관리/WESCO-대리점 LIST-V3.0.xlsx (2026-07-21). 대외 페이지엔 국가·도시만 표기(회사명·거래조건 비노출). 좌표는 world-map.png 픽셀 기준 -->
   <div class="mapwrap" data-r style="--d:1">
@@ -1623,13 +1641,13 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 </div>
 </div>
 
-<!-- 적용 전후 영상 창. 단추([data-film])를 누를 때만 YouTube 를 부른다 -->
+<!-- 제품 소개 영상 창. 단추([data-film])를 누를 때만 YouTube 를 부른다 -->
 <div class="film" id="film" role="dialog" aria-modal="true" aria-labelledby="film-t" hidden>
   <div class="box">
-    <div class="hd"><b id="film-t" data-i18n="film.t">TSP® 적용 전후 비교 영상</b><button type="button" id="film-x" data-i18n="film.x">닫기</button></div>
+    <div class="hd"><b id="film-t" data-i18n="film.t">TSP® 제품 소개 영상</b><button type="button" id="film-x" data-i18n="film.x">닫기</button></div>
     <div class="fr" id="film-fr"></div>
-    <a id="film-go" href="/videos/tsp-before-after/" data-i18n-href="film.page" data-i18n="film.go" target="_blank" rel="noopener">영상이 보이지 않으면 영상 페이지에서 보기</a>
-    <meta id="film-id" data-i18n="film.id" data-i18n-attr="content" content="-v_ZJZaqG8Q">
+    <a id="film-go" href="/videos/tsp-product/" data-i18n-href="film.page" data-i18n="film.go" target="_blank" rel="noopener">영상이 보이지 않으면 여기를 눌러 주십시오</a>
+    <meta id="film-id" data-i18n="film.id" data-i18n-attr="content" content="Qmalmk-D_A8">
   </div>
 </div>
 <div class="pnav" id="pnav"><button type="button" id="pprev" aria-label="prev">‹</button><span id="ppg">1 / 13</span><button type="button" id="pnext" aria-label="next">›</button><button type="button" id="pexit" aria-label="exit">ESC</button></div>
@@ -1730,6 +1748,15 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
 
   // 발표 모드 — 한 쪽씩
   var cur=0,pres=document.getElementById('present');
+  // 자세히 보기 팝업: 브라우저 기본 popover 를 쓰고, 없는 브라우저만 class 로 여닫는다
+  var POP=[].slice.call(document.querySelectorAll('.pop')),NOPOP=!('popover' in HTMLElement.prototype);
+  function popOpen(){return POP.some(function(x){return NOPOP?x.classList.contains('on'):x.matches(':popover-open')})}
+  function popClose(){POP.forEach(function(x){if(NOPOP)x.classList.remove('on');else if(x.matches(':popover-open'))x.hidePopover()})}
+  if(NOPOP)document.documentElement.classList.add('nopop');
+  document.querySelectorAll('[popovertarget]').forEach(function(b){
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation()});
+    if(NOPOP)b.addEventListener('click',function(){var x=document.getElementById(b.getAttribute('popovertarget')),on=!x.classList.contains('on');popClose();x.classList.toggle('on',on&&b.className==='moreb')});
+  });
   function filmOpen(){return !document.getElementById('film').hidden}
   function show(i){cur=Math.max(0,Math.min(pages.length-1,i));if(document.body.classList.contains('reflow'))scrollTo(0,0);pages.forEach(function(p,j){p.classList.toggle('cur',j===cur);if(j===cur){p.classList.add('in');countAll(p)}});setCur(cur)}
   // 261003: 발표 버튼(사용자 동작)일 때 전체화면 + 폰이면 가로 고정(안드로이드 크롬만 지원, 아이폰은 조용히 실패 → 「가로로 돌리세요」 안내가 대신한다)
@@ -1741,6 +1768,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   document.getElementById('pnext').onclick=function(){show(cur+1)};document.getElementById('pprev').onclick=function(){show(cur-1)};
   addEventListener('keydown',function(e){
     if(filmOpen()){if(e.key==='Escape')filmClose();return}
+    if(popOpen()){if(e.key==='Escape'){e.preventDefault();popClose()}return}
     var on=document.body.classList.contains('present');
     if(e.key==='Escape'&&on)return exit();
     if(!on){if(e.key==='p'||e.key==='P')enter();return}
@@ -1752,7 +1780,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
   if(new URLSearchParams(location.search).get('present')==='1')enter();
   // 터치 스와이프
   var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
-  addEventListener('touchend',function(e){if(tx==null||filmOpen()||!document.body.classList.contains('present'))return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+  addEventListener('touchend',function(e){if(tx==null||filmOpen()||popOpen()||!document.body.classList.contains('present'))return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
   // SLD: 평상시 감시 → 순간정전 감지 → SCR 차단·울트라커패시터 보상 → 계통 복귀(바이패스) 반복. ?phase= 로 한 단계에 멈춤(검수용)
   // 261003 Astra 검토 반영: 정지 조건(OFF·reduced-motion)이 ?phase 보다 먼저, OFF 즉시 정상 복귀, 화면에 들어올 때 normal 부터 시작
@@ -1790,7 +1818,7 @@ body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.re
     sync();
   })();
 
-  // 적용 전후 영상 창 — 현재 언어의 영상을 단추를 누른 뒤에만 불러온다. 발표 모드에서도 같은 창으로 뜬다
+  // 제품 소개 영상 창 — 현재 언어의 영상을 단추를 누른 뒤에만 불러온다. 발표 모드에서도 같은 창으로 뜬다
   var film=document.getElementById('film'),filmFr=document.getElementById('film-fr'),filmFrom=null;
   function openFilm(from){
     filmFrom=from;var f=document.createElement('iframe'),id=document.getElementById('film-id').content;
