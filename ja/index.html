@@ -588,11 +588,6 @@ html[lang="ko"] .cover h1{font-size:47px}
 .cover .st>span{font-size:10px;letter-spacing:.15em;color:var(--line)}
 .cover .ft{font-size:10px;opacity:1;color:var(--muted)}
 .cover .glow{display:none}
-.cover .catcta{display:inline-block;margin-top:26px;padding:10px 18px;border-radius:2px;background:#E1431B;color:#fff;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s}
-.cover .catcta:hover,.cover .catcta:focus-visible{background:#9C2C10}
-.cover .catcta:active{transform:translateY(1px)}
-body.present .cover .catcta{display:none}
-@media print{.cover .catcta{display:none}}
 /* Contents: two generous, ruled chapter columns. */
 .toc .h{font-size:58px}
 .toc .rule{margin-bottom:20px}
@@ -940,6 +935,112 @@ body.reflow .pg-hmi .tabs button::before,body.reflow .pg-hmi .tabs button::after
 body.reflow .pg-hmi .tabs button.on{background:var(--red);border-color:var(--red);color:#FDFCF9}
 .pg-hmi .cap{margin-top:18px;font-size:14px;line-height:1.75;color:var(--body);min-height:96px}
 html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
+
+/* ---- 261231 고객 관점 보완 ---- */
+.cover .eyebrow{margin-top:34px!important}
+.cover h1{margin-top:12px}
+.cover .val{margin-top:22px;max-width:455px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-.03em;color:var(--ivory)}
+.cover .sl{margin-top:8px;font-size:13.5px;max-width:440px}
+.cover .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px;max-width:450px}
+.cover .ctas>*{font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;border-radius:2px;padding:10px 14px;cursor:pointer;transition:background .15s,color .15s}
+.cover .cta1{border:1px solid #E1431B;background:#E1431B;color:#fff}
+.cover .cta1::before{content:"";display:inline-block;margin-right:8px;border:5px solid transparent;border-left:8px solid #fff;border-right:0;vertical-align:-1px}
+.cover .cta1:hover,.cover .cta1:focus-visible{background:#9C2C10;border-color:#9C2C10}
+.cover .cta2{border:1px solid #A8A29E;color:var(--ivory)}
+.cover .cta2:hover,.cover .cta2:focus-visible{background:var(--ivory);color:var(--stone)}
+.cover .ctas .cta3{padding:10px 4px;font-weight:500;color:var(--line);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--muted)}
+.cover .cta3:hover,.cover .cta3:focus-visible{color:#fff;text-decoration-color:#fff}
+.cover .ctas>*:active{transform:translateY(1px)}
+body.present .cover .ctas{display:none}
+html:not([lang="ko"]) .cover .val{font-size:17px}
+html:not([lang="ko"]) .cover .sl{font-size:12.5px}
+html:not([lang="ko"]) .cover .ctas>*{font-size:12px;padding:9px 11px}
+/* 연혁 */
+.histbtn{position:absolute;left:64px;bottom:72px;padding:9px 16px;border:1px solid var(--stone);background:transparent;color:var(--stone);font:700 13px/1.3 inherit;font-family:inherit;border-radius:2px;cursor:pointer;transition:background .15s,color .15s}
+.histbtn:hover,.histbtn:focus-visible{background:var(--stone);color:var(--ivory)}.histbtn:active{transform:translateY(1px)}
+.hist:not(.open) li.more{display:none}
+body.present .hist li.more{display:list-item}body.present .histbtn{display:none}
+body:not(.present) .hist:not(.open) .era li{font-size:14px;line-height:1.55;padding-top:11px;padding-bottom:11px}
+@media print{.hist li.more{display:list-item!important}.histbtn,.film,.cover .ctas{display:none!important}}
+/* 04 산업별 */
+.pg-use .indl{display:grid}
+.pg-use .indl a{display:grid;grid-template-columns:86px 1fr 14px;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--body);transition:background .15s}
+.pg-use .indl a::after{content:"\203A";font-size:17px;color:var(--red)}
+.pg-use .indl a:hover,.pg-use .indl a:focus-visible{background:var(--ivory)}
+.pg-use .indl b{font-size:13.5px;color:var(--stone)}
+.pg-use .uses{grid-template-columns:repeat(3,1fr)!important;margin-top:14px}
+.pg-use .uses span{padding:8px 10px!important;font-size:12px!important}
+/* 적용 전후 영상 */
+.filmcard{display:block;width:100%;border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.filmcard{display:grid!important;grid-template-columns:348px 1fr;gap:16px;align-items:center}
+.filmcard .ph{position:relative;display:block;overflow:hidden;background:#292524}
+.filmcard .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.filmcard .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#E1431B;box-shadow:0 4px 16px rgba(28,25,23,.4);transition:background .15s}
+.filmcard .play::after{content:"";position:absolute;left:23px;top:18px;border:11px solid transparent;border-left:17px solid #fff;border-right:0}
+.filmcard:hover .play,.filmcard:focus-visible .play{background:#9C2C10}
+.filmcard .tx{display:block;padding:9px 0 0}
+.filmcard .tx b{display:block;font-size:14.5px;color:var(--stone)}
+.filmcard .tx small{display:block;font-size:12px;color:var(--muted);line-height:1.5}
+.film[hidden]{display:none}
+.film{position:fixed;inset:0;z-index:60;background:rgba(28,25,23,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+.film .box{width:min(1120px,100%,calc((100vh - 130px)*16/9));width:min(1120px,100%,calc((100dvh - 130px)*16/9));color:#FDFCF9}
+.film .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:15px}
+.film .hd button{flex:none;border:1px solid #A8A29E;background:transparent;color:#FDFCF9;font:inherit;font-size:13px;padding:8px 16px;border-radius:2px;cursor:pointer}
+.film .hd button:hover{background:#FDFCF9;color:#44403C}
+.film .fr{aspect-ratio:16/9;background:#000}.film iframe{width:100%;height:100%;border:0;display:block}
+.film a{display:inline-block;margin-top:10px;font-size:13px;color:#E7E2DA;text-decoration:underline;text-underline-offset:3px}
+/* 07 5단계 */
+.flow5{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:-8px 0 14px}
+.flow5 li{position:relative;display:flex;align-items:center;gap:8px;padding:9px 20px 9px 12px;border-top:2px solid var(--line);font-size:12.5px;line-height:1.35;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.flow5 li b{font-family:Arial,sans-serif;color:var(--red);font-size:13px}
+.flow5 li:not(:last-child)::after{content:"\203A";position:absolute;right:7px;top:50%;transform:translateY(-54%);font-size:17px;color:#A8A29E}
+.flow5 li.on{border-top-color:var(--red);background:var(--tint);color:var(--stone);font-weight:700}
+.pg-adv .rule{margin:14px 0 18px}
+.pg-adv .sld{min-height:300px;padding:46px 20px 10px}.pg-adv .sld svg{max-height:290px}.pg-adv .sld .state{top:14px}
+.pg-adv .pill{padding:9px 0}.pg-adv .pill span{font-size:15px}.pg-adv .pill span small{font-size:11.5px;margin-top:2px}
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:12px 0 0;font-size:11.5px;line-height:1.5}
+.gloss div{display:flex;gap:8px;align-items:baseline}.gloss dt{flex:none;font-weight:700;color:var(--stone)}.gloss dd{margin:0;color:var(--muted)}
+/* 09 공통 사양 */
+.common{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:14px 0 0;background:var(--tint2)}
+.common div{padding:12px 14px}.common div+div{border-left:1px solid var(--line)}
+.common dt{font-size:12px;font-weight:700;color:var(--red);margin-bottom:3px}.common dd{margin:0;font-size:12px;line-height:1.55;color:var(--stone)}
+.pg-line .tier .ph{height:200px}
+/* 11 SAG EVENT 읽는 법 */
+.pg-hmi .grid2{grid-template-columns:1.35fr 1fr;gap:30px;align-items:start}
+.pg-hmi .tabs{grid-template-columns:repeat(5,auto);justify-content:space-between;border-top:0}
+.pg-hmi .tabs button{padding:8px 6px;gap:0;font-size:10.5px;letter-spacing:.02em;border-bottom:2px solid var(--line)}
+.pg-hmi .tabs button::before,.pg-hmi .tabs button::after{display:none!important}
+.pg-hmi .tabs button.on{border-bottom-color:var(--red)}
+.pg-hmi .cap{min-height:0!important;margin-top:12px;font-size:13px!important;line-height:1.6}
+.pg-hmi .mk{display:none}.pg-hmi.sag .mk{display:block;position:absolute;inset:12px;pointer-events:none}
+.pg-hmi .mk i{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#E1431B;border:1.5px solid #fff;color:#fff;font:700 11px/17px Arial,sans-serif;text-align:center}
+.read{list-style:none;margin:10px 0 0}.pg-hmi:not(.sag) .read{display:none}
+.read li{display:flex;gap:9px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--stone)}
+.read li b{flex:none;width:17px;height:17px;border-radius:50%;background:#E1431B;color:#fff;font:700 10.5px/17px Arial,sans-serif;text-align:center}
+.hv{position:absolute;left:64px;right:64px;bottom:62px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hv div{background:var(--tint2);padding:9px 14px;font-size:12px;line-height:1.5}.hv b{display:block;color:var(--stone);font-size:12.5px}
+/* 긴 언어(영어, 베트남어) */
+html:not([lang="ko"]) .pg-use .lead{font-size:14px}
+html:not([lang="ko"]) .pg-use .indl a{font-size:11.5px;padding:7px 4px;grid-template-columns:92px 1fr 12px}
+html:not([lang="ko"]) .pg-use .indl b{font-size:12.5px}
+html:not([lang="ko"]) .pg-use .uses{margin-top:10px}
+html:not([lang="ko"]) .pg-line .tier .ph{height:182px}
+html:not([lang="ko"]) .pg-spec .note{margin-top:6px;font-size:10.5px;line-height:1.45}
+.pg-ups .mix{margin-top:10px;padding-top:10px;padding-bottom:10px}
+html[lang="ko"] .pg-ups table.cmp th,html[lang="ko"] .pg-ups table.cmp td{padding-top:12px;padding-bottom:12px}
+/* 휴대폰 재배치 */
+@media (max-width:760px),(pointer:coarse) and (max-height:520px){
+body.reflow .cover .eyebrow{margin-top:26px!important}
+body.reflow .cover .val{font-size:18px;max-width:none}body.reflow .cover .sl{max-width:none;margin-top:8px}
+body.reflow .cover .ctas{max-width:none}body.reflow .cover .ctas>*{padding:12px 14px;font-size:13.5px}
+body.reflow .histbtn{position:static;margin-top:18px;width:100%;padding:13px}
+body.reflow .pg-use .indl a{grid-template-columns:78px 1fr 12px;padding:12px 2px;font-size:13px}
+body.reflow .filmcard{grid-template-columns:1fr!important;gap:6px}
+body.reflow .flow5{grid-template-columns:1fr;margin:0 0 14px}body.reflow .flow5 li{font-size:13.5px;border-top:0;border-left:3px solid var(--line)}body.reflow .flow5 li.on{border-left-color:var(--red)}body.reflow .flow5 li::after{display:none}
+body.reflow .gloss,body.reflow .hv{grid-template-columns:1fr;gap:8px;font-size:12.5px}body.reflow .common{grid-template-columns:1fr 1fr}body.reflow .common div:nth-child(3){border-left:0}body.reflow .common div:nth-child(n+3){border-top:1px solid var(--line)}
+body.reflow .hv{position:static;margin-top:14px}
+body.reflow .pg-hmi .read{order:5;margin:0;align-self:stretch;width:100%}body.reflow .pg-hmi .tabs{justify-content:flex-start}body.reflow .pg-hmi .mk i{width:16px;height:16px;margin:-8px 0 0 -8px;font-size:9px;line-height:13px}
+}
 </style>
 
 </head>
@@ -959,7 +1060,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
     <nav class="topnav">
     <a class="btn" href="/blog/en/" data-i18n-href="bar.blogUrl" data-i18n="bar.blog">技術資料</a>
     <a class="btn" href="/videos/#ja" data-i18n-href="bar.videosUrl" data-i18n="bar.videos">動画</a>
-    <a class="btn red" href="https://tsp.wesco.works/en/?s=nav_intro&amp;back=ja#contact" data-i18n-href="bar.contactUrl" data-i18n="bar.contact">お問い合わせ</a>
+    <a class="btn red" href="https://tsp.wesco.works/jp/?s=nav_intro#contact" data-i18n-href="bar.contactUrl" data-i18n="bar.contact">お問い合わせ</a>
     </nav>
   </div>
 </div>
@@ -976,8 +1077,13 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       <img class="wm" src="../images/wesco_wordmark.png" alt="WESCO">
       <div class="eyebrow" style="color:#FBEAE4;margin-top:44px" data-i18n="c.eyebrow">COMPANY PROFILE · 2026</div>
       <h1 data-r style="--d:1" data-i18n="c.h1" data-i18n-html>瞬時電圧低下補償装置<br><em>TSP®</em></h1>
-      <div class="sl" data-r style="--d:2" data-i18n="c.sl">2001年から一筋 — 瞬時電圧低下補償装置 TSP®</div>
-      <a class="catcta" data-r style="--d:3" href="https://tsp.wesco.works/en/?s=intro_catalog&amp;back=ja#catalog" data-i18n-href="c.catUrl" data-i18n="c.cat">TSPカタログを請求</a>
+      <p class="val" data-r style="--d:2" data-i18n="c.val" data-i18n-html>0.1秒の電圧低下が、<br>数時間の生産停止につながることがあります。</p>
+      <div class="sl" data-r style="--d:2" data-i18n="c.sl">WESCOの瞬時電圧低下補償装置 TSP® が、大切な生産設備を守ります。</div>
+      <div class="ctas" data-r style="--d:3">
+        <button type="button" class="cta1" data-film data-i18n="c.film">TSP® 導入前後の映像を見る</button>
+        <a class="cta2" href="https://tsp.wesco.works/jp/?s=intro_review#contact" data-i18n-href="c.revUrl" data-i18n="c.rev">自社設備への適用を相談</a>
+        <a class="cta3" href="https://tsp.wesco.works/jp/?s=intro_catalog#catalog" data-i18n-href="c.catUrl" data-i18n="c.cat">カタログ請求</a>
+      </div>
       <div class="stats">
         <div class="st" data-r style="--d:3"><b><span data-count="50000">50,000</span><i>+</i></b><span data-i18n="c.s1">UNITS</span></div>
         <div class="st" data-r style="--d:4"><b><span data-count="900">900</span><i>+</i></b><span data-i18n="c.s2">COMPANIES</span></div>
@@ -1002,10 +1108,10 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       <p class="intro" data-i18n="p2.intro">2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。TSP®はThe Second POWERの略称です。単相0.5kVAから三相2,400kVAまでのラインアップを揃えています。</p>
       <table class="tb">
         <tr><th data-i18n="p2.k1">設立</th><td data-i18n="p2.v1">2001年1月</td></tr>
-        <tr><th data-i18n="p2.k2">事業</th><td data-i18n="p2.v2">瞬時電圧低下補償装置 TSP® の製造 · 電力品質コンサルティング</td></tr>
+        <tr><th data-i18n="p2.k2">事業</th><td data-i18n="p2.v2">瞬時電圧低下補償装置 TSP® の製造、電力品質コンサルティング</td></tr>
         <tr><th data-i18n="p2.k3">事業所</th><td data-i18n="p2.v3">本社・研究所 京畿道安養</td></tr>
-        <tr><th data-i18n="p2.k4">認証</th><td data-i18n="p2.v4">ISO 9001 · 14001 · INNO-BIZ · KC · CE · Sマーク · NRTL</td></tr>
-        <tr><th data-i18n="p2.k5">海外</th><td data-i18n="p2.v5">15か国以上に供給 · 1000万ドル輸出の塔(2018)</td></tr>
+        <tr><th data-i18n="p2.k4">認証</th><td data-i18n="p2.v4">ISO 9001、ISO 14001、INNO-BIZ、KC、CE、Sマーク、NRTL（製品認証は機種別）</td></tr>
+        <tr><th data-i18n="p2.k5">海外</th><td data-i18n="p2.v5">15か国以上へ供給、1千万ドル輸出の塔（2018）</td></tr>
       </table>
     </div>
     <div data-r style="--d:2" class="pcol">
@@ -1019,61 +1125,62 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
   <div class="band"><span data-i18n="p2.band">25年 · 一つの分野</span><span class="n">02</span></div>
 </section>
 
-<!-- 03 연혁 -->
+<!-- 03 연혁. 일반 열람은 주요 이력만 보이고 단추로 펼친다. 발표 모드와 인쇄는 전체(li.more) 를 그대로 보여 준다 -->
 <section class="page hist" data-t="沿革" data-tk="thumb.3">
   <div class="eyebrow">WESCO</div>
   <div class="h"><span class="no">03</span><span data-i18n="p3.h">沿革</span></div>
-  <p class="lead" data-i18n="p3.lead">韓国初の瞬時電圧低下補償装置事業から出発し、TSP® で 15 か国以上へ供給するまで。</p>
+  <p class="lead" data-i18n="p3.lead">2001年に瞬時電圧低下補償装置の事業を始め、TSP® を15か国以上へ供給するまで。</p>
   <div class="rule"></div>
-  <div class="tl">
+  <div class="tl" id="histtl">
     <div class="era" data-r style="--d:1"><div class="y">2001<small data-i18n="p3.e1">創業期 · ~2010</small></div><ul>
       <li data-i18n="p3.e1a">韓光浩代表が創業（2001）</li>
-      <li data-i18n="p3.e1b">韓国初の瞬時電圧低下補償装置事業を開始</li>
+      <li data-i18n="p3.e1b">瞬時電圧低下補償装置の事業を開始</li>
       <li data-i18n="p3.e1c">ISO 9001・14001・INNO-BIZ 認証</li>
-      <li data-i18n="p3.e1d">DB HiTek へ納入</li>
-      <li data-i18n="p3.e1e">現代製鉄 唐津へ TSP® 納入</li></ul></div>
+      <li class="more" data-i18n="p3.e1d">DB HiTek へ納入</li>
+      <li class="more" data-i18n="p3.e1e">現代製鉄 唐津へ TSP® 納入</li></ul></div>
     <div class="era" data-r style="--d:2"><div class="y">2011<small data-i18n="p3.e2">技術確立 · ~2017</small></div><ul>
       <li data-i18n="p3.e2a">企業付設研究所へ昇格</li>
       <li data-i18n="p3.e2b">TSP® 商標登録・CE・S マーク認証</li>
       <li data-i18n="p3.e2c">現代・起亜／LG ディスプレイ 国内外納入</li>
-      <li data-i18n="p3.e2d">SONY（日本）へ輸出</li>
-      <li data-i18n="p3.e2e">サムスン電機・LG イノテック・Simmtech へ納入</li>
-      <li data-i18n="p3.e2f">LG エナジーソリューション 韓国・ポーランドへ納入</li></ul></div>
+      <li class="more" data-i18n="p3.e2d">SONY（日本）へ輸出</li>
+      <li class="more" data-i18n="p3.e2e">サムスン電機・LG イノテック・Simmtech へ納入</li>
+      <li class="more" data-i18n="p3.e2f">LG エナジーソリューション 韓国・ポーランドへ納入</li></ul></div>
     <div class="era" data-r style="--d:3"><div class="y">2018<small data-i18n="p3.e3">グローバル拡大 · ~2022</small></div><ul>
       <li data-i18n="p3.e3a">1,000 万ドル輸出の塔 受賞（2018）</li>
       <li data-i18n="p3.e3b">NXP・X-FAB（マレーシア）へ輸出</li>
-      <li data-i18n="p3.e3c">BOE・VISIONOX（中国）へ輸出</li>
-      <li data-i18n="p3.e3d">Volta Energy Solution（ハンガリー）へ輸出</li>
-      <li data-i18n="p3.e3e">SK ケミカル・onsemi・ロッテワールドへ納入</li>
+      <li class="more" data-i18n="p3.e3c">BOE・VISIONOX（中国）へ輸出</li>
+      <li class="more" data-i18n="p3.e3d">Volta Energy Solution（ハンガリー）へ輸出</li>
+      <li class="more" data-i18n="p3.e3e">SK ケミカル・onsemi・ロッテワールドへ納入</li>
       <li data-i18n="p3.e3f">TSMC・ASE・UMC・INNOLUX（台湾）へ納入</li>
-      <li data-i18n="p3.e3g">MAX CHIP（中国）へ納入</li></ul></div>
+      <li class="more" data-i18n="p3.e3g">MAX CHIP（中国）へ納入</li></ul></div>
     <div class="era" data-r style="--d:4"><div class="y">2023<small data-i18n="p3.e4">グローバル深化 · ~2024</small></div><ul>
       <li data-i18n="p3.e4a">Nanya PCB・KINSUS（台湾）へ納入</li>
-      <li data-i18n="p3.e4i">TSMC（台湾）へ納入</li>
+      <li class="more" data-i18n="p3.e4i">TSMC（台湾）へ納入</li>
       <li data-i18n="p3.e4b">萬都（メキシコ）へ納入</li>
       <li data-i18n="p3.e4c">Hana Micron・SI-FLEX（ベトナム）へ輸出</li>
-      <li data-i18n="p3.e4d">LG-TORAY（ハンガリー）へ輸出</li>
-      <li data-i18n="p3.e4e">現代・起亜 3 年間独占納入</li>
-      <li data-i18n="p3.e4f">ロッテ蚕室・サムスン エバーランドへ納入</li></ul></div>
+      <li class="more" data-i18n="p3.e4d">LG-TORAY（ハンガリー）へ輸出</li>
+      <li class="more" data-i18n="p3.e4e">現代・起亜 3 年間独占納入</li>
+      <li class="more" data-i18n="p3.e4f">ロッテ蚕室・サムスン エバーランドへ納入</li></ul></div>
     <div class="era now" data-r style="--d:5"><div class="y">2026<small data-i18n="p3.e5">25周年 · 現在（2025～）</small></div><ul>
       <li data-i18n="p3.e5b">創立 25 周年（2026）</li>
       <li data-i18n="p3.e4h">累計納入 50,000 台・900 社・15 か国以上</li>
       <li data-i18n="p3.e4g">米国 NRTL 認証取得・Sag-VIEWER™ アップグレード</li>
-      <li data-i18n="p3.e5a">Nanya Technology・Mosel Vitelic（台湾）へ納入</li></ul></div>
+      <li class="more" data-i18n="p3.e5a">Nanya Technology・Mosel Vitelic（台湾）へ納入</li></ul></div>
   </div>
+  <button type="button" class="histbtn" id="histbtn" aria-expanded="false" aria-controls="histtl" data-i18n="p3.more">詳しい沿革を見る</button>
   <div class="band"><span data-i18n="p3.band">2001年設立 — 2026年で25周年</span><span class="n">03</span></div>
 </section>
 
 <!-- 04 제품 용도 -->
-<section class="page pg-use" data-t="用途" data-tk="thumb.4">
+<section class="page pg-use" data-t="設備が止まる理由" data-tk="thumb.4">
   <div class="eyebrow">PRODUCT</div>
-  <div class="h"><span class="no">04</span><span data-i18n="p4.h">用途 — 瞬時電圧低下から設備を守る</span></div>
-  <p class="lead" data-i18n="p4.lead" data-i18n-html>瞬低（瞬時電圧低下、Voltage Sag）は、系統電圧が瞬間的に正常範囲を下回る電力品質の現象です。多くは 1 秒以内に収まりますが、精密設備はその一瞬で停止します。TSP® は設備の手前でその一瞬を埋めます。<small>IEEE 1159：実効電圧が定格の 10〜90% に半サイクル〜1 分間低下</small></p>
+  <div class="h"><span class="no">04</span><span data-i18n="p4.h">0.1秒の電圧低下で設備が止まる理由</span></div>
+  <p class="lead" data-i18n="p4.lead" data-i18n-html>瞬時電圧低下（瞬低）は電圧が定格の10〜90%に短時間下がる現象、瞬時停電（瞬停）は10%未満まで下がりほぼ途切れる現象です。多くは1秒以内に収まりますが、その間に生産設備が止まることがあります。<small>IEEE 1159基準。瞬低は0.5サイクル〜1分、瞬停は0.5サイクル〜3秒継続</small></p>
   <div class="rule"></div>
   <div class="grid2">
     <div data-r style="--d:1">
-      <div class="sub"><i></i><span data-i18n="p4.s1">瞬低がラインを止める仕組み</span></div>
-      <!-- 순간정전 정의 파형: 수치 라벨만 두어 언어와 무관하게 읽힌다 -->
+      <div class="sub"><i></i><span data-i18n="p4.s1">電圧は戻っても、ラインはすぐには戻りません</span></div>
+      <!-- 순간전압강하 정의 파형: 수치 라벨만 두어 언어와 무관하게 읽힌다 -->
       <svg class="sagdef" viewBox="0 0 520 150" aria-hidden="true">
         <line class="ax" x1="40" y1="20" x2="40" y2="122"/><line class="ax" x1="40" y1="122" x2="510" y2="122"/>
         <line class="ref" x1="40" y1="34" x2="510" y2="34"/><text class="t" x="34" y="38" text-anchor="end">100%</text>
@@ -1084,67 +1191,63 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
         <text class="t red" x="255" y="110" text-anchor="middle">Voltage Sag</text>
       </svg>
       <ul class="li">
-        <li data-i18n="p4.li1">設備停止 → 再起動・再検証に数時間~数日</li>
-        <li data-i18n="p4.li2">工程中のウェハー・パネル・セルはほとんどが廃棄</li>
-        <li data-i18n="p4.li3">UPS は容量・コストの制約で一部設備しか守れない</li>
+        <li data-i18n="p4.li1">制御電源、電磁接触器、PLC、モータドライブは、短い電圧低下でも切れたり保護停止したりすることがあります</li>
+        <li data-i18n="p4.li2">止まった設備は再立ち上げと再検証が必要で、工程により数時間から数日かかります</li>
+        <li data-i18n="p4.li3">真空、温度、ガス条件が必要な工程は、一度止まると最初からやり直しになることがあります</li>
       </ul>
     </div>
     <div data-r style="--d:2">
-      <div class="sub"><i></i><span data-i18n="p4.s2">適用分野</span></div>
-      <div class="uses">
-        <span data-i18n="p4.i1">半導体</span><span data-i18n="p4.i2">ディスプレイ</span>
-        <span data-i18n="p4.i3">二次電池</span><span data-i18n="p4.i4">自動車</span>
-        <span data-i18n="p4.i5">PCB</span><span data-i18n="p4.i6">鉄鋼 · 金属</span>
-        <span data-i18n="p4.i7">タイヤ · 化学</span><span data-i18n="p4.i8">社会インフラ</span>
+      <div class="sub"><i></i><span data-i18n="p4.s2">業種別の影響</span></div>
+      <div class="indl">
+        <a href="/blog/en/semiconductor-fab-voltage-sag/" data-i18n-href="p4.d1u"><b data-i18n="p4.i1">半導体</b><span data-i18n="p4.d1">電圧異常を検知すると装置が自ら停止し、真空やガスの条件が崩れます</span></a>
+        <a href="/blog/en/display-fab-power-quality/" data-i18n-href="p4.d2u"><b data-i18n="p4.i2">ディスプレイ</b><span data-i18n="p4.d2">24時間連続工程のため、短い停止も仕掛品の損失につながることがあります</span></a>
+        <a href="/blog/en/ev-battery-plant-power-quality/" data-i18n-href="p4.d3u"><b data-i18n="p4.i3">二次電池</b><span data-i18n="p4.d3">電極塗工と組立は連続ラインのため、コイルやロット単位で不良が広がることがあります</span></a>
+        <a href="/blog/en/automotive-line-voltage-sag/" data-i18n-href="p4.d4u"><b data-i18n="p4.i4">自動車</b><span data-i18n="p4.d4">溶接、塗装ラインのロボットコントローラやPLCが止まることがあります</span></a>
+        <a href="/blog/en/pcb-plant-voltage-sag/" data-i18n-href="p4.d5u"><b data-i18n="p4.i5">PCB</b><span data-i18n="p4.d5">設備仕様、制御回路、電圧記録から弱い設備を先に確認します</span></a>
       </div>
-      <p class="note" data-i18n="p4.note">※ 真空・温度・ガスシーケンスのように «一度止まると最初から» の工程ほど効果が大きくなります。</p>
+      <div class="uses"><span data-i18n="p4.i6">鉄鋼、金属</span><span data-i18n="p4.i7">タイヤ、化学</span><span data-i18n="p4.i8">社会インフラ</span></div>
     </div>
   </div>
-  <div class="band"><span data-i18n="p4.band">停電ではないから統計に残らず、停電より頻繁にラインを止める</span><span class="n">04</span></div>
+  <div class="band"><span data-i18n="p4.band">停電の統計には表れませんが、生産現場は止まります</span><span class="n">04</span></div>
 </section>
 
 <!-- 05 순간정전 사고가 미치는 손실 -->
 <section class="page pg-loss" data-t="事故の損失" data-tk="thumb.loss">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">05</span><span data-i18n="pl.h">瞬時停電事故がもたらす損失</span></div>
-  <p class="lead" data-i18n="pl.lead">瞬時停電はお客様の意思と関係なく発生します。設備が止まった瞬間、損失は製品一枚で終わらず、五つの段階へ広がります。</p>
+  <p class="lead" data-i18n="pl.lead">設備が1台止まると、損失はその製品にとどまらず、ライン、納期、お客様の信頼にまで広がることがあります。</p>
   <div class="rule"></div>
   <!-- 손실의 다섯 단계. 정본 = TSP 카탈로그 p.7 「Sag의 발생피해」 -->
   <div class="chain">
-    <div class="ch" data-r style="--d:1"><b>1</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M10 15h20M8 20h24M10 25h20M15 7v26M20 6v28M25 7v26" class="t"/><path d="M8 32L32 8" class="r"/></svg><strong data-i18n="pl.c1">工程内製品の廃棄</strong><span data-i18n="pl.c1s">工程中のウエハ・パネル・セルは大半が廃棄</span></div>
-    <div class="ch" data-r style="--d:2"><b>2</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 15h26M12 31v3M28 31v3"/><path d="M21 15l-4 6 5 3-4 7" class="r"/></svg><strong data-i18n="pl.c2">主要生産設備の損傷</strong><span data-i18n="pl.c2s">急停止・真空破壊・ヒーター偏差で設備そのものが傷む</span></div>
-    <div class="ch" data-r style="--d:3"><b>3</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/><path d="M16 4h8M33 9l2-2" /><path d="M27 31l6 4" class="r"/></svg><strong data-i18n="pl.c3">生産機会の損失・再稼働費用</strong><span data-i18n="pl.c3s">再起動・再検証に数時間〜数日、その間ラインは止まる</span></div>
-    <div class="ch" data-r style="--d:4"><b>4</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h27M7 33V7"/><path d="M10 28l7-6 6 3 9-12" class="r"/><path d="M27 13h5v5" class="r"/></svg><strong data-i18n="pl.c4">不良率の上昇</strong><span data-i18n="pl.c4s">再稼働直後は工程ばらつきが広がり、潜在不良が続く</span></div>
-    <div class="ch" data-r style="--d:5"><b>5</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M21 11l-3 7 4 3-3 7" class="r"/></svg><strong data-i18n="pl.c5">企業イメージの低下</strong><span data-i18n="pl.c5s">納期遅延・品質問題が顧客の信頼へ波及</span></div>
+    <div class="ch" data-r style="--d:1"><b>1</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M10 15h20M8 20h24M10 25h20M15 7v26M20 6v28M25 7v26" class="t"/><path d="M8 32L32 8" class="r"/></svg><strong data-i18n="pl.c1">工程内製品の廃棄</strong><span data-i18n="pl.c1s">工程により、加工中のウェハ、パネル、セルを廃棄することがあります</span></div>
+    <div class="ch" data-r style="--d:2"><b>2</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 15h26M12 31v3M28 31v3"/><path d="M21 15l-4 6 5 3-4 7" class="r"/></svg><strong data-i18n="pl.c2">主要生産設備の損傷</strong><span data-i18n="pl.c2s">急停止、真空破壊、ヒータのばらつきが装置に負担をかけます</span></div>
+    <div class="ch" data-r style="--d:3"><b>3</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/><path d="M16 4h8M33 9l2-2" /><path d="M27 31l6 4" class="r"/></svg><strong data-i18n="pl.c3">生産機会の損失、再稼働費用</strong><span data-i18n="pl.c3s">再稼働と再検証が終わるまでラインが止まります</span></div>
+    <div class="ch" data-r style="--d:4"><b>4</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33h27M7 33V7"/><path d="M10 28l7-6 6 3 9-12" class="r"/><path d="M27 13h5v5" class="r"/></svg><strong data-i18n="pl.c4">不良率の上昇</strong><span data-i18n="pl.c4s">再稼働直後の工程のばらつきで不良が増えることがあります</span></div>
+    <div class="ch" data-r style="--d:5"><b>5</b><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M21 11l-3 7 4 3-3 7" class="r"/></svg><strong data-i18n="pl.c5">納期遅延、信頼の低下</strong><span data-i18n="pl.c5s">納期と品質の問題がお客様の信頼に影響します</span></div>
   </div>
   <div class="grid2">
     <div data-r style="--d:6">
-      <div class="sub"><i></i><span data-i18n="pl.s1">停電より損失が大きい理由</span></div>
+      <div class="sub"><i></i><span data-i18n="pl.s1">工場の中だけでは防ぎにくい理由</span></div>
       <ul class="li">
-        <li data-i18n="pl.l1">停電に至らなくても、保護リレーが故障区間を切り離す約 300ms の間は電圧が低下する — 設備はその間に止まる</li>
-        <li data-i18n="pl.l2">停電は年 0〜1 回だが瞬時停電は年数十回 — 設備はそのたびに止まる</li>
-        <li data-i18n="pl.l3">瞬時電圧低下の 94.5% は 1 秒以内に終わる（EPRI DPQ）— その 1 秒を耐えれば損失の大半を防げる</li>
-        <li data-i18n="pl.l4">UPS は容量・コストの制約で一部設備のみ保護 — ラインは最も弱い設備で止まる</li>
+        <li data-i18n="pl.l1">落雷、台風、大雪などの自然現象と送配電系統の事故が主な原因で、多くは工場の外で始まります</li>
+        <li data-i18n="pl.l2">事故区間を切り離す短い時間、正常な区間の電圧も一緒に下がります</li>
+        <li data-i18n="pl.l3">近隣工場の事故や大容量負荷の始動も、同じ系統を通じて伝わります</li>
+        <li data-i18n="pl.l4">瞬低の多くは1秒以内に収まります。その1秒を乗り切れば、設備は稼働を続けられます</li>
       </ul>
     </div>
-    <div class="meas" data-r style="--d:7">
-      <div class="sub"><i></i><span data-i18n="pl.s2">原因 — 顧客の意思とは無関係に発生する</span></div>
-      <ul class="li">
-        <li data-i18n="pl.r1">落雷・台風・豪雨・大雪・山火事などの自然現象</li>
-        <li data-i18n="pl.r2">送配電系統の事故と再閉路 — 事故区間を切り離す間、健全区間の電圧も一緒に低下する</li>
-        <li data-i18n="pl.r3">隣接需要家の事故・大容量負荷の起動も同じ系統を通じて伝播する</li>
-        <li data-i18n="pl.r4">1 秒以内に収まるため停電統計には現れない — 止まるのは設備だけで、原因は工場の外にある</li>
-      </ul>
-    </div>
+    <button type="button" class="filmcard" data-film data-r style="--d:7">
+      <span class="ph"><img src="/images/film/before-after_jp.webp" data-i18n="film.thumb" data-i18n-attr="src" alt="" width="640" height="360" loading="lazy"><i class="play" aria-hidden="true"></i></span>
+      <span class="tx"><b data-i18n="film.t">TSP® 導入前後の比較映像</b><small data-i18n="film.d">電圧が低下したとき、TSP® のない設備とある設備を比較します。AIによる再現映像です。</small></span>
+    </button>
   </div>
-  <div class="band"><span data-i18n="pl.band">止まるのは設備一台でも、損失はライン全体が負う</span><span class="n">05</span></div>
+  <div class="band"><span data-i18n="pl.band">止まるのは設備1台でも、損失はライン全体に広がります</span><span class="n">05</span></div>
 </section>
 
 <!-- 06 장비 공통 사양서의 순간정전 내성 요구 -->
 <section class="page pg-spec" data-t="仕様書の要求" data-tk="thumb.spec">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">06</span><span data-i18n="ps.h">設備共通仕様書に明記される瞬時停電耐性</span></div>
-  <p class="lead" data-i18n="ps.lead">半導体・ディスプレイ・二次電池の大手企業は、設備発注時に瞬時停電耐性を設備共通仕様書に明記します。設備メーカーはこの要求を満たすことを条件に設備を納入します。</p>
+  <p class="lead" data-i18n="ps.lead">半導体、ディスプレイ、二次電池メーカーは、装置の発注時に瞬低耐性を仕様書で求めることが多くあります。国際規格のSEMI F47と、顧客が独自に定める1秒完全停電の基準は、別の要求です。</p>
   <div class="rule"></div>
   <div class="grid2">
     <div data-r style="--d:1">
@@ -1167,20 +1270,20 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
         <text class="ttl" x="500" y="282" text-anchor="end" data-i18n="ps.xl">継続時間（秒）— 瞬時電圧低下が続いた時間</text>
       </svg>
       <ul class="tolg">
-        <li class="w"><i class="s-tsp"></i><span data-i18n="ps.tspl2">1 秒 · 残留電圧 0%（100% 停電）まで — 規格を満足</span></li>
-        <li class="w"><i class="s-ok"></i><span data-i18n="ps.okl">1 秒完全停電基準 — この領域のあらゆる瞬時停電に耐えること</span></li>
-        <li><i class="s-pv"></i><span data-i18n="ps.pvl">1 秒完全停電基準</span></li>
+        <li class="w"><i class="s-tsp"></i><span data-i18n="ps.tspl2">定格1秒機種の場合、残存電圧0%（100%停電）まで補償</span></li>
+        <li class="w"><i class="s-ok"></i><span data-i18n="ps.okl">顧客独自基準を適用した装置が耐えるべき領域</span></li>
+        <li><i class="s-pv"></i><span data-i18n="ps.pvl">顧客独自基準（1秒完全停電）</span></li>
         <li><i class="s-f47"></i><span>SEMI F47</span></li>
         <li><i class="s-itic"></i><span>ITIC / CBEMA</span></li>
       </ul>
-      <p class="note" data-i18n="ps.svgnote">縦軸は定格比の残留電圧（0% = 完全停電）、横軸は継続時間です。曲線より上の瞬時電圧低下では装置が止まってはなりません。一部の半導体メーカーは SEMI F47 より厳しい 1 秒 · 100% 停電耐性までを要求し、TSP® はこの領域全体を補償して基準を満たします。</p>
+      <p class="note" data-i18n="ps.svgnote">縦軸は定格に対する残存電圧（0% = 完全停電）、横軸は継続時間です。SEMI F47は1秒の完全停電への耐性を求めていません。一部の半導体メーカーが自社仕様書で1秒、100%停電への耐性を別途求めており、TSP® は定格負荷以内でこの条件を補償します。</p>
     </div>
     <div class="pills" data-r style="--d:2">
-      <div class="pill"><b>1</b><span data-i18n="ps.p1">仕様書の一文<small data-i18n="ps.p1s">「設備は SEMI F47 等の瞬時電圧低下規格に定められた電圧低下・継続時間の条件下で正常動作を維持すること」— 設備発注の共通条件</small></span></div>
+      <div class="pill"><b>1</b><span data-i18n="ps.p1">仕様書の一文<small data-i18n="ps.p1s">「装置は、SEMI F47などの瞬低規格に定義された電圧低下、継続時間の条件で正常動作を維持すること」</small></span></div>
       <div class="f47">
-        <div class="f47h" data-i18n="f47.h">電圧低下率別の条件 — SEMI F47 · 1 秒完全停電基準</div>
+        <div class="f47h" data-i18n="f47.h">低下率別の条件：SEMI F47と顧客独自基準（1秒完全停電）</div>
         <table class="f47t">
-          <thead><tr><th></th><th colspan="3">SEMI F47</th><th class="pv" data-i18n="f47.pv">1 秒完全停電基準</th></tr></thead>
+          <thead><tr><th></th><th colspan="3">SEMI F47</th><th class="pv" data-i18n="f47.pv">顧客独自基準</th></tr></thead>
           <tbody>
             <tr><th data-i18n="f47.c1">残留電圧</th><td>80%</td><td>70%</td><td>50%</td><td class="pv">0%</td></tr>
             <tr><th data-i18n="f47.c2">低下率</th><td>20%</td><td>30%</td><td>50%</td><td class="pv">100%</td></tr>
@@ -1188,39 +1291,20 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
           </tbody>
         </table>
       </div>
-      <div class="pill"><b>2</b><span data-i18n="ps.p4">解決策 — TSP® 内蔵・搭載<small data-i18n="ps.p4s">装置の前段に TSP® を置き、1 秒 · 100% 瞬時停電の規格を満足（最大 3 秒補償）— Smart POWER Vaccine® · SEMI F47 評価報告書を保有</small></span></div>
+      <div class="pill"><b>2</b><span data-i18n="ps.p4">解決策：装置の前段に TSP® を適用<small data-i18n="ps.p4s">標準1秒、三相100〜200kVAは3秒補償。SEMI F47評価報告書を保有（評価機種に限る）</small></span></div>
     </div>
   </div>
-  <div class="band"><span data-i18n="ps.band">仕様書が求めるのは「止まらないこと」— TSP® がその一文を設備に書き込む</span><span class="n">06</span></div>
+  <div class="band"><span data-i18n="ps.band">仕様書が求めるのは「止まらないこと」。TSP® がその条件を満たします</span><span class="n">06</span></div>
 </section>
 
-<!-- 07 TSP vs UPS — 「UPS 쓰면 되지 않나」에 답하는 쪽. 경쟁이 아니라 목적이 다름을 객관 비교로 (260918 외부 리뷰 반영) -->
-<section class="page pg-ups" data-t="TSP と UPS" data-tk="thumb.ups">
+<!-- 07 장점 -->
+<section class="page pg-adv key" data-t="動作原理" data-tk="thumb.6">
   <div class="eyebrow">PRODUCT</div>
-  <div class="h"><span class="no">07</span><span data-i18n="pu.h">TSP® と UPS — 目的が異なる 2 つの電源保護</span></div>
-  <p class="lead" data-i18n="pu.lead">初めての方はたいてい「UPS を使えばよいのでは」と尋ねられます。両者は競合製品ではなく、目的の異なる装置です — 長時間停電には UPS、生産設備の瞬時電圧低下には TSP® が適しています。</p>
+  <div class="h"><span class="no">07</span><span data-i18n="p6.h">TSP® はこのように設備を守ります</span></div>
+  <p class="lead" data-i18n="p6.lead">平常時は系統電源をそのまま設備へ送り、電圧が下がると蓄えたエネルギーに切り替えて設備の電源を維持します。</p>
   <div class="rule"></div>
-  <table class="tb cmp" data-r style="--d:1">
-    <thead><tr><th data-i18n="pu.c0">項目</th><th class="a" data-i18n="pu.c1">TSP® 瞬時電圧低下補償装置</th><th data-i18n="pu.c2">UPS 無停電電源装置</th></tr></thead>
-    <tbody>
-        <tr><th data-i18n="pu.r1k">主目的</th><td class="em" data-i18n="pu.r1a">瞬低・瞬時電圧低下への対応 — 半サイクルから数秒の電圧低下</td><td data-i18n="pu.r1b">停電時の負荷維持（バックアップ）・電源安定化</td></tr>
-        <tr><th data-i18n="pu.r2k">平常時</th><td class="em" data-i18n="pu.r2a">系統電源をそのまま通電（SCR バイパス）— 効率 98%</td><td data-i18n="pu.r2b">一般に常時電力変換（オンライン式）— 変換損失が常に発生</td></tr>
-        <tr><th data-i18n="pu.r3k">エネルギー貯蔵</th><td class="em" data-i18n="pu.r3a">EDLC（ウルトラキャパシタ）</td><td data-i18n="pu.r3b">バッテリー（鉛・リチウム）</td></tr>
-        <tr><th data-i18n="pu.r4k">補償時間</th><td class="em" data-i18n="pu.r4a">1〜3 秒</td><td data-i18n="pu.r4b">数分〜数十分</td></tr>
-        <tr><th data-i18n="pu.r5k">大容量適用</th><td class="em" data-i18n="pu.r5a">ライン・受電単位で 2,400 kVA まで — 設置面積・コストで有利</td><td data-i18n="pu.r5b">容量が大きくなるほどバッテリー・設置スペース・コストが急増</td></tr>
-        <tr><th data-i18n="pu.r6k">保守</th><td class="em" data-i18n="pu.r6a">バッテリー不要 — 10 年以上無交換・冷却ファンなし（50 kVA 以下）</td><td data-i18n="pu.r6b">バッテリー寿命管理・定期交換が必要</td></tr>
-    </tbody>
-  </table>
-  <div class="mix" data-r style="--d:2"><b data-i18n="pu.mix">TSP® + UPS</b><span data-i18n="pu.mixd">両者は互いを置き換えません。停電バックアップが必要なサーバー・制御系は UPS、ラインの精密設備は TSP® — すでに UPS を使う工場でも、TSP® は UPS が担わない残りの設備を守ります。</span></div>
-  <div class="band"><span data-i18n="pu.band">長時間停電には UPS、瞬時電圧低下には TSP® — 目的が違うから、併用すれば互いを補う</span><span class="n">07</span></div>
-</section>
-
-<!-- 08 장점 -->
-<section class="page pg-adv key" data-t="強み" data-tk="thumb.6">
-  <div class="eyebrow">PRODUCT</div>
-  <div class="h"><span class="no">08</span><span data-i18n="p6.h">強み</span></div>
-  <p class="lead" data-i18n="p6.lead">平常時は SCR 静的スイッチで商用電源をそのまま通電し、TSP® はオフラインで待機します。瞬低を検知すると SCR で系統を遮断し、2ms 以内に EDLC(ウルトラキャパシタ)放電へ切り替え、インバータと変圧器を通して 1〜3 秒間負荷を補償します。系統電圧が戻れば、再び 2ms 以内にバイパス待機へ戻ります。</p>
-  <div class="rule"></div>
+  <!-- 동작 5단계. 정본 = tsp-principle. 그림의 단계(data-phase)와 같이 켜진다 -->
+  <ol class="flow5" id="flow5" data-r style="--d:1"><li><b>1</b><span data-i18n="p6.f1">正常運転</span></li><li><b>2</b><span data-i18n="p6.f2">瞬低発生</span></li><li><b>3</b><span data-i18n="p6.f3">TSP® が補償</span></li><li><b>4</b><span data-i18n="p6.f4">系統復電</span></li><li><b>5</b><span data-i18n="p6.f5">正常運転に復帰</span></li></ol>
   <div class="grid2">
     <div class="sld" id="sld" data-r style="--d:1">
       <div class="state" id="sldst">NORMAL · SCR ON (BYPASS)</div>
@@ -1296,7 +1380,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
         <path class="ctl" d="M185 205 V150 H245 V128"/><text class="lbl sm" x="190" y="164">GATE</text>
         <path class="ctl" d="M230 230 H300"/><text class="lbl sm" x="265" y="226" text-anchor="middle">PWM</text>
         <!-- 상태 표시 -->
-        <g class="badge"><rect x="372" y="156" width="232" height="28" rx="14" fill="#E1431B"/><text x="488" y="175" text-anchor="middle" fill="#FDFCF9" font-size="12.5" font-weight="700" font-family="Arial" data-i18n="p6.badge">2ms 切替 · 1〜3 秒補償</text></g>
+        <g class="badge"><rect x="372" y="156" width="232" height="28" rx="14" fill="#E1431B"/><text x="488" y="175" text-anchor="middle" fill="#FDFCF9" font-size="12.5" font-weight="700" font-family="Arial" data-i18n="p6.badge">2ms以内に切替、標準1秒補償</text></g>
         <text class="lbl sld-note" x="18" y="322" data-i18n="p6.svgnote">平常時 SCR 通電(バイパス)  ·  瞬低時 SCR 遮断 → EDLC · インバータ · TR で負荷へ供給</text>
         <g class="energy" aria-hidden="true">
           <rect class="energy-arrival" x="563" y="91" width="26" height="40" rx="4"/>
@@ -1307,37 +1391,61 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
         <div class="sld-load" id="sldload" data-i18n="p6.load">設備は通常稼働</div>
         <div class="sld-charge"><span data-i18n="p6.level">EDLC 充放電状態（動作イメージ）</span><span class="sld-meter" aria-hidden="true"><i class="sld-meter-fill"></i></span></div>
         <div class="sld-edlc" id="sldedlc" data-i18n="p6.edlcReady">EDLC 充電完了 · 待機</div>
-        <div class="sld-spec" data-i18n="p6.badge">2ms 切替 · 1〜3 秒補償</div>
+        <div class="sld-spec" data-i18n="p6.badge">2ms以内に切替、標準1秒補償</div>
         <div class="sld-timing" data-i18n="p6.slow">動作説明のため時間を拡大</div>
       </div>
     </div>
     <div class="pills" data-r style="grid-template-columns:1fr;--d:2">
-      <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms 切替 · 1〜3 秒補償<small data-i18n="p6.p1s">SCR 遮断→EDLC 切替、復電後のバイパス復帰とも 2ms 以内 · 定格電圧 100%</small></span></div>
-      <div class="pill"><b>2</b><span data-i18n="p6.p2">バッテリーなし<small data-i18n="p6.p2s">EDLC キャパシタ・10 年以上無交換・バッテリー方式に比べ火災リスクを低減</small></span></div>
-      <div class="pill"><b>3</b><span data-i18n="p6.p3">効率 98% · 冷却ファンなし(50kVA 以下)<small data-i18n="p6.p3s">平常時バイパス · 騒音・粉塵・ファン故障を根本から排除</small></span></div>
-      <div class="pill"><b>4</b><span data-i18n="p6.p4">設備の横に分散設置<small data-i18n="p6.p4s">電気室の改造なしでライン単位に導入</small></span></div>
-      <div class="pill"><b>5</b><span data-i18n="p6.p5">補償履歴を自動記録<small data-i18n="p6.p5s">Sag-VIEWER™ — 時刻・電圧・継続時間がデータで残る</small></span></div>
+      <div class="pill"><b>1</b><span data-i18n="p6.p1">2ms以内の無瞬断切替<small data-i18n="p6.p1s">電圧低下の検知から補償電源への切替まで。補償時間は標準1秒、三相100〜200kVAは3秒</small></span></div>
+      <div class="pill"><b>2</b><span data-i18n="p6.p2">バッテリーなし<small data-i18n="p6.p2s">ウルトラキャパシタ（EDLC）の推奨使用期間は7〜10年。設置環境と運転条件により異なります</small></span></div>
+      <div class="pill"><b>3</b><span data-i18n="p6.p3">効率98%以上、冷却ファンなし（50kVA以下）<small data-i18n="p6.p3s">製作仕様書による。50kVAを超える機種は冷却ファンを使用します</small></span></div>
+      <div class="pill"><b>4</b><span data-i18n="p6.p4">設備の横に分散設置<small data-i18n="p6.p4s">必要な設備から段階的に導入</small></span></div>
+      <div class="pill"><b>5</b><span data-i18n="p6.p5">補償履歴を自動記録<small data-i18n="p6.p5s">発生時刻、電圧、継続時間がデータとして残ります</small></span></div>
     </div>
   </div>
-  <div class="band"><span data-i18n="p6.band">平常時は存在を感じさせない 98%、事故の瞬間は 2ms 切替 — 補償装置の二つの顔</span><span class="n">08</span></div>
+  <dl class="gloss" data-r style="--d:3"><div><dt>SCR</dt><dd data-i18n="p6.g1">電源を瞬時に入り切りする半導体スイッチ</dd></div><div><dt>EDLC</dt><dd data-i18n="p6.g2">バッテリーの代わりにエネルギーを蓄える大容量キャパシタ（ウルトラキャパシタ）</dd></div><div><dt data-i18n="p6.g3k">インバータ</dt><dd data-i18n="p6.g3">蓄えた直流を設備が使う交流に変える装置</dd></div></dl>
+  <div class="band"><span data-i18n="p6.band">平常時は待機し、電圧が下がった瞬間だけ動作します</span><span class="n">07</span></div>
+</section>
+
+<!-- 08 TSP vs UPS — 「UPS 쓰면 되지 않나」에 답하는 쪽. 경쟁이 아니라 목적이 다름을 객관 비교로 (260918 외부 리뷰 반영) -->
+<section class="page pg-ups" data-t="TSP と UPS" data-tk="thumb.ups">
+  <div class="eyebrow">PRODUCT</div>
+  <div class="h"><span class="no">08</span><span data-i18n="pu.h">TSP® と UPS — 目的が異なる 2 つの電源保護</span></div>
+  <p class="lead" data-i18n="pu.lead">「UPSがあるのにTSP® は必要か」というご質問をよくいただきます。両者は目的が異なります。長い停電にはUPS、生産設備の瞬低にはTSP® が適しています。</p>
+  <div class="rule"></div>
+  <table class="tb cmp" data-r style="--d:1">
+    <thead><tr><th data-i18n="pu.c0">項目</th><th class="a" data-i18n="pu.c1">TSP® 瞬時電圧低下補償装置</th><th data-i18n="pu.c2">UPS 無停電電源装置</th></tr></thead>
+    <tbody>
+        <tr><th data-i18n="pu.r1k">主目的</th><td class="em" data-i18n="pu.r1a">瞬低、瞬停時に生産設備の電源を維持</td><td data-i18n="pu.r1b">停電時の負荷維持（バックアップ）、電源の安定化</td></tr>
+        <tr><th data-i18n="pu.r2k">平常時</th><td class="em" data-i18n="pu.r2a">系統電源をそのまま通電（SCRバイパス）、効率98%以上</td><td data-i18n="pu.r2b">オンライン型は常時電力変換し、変換損失が発生</td></tr>
+        <tr><th data-i18n="pu.r3k">エネルギー貯蔵</th><td class="em" data-i18n="pu.r3a">EDLC（ウルトラキャパシタ）</td><td data-i18n="pu.r3b">バッテリー（鉛、リチウム）</td></tr>
+        <tr><th data-i18n="pu.r4k">補償時間</th><td class="em" data-i18n="pu.r4a">標準1秒、三相100〜200kVAは3秒、300kVA以上は機種別</td><td data-i18n="pu.r4b">数分以上（バッテリー容量により異なる）</td></tr>
+        <tr><th data-i18n="pu.r5k">大容量適用</th><td class="em" data-i18n="pu.r5a">設備1台から主配電盤単位の2,400kVAまで</td><td data-i18n="pu.r5b">容量が増えるほどバッテリーと設置スペースも増加</td></tr>
+        <tr><th data-i18n="pu.r6k">保守</th><td class="em" data-i18n="pu.r6a">バッテリー交換なし。ウルトラキャパシタの推奨使用期間7〜10年、定期点検</td><td data-i18n="pu.r6b">バッテリーの寿命管理と定期交換が必要</td></tr>
+    </tbody>
+  </table>
+  <div class="mix" data-r style="--d:2"><b data-i18n="pu.mix">TSP® + UPS</b><span data-i18n="pu.mixd">両者は互いの代わりにはなりません。停電バックアップが必要なサーバや制御系はUPS、ラインの生産設備はTSP® が受け持ちます。UPSを使用中の工場でも、UPSが保護していない設備にTSP® を適用できます。</span></div>
+  <div class="band"><span data-i18n="pu.band">長い停電にはUPS、瞬低にはTSP®</span><span class="n">08</span></div>
 </section>
 
 <!-- 09 라인업 -->
 <section id="p9" class="page pg-line" data-t="ラインナップ" data-tk="thumb.5">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">09</span><span data-i18n="p5.h">製品ラインナップ</span></div>
-  <p class="lead" data-i18n="p5.lead">設備 1 台からライン全体まで — 単相 0.5kVA から三相 2,400kVA まで、韓国唯一のフルラインナップ。</p>
+  <p class="lead" data-i18n="p5.lead">設備1台を守る単相0.5kVAから、主配電盤単位の三相2,400kVAまで供給します。</p>
   <div class="rule"></div>
   <div class="tiers">
-    <div class="tier" data-r style="--d:1"><div class="ph"><img src="../images/product/single_phase_v2.png" alt="단상 TSP"></div><div class="k">SINGLE PHASE</div><b>0.5 ~ 20<i>kVA</i></b><p data-i18n="p5.t1">単相 110・208・220V（機種別）・ミニ・壁掛け・スタンド・設備 1 台単位</p></div>
-    <div class="tier em" data-r style="--d:2"><div class="ph"><img src="../images/product/three_phase_main.png" alt="삼상 TSP"></div><div class="k">THREE PHASE</div><b>5 ~ 200<i>kVA</i></b><p data-i18n="p5.t2">三相 208・220・380・440・480V（機種別）・キャビネット・設備群・小規模ライン</p></div>
-    <div class="tier" data-r style="--d:3"><div class="ph"><img src="../images/product/large_v2.png" alt="대용량 TSP"></div><div class="k">LARGE</div><b>300 ~ 2,400<i>kVA</i></b><p data-i18n="p5.t3">三相 208〜480V（機種別）・大容量・ライン全体・受電単位</p></div>
+    <div class="tier" data-r style="--d:1"><div class="ph"><img src="../images/product/single_phase_v2.png" alt="단상 TSP"></div><div class="k">SINGLE PHASE</div><b>0.5 ~ 20<i>kVA</i></b><p data-i18n="p5.t1">単相110〜240V（機種別）。ミニ、壁掛け、スタンド型。設備1台、制御電源単位</p></div>
+    <div class="tier em" data-r style="--d:2"><div class="ph"><img src="../images/product/three_phase_main.png" alt="삼상 TSP"></div><div class="k">THREE PHASE</div><b>5 ~ 200<i>kVA</i></b><p data-i18n="p5.t2">三相208、220、380、440、480V（機種別）。キャビネット型。設備群、分電盤単位</p></div>
+    <div class="tier" data-r style="--d:3"><div class="ph"><img src="../images/product/large_v2.png" alt="대용량 TSP"></div><div class="k">LARGE</div><b>300 ~ 2,400<i>kVA</i></b><p data-i18n="p5.t3">三相208〜480V（機種別）。主配電盤単位</p></div>
   </div>
-  <div class="ways" data-r style="--d:4">
-    <div class="way"><b><i>A</i><span data-i18n="p5.a">個別補償方式</span></b><span data-i18n="p5.ad">主要設備の横にそれぞれ設置。段階的な拡大が容易で、電気室工事が不要。</span></div>
-    <div class="way"><b><i>B</i><span data-i18n="p5.b">集中補償方式</span></b><span data-i18n="p5.bd">分電盤・MCC 単位に大容量 1 台。新設ライン・FAB に有利。</span></div>
-  </div>
-  <div class="band"><span data-i18n="p5.band">単相 0.5kVA から三相 2,400kVA まで</span><span class="n">09</span></div>
+  <dl class="common" data-r style="--d:4">
+    <div><dt data-i18n="p5.k1">補償時間</dt><dd data-i18n="p5.v1">標準1秒、三相100〜200kVAは3秒。300kVA以上は1秒または3秒（機種別）</dd></div>
+    <div><dt data-i18n="p5.k2">切替時間</dt><dd data-i18n="p5.v2">2ms以内の無瞬断切替</dd></div>
+    <div><dt data-i18n="p5.k3">エネルギー貯蔵</dt><dd data-i18n="p5.v3">EDLC（ウルトラキャパシタ）、バッテリーなし</dd></div>
+    <div><dt data-i18n="p5.k4">認証</dt><dd data-i18n="p5.v4">KC、CE、Sマーク、NRTL。取得範囲は機種により異なります</dd></div>
+  </dl>
+  <div class="band"><span data-i18n="p5.band">電圧、容量、補償時間は、設備条件を確認のうえ機種別に確定します</span><span class="n">09</span></div>
 </section>
 
 <!-- 10 개별 · 그룹 · 중앙보상. 정본 = TI Asia 기술미팅 자료 261229 국문 14~15쪽(적용 방식 3가지, 비교표)과 삼성전기 소개서 261221(3열).
@@ -1345,7 +1453,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 <section class="page pg-sol" data-t="適用方式" data-tk="thumb.sol">
   <div class="eyebrow">PRODUCT</div>
   <div class="h"><span class="no">10</span><span data-i18n="pc.h">TSP® の適用方式 3 種 — 個別補償、グループ補償、集中補償</span></div>
-  <p class="lead" data-i18n="pc.lead">単相 0.5kVA から三相 2,400kVA まで一つのブランドで供給します。重要設備の数と配置に応じて、個別補償、グループ補償、集中補償の中から現場に合う方式を提案します。図の赤い領域が TSP® の保護範囲です。</p>
+  <p class="lead" data-i18n="pc.lead">重要設備の数と配置に応じて、個別、グループ、中央補償から現場に合う方式をご提案します。図の赤い領域がTSP® の保護範囲です。</p>
   <div class="rule"></div>
   <div class="sol3">
     <div class="sol" data-r style="--d:1">
@@ -1368,7 +1476,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
         <line class="w" x1="255" y1="88" x2="255" y2="98"/><rect class="tsp" x="239" y="98" width="32" height="17"/><text class="tl xs" x="255" y="110.5" text-anchor="middle">TSP</text><line class="w" x1="255" y1="115" x2="255" y2="125"/>
         <circle class="ld" cx="255" cy="138" r="13"/><text class="tl xs" x="255" y="142" text-anchor="middle">EQ</text>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">設置位置</dt><dd data-i18n="pc.a1">設備の手前</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.a2">0.5〜270kVA</dd><dt data-i18n="pc.k3">保護範囲</dt><dd data-i18n="pc.a3">選択した設備</dd><dt data-i18n="pc.k4">設置時の停電範囲</dt><dd data-i18n="pc.a4">当該設備</dd><dt data-i18n="pc.k5">拡張</dt><dd data-i18n="pc.a5">予算に合わせて設備単位</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">設置位置</dt><dd data-i18n="pc.a1">設備の手前</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.a2">0.5〜200kVA</dd><dt data-i18n="pc.k3">保護範囲</dt><dd data-i18n="pc.a3">選択した設備</dd><dt data-i18n="pc.k4">設置時の停電範囲</dt><dd data-i18n="pc.a4">当該設備</dd><dt data-i18n="pc.k5">拡張</dt><dd data-i18n="pc.a5">予算に合わせて設備単位</dd></dl>
     </div>
     <div class="sol" data-r style="--d:2">
       <div class="tag"><i>B</i><span data-i18n="pc.b">グループ補償</span></div>
@@ -1389,7 +1497,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
         <line class="w" x1="255" y1="88" x2="255" y2="125"/>
         <circle class="ld gen" cx="255" cy="138" r="13"/>
         </svg>
-      <dl class="kv"><dt data-i18n="pc.k1">設置位置</dt><dd data-i18n="pc.b1">分電盤</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.b2">270kVA 以下</dd><dt data-i18n="pc.k3">保護範囲</dt><dd data-i18n="pc.b3">当該分電盤の設備</dd><dt data-i18n="pc.k4">設置時の停電範囲</dt><dd data-i18n="pc.b4">当該分電盤</dd><dt data-i18n="pc.k5">拡張</dt><dd data-i18n="pc.b5">分電盤単位</dd></dl>
+      <dl class="kv"><dt data-i18n="pc.k1">設置位置</dt><dd data-i18n="pc.b1">分電盤</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.b2">200kVA以下</dd><dt data-i18n="pc.k3">保護範囲</dt><dd data-i18n="pc.b3">当該分電盤の設備</dd><dt data-i18n="pc.k4">設置時の停電範囲</dt><dd data-i18n="pc.b4">当該分電盤</dd><dt data-i18n="pc.k5">拡張</dt><dd data-i18n="pc.b5">分電盤単位</dd></dl>
     </div>
     <div class="sol" data-r style="--d:3">
       <div class="tag"><i>C</i><span data-i18n="pc.c">集中補償</span></div>
@@ -1413,38 +1521,40 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       <dl class="kv"><dt data-i18n="pc.k1">設置位置</dt><dd data-i18n="pc.c1">主配電盤</dd><dt data-i18n="pc.k2">容量</dt><dd data-i18n="pc.c2">300〜2,400kVA</dd><dt data-i18n="pc.k3">保護範囲</dt><dd data-i18n="pc.c3">配電盤に接続された全負荷</dd><dt data-i18n="pc.k4">設置時の停電範囲</dt><dd data-i18n="pc.c4">配電盤全体</dd><dt data-i18n="pc.k5">拡張</dt><dd data-i18n="pc.c5">最初から全容量</dd></dl>
     </div>
   </div>
-  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">混在適用</b><span data-i18n="pc.mixd">三方式は一つの工場内で組み合わせて使えます。重要設備が一部であれば、グループ補償や個別補償で予算、設置スペース、電気工事を抑えられます（現場条件によります）。どの方式でも Sag-VIEWER™ 一つで監視します。</span></div>
-  <div class="band"><span data-i18n="pc.band">必要な設備だけを、必要な範囲で — 設備 1 台から配電盤全体まで</span><span class="n">10</span></div>
+  <div class="mix" data-r style="--d:4"><b data-i18n="pc.mix">混在適用</b><span data-i18n="pc.mixd">三方式は一つの工場内で組み合わせて使えます。重要設備が一部であれば、グループ補償や個別補償で予算、設置スペース、電気工事を抑えられます（現場条件によります）。200kVA超300kVA未満は別途ご相談ください。</span></div>
+  <div class="band"><span data-i18n="pc.band">必要な設備だけ、必要な範囲だけ。設備1台から配電盤全体まで</span><span class="n">10</span></div>
 </section>
 
 <!-- 11 Sag-VIEWER -->
-<section class="page pg-hmi" data-t="Sag-VIEWER" data-tk="thumb.7">
+<section class="page pg-hmi sag" data-t="Sag-VIEWER" data-tk="thumb.7">
   <div class="eyebrow">PRODUCT</div>
-  <div class="h"><span class="no">11</span><span data-i18n="p7.h">Sag-VIEWER™ — 製品画面ではこのように見えます</span></div>
-  <p class="lead" data-i18n="p7.lead">7インチのタッチパネルに、リアルタイム計測と事故記録が一緒に表示されます。遠隔監視により、事務所の PC から現場すべての TSP® の事故データを一つの画面で管理します。メニューを押してみてください。</p>
+  <div class="h"><span class="no">11</span><span data-i18n="p7.h">Sag-VIEWER™ と製品画面で見る補償記録</span></div>
+  <p class="lead" data-i18n="p7.lead">以下は実際の製品画面です。SAG EVENTでは、系統電圧が下がった瞬間もTSP® の出力が維持された様子を波形で確認できます。</p>
   <div class="rule"></div>
   <div class="grid2">
-    <div class="shot" data-r style="--d:1" id="hmi-box" role="button" tabindex="0" aria-label="next screen"><span class="badge" id="hmi-badge" aria-hidden="true">1/5 &rsaquo;</span><img id="hmi-shot" src="../images/hmi/hmi_status.webp" alt="TSP HMI" width="800" height="480"></div>
+    <div class="shot" data-r style="--d:1" id="hmi-box" role="button" tabindex="0" aria-label="next screen"><span class="badge" id="hmi-badge" aria-hidden="true">2/5 &rsaquo;</span><img id="hmi-shot" src="../images/hmi/hmi_sag.webp" alt="TSP HMI" width="800" height="480"><span class="mk" aria-hidden="true"><i style="left:28.5%;top:27%">1</i><i style="left:28.5%;top:42%">2</i><i style="left:28.5%;top:58%">3</i><i style="left:28.5%;top:73%">4</i><i style="left:36.5%;top:21%">5</i><i style="left:36.5%;top:53%">6</i></span></div>
     <div data-r style="--d:2">
       <p class="hint" data-i18n="p7.hint">メニューを押すと実際の画面に切り替わります</p>
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" class="on" data-s="status" aria-selected="true">STATUS</button>
-        <button type="button" role="tab" data-s="sag" aria-selected="false">SAG EVENT</button>
+        <button type="button" role="tab" data-s="status" aria-selected="false">STATUS</button>
+        <button type="button" role="tab" class="on" data-s="sag" aria-selected="true">SAG EVENT</button>
         <button type="button" role="tab" data-s="history" aria-selected="false">HISTORY D/B</button>
         <button type="button" role="tab" data-s="energy" aria-selected="false">ENERGY M/T</button>
         <button type="button" role="tab" data-s="setting" aria-selected="false">SETTING</button>
       </div>
-      <p class="cap" id="hmi-cap" data-i18n="p7.c1">入出力の電圧・電流、DC充電率、検出・復帰レベルを一つの画面で確認できます。</p>
+      <p class="cap" id="hmi-cap" data-i18n="p7.c2">0.970秒間、電圧が0.3%まで低下した記録です。上の入力は途切れましたが、下の出力は変わりません。</p>
+      <ol class="read" id="hmi-read"><li><b>1</b><span data-i18n="p7.r1">発生時刻：電圧低下が始まった時刻</span></li><li><b>2</b><span data-i18n="p7.r2">残存電圧：低下後に残った電圧</span></li><li><b>3</b><span data-i18n="p7.r3">継続時間：電圧が下がっていた時間</span></li><li><b>4</b><span data-i18n="p7.r4">系統復帰：設定時間内に電源が復帰</span></li><li><b>5</b><span data-i18n="p7.r5">入力波形：系統から入った電圧</span></li><li><b>6</b><span data-i18n="p7.r6">出力波形：TSP® が設備に供給した電圧</span></li></ol>
       <div class="store" hidden>
-        <span data-i18n="p7.c1">入出力の電圧・電流、DC充電率、検出・復帰レベルを一つの画面で確認できます。</span>
-        <span data-i18n="p7.c2">事故瞬間の系統波形（上）とTSPが作った負荷波形（下）を並べて残します。事故時刻・電圧・継続時間も一緒に記録されます。</span>
-        <span data-i18n="p7.c3">遮断器の開閉、起動・停止、設定変更まで最大500件を残します。</span>
-        <span data-i18n="p7.c4">皮相・有効・無効電力と累積電力量。時間・日・月・年単位で確認できます。</span>
-        <span data-i18n="p7.c5">検出レベル、復帰ヒステリシス、補償時間を現場で調整します。</span>
+        <span data-i18n="p7.c1">入出力電圧、電流、DC充電率、検出レベルと復帰レベルを一つの画面で確認できます。</span>
+        <span data-i18n="p7.c2">0.970秒間、電圧が0.3%まで低下した記録です。上の入力は途切れましたが、下の出力は変わりません。</span>
+        <span data-i18n="p7.c3">遮断器の開閉、起動、停止の履歴を時刻とともに残します。</span>
+        <span data-i18n="p7.c4">皮相、有効、無効電力と積算電力量を時間、日、月、年単位で確認できます。</span>
+        <span data-i18n="p7.c5">検出レベル、復帰ヒステリシス、補償時間を確認、調整します。</span>
       </div>
     </div>
   </div>
-  <div class="band"><span data-i18n="p7.band">事故がデータとして残る — 補償履歴・波形・電力量まで一画面に</span><span class="n">11</span></div>
+  <div class="hv" data-r style="--d:3"><div><b data-i18n="p7.v1k">製品画面（HMI）</b><span data-i18n="p7.v1">製品に付いた画面で状態、事故波形、履歴を確認します。画面構成は機種により異なります。</span></div><div><b data-i18n="p7.v2k">Sag-VIEWER™（PCソフト）</b><span data-i18n="p7.v2">事務所のPCで複数台のTSP® の事故データをまとめて確認します。通信対応は機種により異なります。</span></div></div>
+  <div class="band"><span data-i18n="p7.band">いつ、どれだけ下がり、設備の電源が維持されたかを記録で確認します</span><span class="n">11</span></div>
 </section>
 
 <!-- 12 글로벌 레퍼런스 -->
@@ -1468,7 +1578,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 <section class="page net" data-t="ネットワーク" data-tk="thumb.9">
   <div class="eyebrow">REFERENCE</div>
   <div class="h"><span class="no">13</span><span data-i18n="p9.h">グローバルネットワーク</span></div>
-  <p class="lead" data-i18n="p9.lead">安養本社・上海技術支援センター・海外 6 か国の代理店・韓国国内の公認パートナー 8 社 — お客様の工場がある場所で対応します。</p>
+  <p class="lead" data-i18n="p9.lead">安養本社、上海技術支援センター、海外6か国の代理店、韓国国内の公認パートナー8社がお客様を支援します。供給実績のある国は現地支援拠点とは異なり、支援方法は国ごとにご案内します。</p>
   <div class="rule"></div>
   <!-- 거점 정본 = 13.영업자료/대리점 관리/WESCO-대리점 LIST-V3.0.xlsx (2026-07-21). 대외 페이지엔 국가·도시만 표기(회사명·거래조건 비노출). 좌표는 world-map.png 픽셀 기준 -->
   <div class="mapwrap" data-r style="--d:1">
@@ -1480,7 +1590,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       <g class="lb"><text class="hq" x="1046" y="251" text-anchor="end" data-i18n="p9.n0">韓国・本社（安養）</text><text x="1122" y="285" text-anchor="start" data-i18n="p9.n1">日本</text><text x="1040" y="322" text-anchor="end" data-i18n="p9.n2">中国 上海・技術支援センター</text><text x="1072" y="347" text-anchor="start" data-i18n="p9.n3">台湾</text><text x="990" y="376" text-anchor="end" data-i18n="p9.n4">ベトナム</text><text x="977" y="448" text-anchor="end" data-i18n="p9.n5">マレーシア</text><text x="1014" y="468" text-anchor="start" data-i18n="p9.n6">シンガポール</text></g>
     </svg>
   </div>
-  <div class="leg" data-r style="--d:3"><span><i class="hq"></i><em data-i18n="p9.lg1">本社</em></span><span><i class="dl"></i><em data-i18n="p9.lg2">代理店・技術支援センター</em></span><span><i class="sp"></i><em data-i18n="p9.lg3">納入実績国</em></span></div>
+  <div class="leg" data-r style="--d:3"><span><i class="hq"></i><em data-i18n="p9.lg1">本社</em></span><span><i class="dl"></i><em data-i18n="p9.lg2">代理店、技術支援センター</em></span><span><i class="sp"></i><em data-i18n="p9.lg3">供給実績国（現地拠点ではありません）</em></span></div>
   <div class="ctry" data-r style="--d:2">
     <span class="hq" data-i18n="p9.c0">韓国 · 本社</span>
     <b data-i18n="p9.k1">技術支援センター</b><span data-i18n="p9.k1a">中国 上海</span>
@@ -1488,7 +1598,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
     <b data-i18n="p9.k3">韓国国内 公認パートナー・8 社</b>
     <b data-i18n="p9.k4">納入実績国</b><span data-i18n="p9.c6">インドネシア</span><span data-i18n="p9.c7">インド</span><span data-i18n="p9.c8">アメリカ</span><span data-i18n="p9.c9">メキシコ</span><span data-i18n="p9.c10">ドイツ</span><span data-i18n="p9.c11">ポーランド</span><span data-i18n="p9.c12">チェコ</span><span data-i18n="p9.c13">スロバキア</span><span data-i18n="p9.c14">ハンガリー</span><span data-i18n="p9.c15">トルコ</span>
   </div>
-  <div class="band"><span data-i18n="p9.band">お客様の海外工場があるところに WESCO の技術支援がある</span><span class="n">13</span></div>
+  <div class="band"><span data-i18n="p9.band">現地支援が必要な場合は、設置国を添えてお問い合わせください</span><span class="n">13</span></div>
 </section>
 
 <!-- 14 뒷표지 -->
@@ -1515,10 +1625,19 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 </div>
 </div>
 
+<!-- 적용 전후 영상 창. 단추([data-film])를 누를 때만 YouTube 를 부른다 -->
+<div class="film" id="film" role="dialog" aria-modal="true" aria-labelledby="film-t" hidden>
+  <div class="box">
+    <div class="hd"><b id="film-t" data-i18n="film.t">TSP® 導入前後の比較映像</b><button type="button" id="film-x" data-i18n="film.x">閉じる</button></div>
+    <div class="fr" id="film-fr"></div>
+    <a id="film-go" href="/ja/videos/tsp-before-after/" data-i18n-href="film.page" data-i18n="film.go" target="_blank" rel="noopener">映像が表示されない場合は映像ページへ</a>
+    <meta id="film-id" data-i18n="film.id" data-i18n-attr="content" content="Ut8JB6e5-TU">
+  </div>
+</div>
 <div class="pnav" id="pnav"><button type="button" id="pprev" aria-label="prev">‹</button><span id="ppg">1 / 13</span><button type="button" id="pnext" aria-label="next">›</button><button type="button" id="pexit" aria-label="exit">ESC</button></div>
 
 
-<script>window.__dict={"meta.description": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。半導体・ディスプレイおよび一般製造業向けの製品、動作原理、導入事例と会社情報をご紹介します。", "meta.title": "TSP® 瞬時電圧低下補償装置 | WESCO", "meta.ogTitle": "TSP® 瞬時電圧低下補償装置 | WESCO", "meta.ogDescription": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。半導体・ディスプレイおよび一般製造業向けの製品、動作原理、導入事例と会社情報をご紹介します。", "meta.ogImageAlt": "WESCO TSP 瞬時停電補償装置 製品ラインアップ", "meta.twitterTitle": "TSP® 瞬時電圧低下補償装置 | WESCO", "meta.twitterDescription": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。半導体・ディスプレイおよび一般製造業向けの製品、動作原理、導入事例と会社情報をご紹介します。", "bar.sub": "会社案内 · 2026", "bar.present": "プレゼンモード", "bar.fxOn": "エフェクト ON", "bar.blog": "技術資料", "bar.contact": "お問い合わせ", "bar.blogUrl": "/blog/en/", "bar.videosUrl": "/videos/#ja", "bar.contactUrl": "https://tsp.wesco.works/en/?s=nav_intro&back=ja#contact", "thumb.1": "表紙", "c.eyebrow": "COMPANY PROFILE · 2026", "c.h1": "瞬時電圧低下補償装置<br><em>TSP®<\/em>", "c.sl": "2001年から一筋 — 瞬時電圧低下補償装置 TSP®", "c.cat": "TSPカタログを請求", "c.catUrl": "https://tsp.wesco.works/en/?s=intro_catalog&back=ja#catalog", "c.s1": "UNITS", "c.s2": "COMPANIES", "c.s3": "COUNTRIES", "c.s4": "SINCE 2001", "c.ft": "WESCO Co., Ltd. · 安養本社", "thumb.2": "会社紹介", "p2.h": "会社紹介", "p2.intro": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。TSP®はThe Second POWERの略称です。単相0.5kVAから三相2,400kVAまでのラインアップを揃えています。", "p2.k1": "設立", "p2.v1": "2001年1月", "p2.k2": "事業", "p2.v2": "瞬時電圧低下補償装置 TSP® の製造 · 電力品質コンサルティング", "p2.k3": "事業所", "p2.v3": "本社・研究所 京畿道安養", "p2.k4": "認証", "p2.v4": "ISO 9001 · 14001 · INNO-BIZ · KC · CE · Sマーク · NRTL", "p2.k5": "海外", "p2.v5": "15か国以上に供給 · 1000万ドル輸出の塔(2018)", "p2.m1": "累計供給台数", "p2.m2": "供給企業数", "p2.band": "25年 · 一つの分野", "thumb.3": "沿革", "p3.h": "沿革", "p3.lead": "韓国初の瞬時電圧低下補償装置事業から出発し、TSP® で 15 か国以上へ供給するまで。", "p3.e1": "創業期 · ~2010", "p3.e1a": "韓光浩代表が創業（2001）", "p3.e1b": "韓国初の瞬時電圧低下補償装置事業を開始", "p3.e1c": "ISO 9001・14001・INNO-BIZ 認証", "p3.e1d": "DB HiTek へ納入", "p3.e1e": "現代製鉄 唐津へ TSP® 納入", "p3.e2": "技術確立 · ~2017", "p3.e2a": "企業付設研究所へ昇格", "p3.e2b": "TSP® 商標登録・CE・S マーク認証", "p3.e2c": "現代・起亜／LG ディスプレイ 国内外納入", "p3.e2d": "SONY（日本）へ輸出", "p3.e2e": "サムスン電機・LG イノテック・Simmtech へ納入", "p3.e2f": "LG エナジーソリューション 韓国・ポーランドへ納入", "p3.e3": "グローバル拡大 · ~2022", "p3.e3a": "1,000 万ドル輸出の塔 受賞（2018）", "p3.e3b": "NXP・X-FAB（マレーシア）へ輸出", "p3.e3c": "BOE・VISIONOX（中国）へ輸出", "p3.e3d": "Volta Energy Solution（ハンガリー）へ輸出", "p3.e3e": "SK ケミカル・onsemi・ロッテワールドへ納入", "p3.e3f": "TSMC・ASE・UMC・INNOLUX（台湾）へ納入", "p3.e3g": "MAX CHIP（中国）へ納入", "p3.e4": "グローバル深化 · ~2024", "p3.e4a": "Nanya PCB・KINSUS（台湾）へ納入", "p3.e4i": "TSMC（台湾）へ納入", "p3.e4b": "萬都（メキシコ）へ納入", "p3.e4c": "Hana Micron・SI-FLEX（ベトナム）へ輸出", "p3.e4d": "LG-TORAY（ハンガリー）へ輸出", "p3.e4e": "現代・起亜 3 年間独占納入", "p3.e4f": "ロッテ蚕室・サムスン エバーランドへ納入", "p3.e5": "25周年 · 現在（2025～）", "p3.e5a": "Nanya Technology・Mosel Vitelic（台湾）へ納入", "p3.e4g": "米国 NRTL 認証取得・Sag-VIEWER™ アップグレード", "p3.e5b": "創立 25 周年（2026）", "p3.e4h": "累計納入 50,000 台・900 社・15 か国以上", "p3.band": "2001年設立 — 2026年で25周年", "thumb.4": "用途", "p4.h": "用途 — 瞬時電圧低下から設備を守る", "p4.lead": "瞬低（瞬時電圧低下、Voltage Sag）は、系統電圧が瞬間的に正常範囲を下回る電力品質の現象です。多くは 1 秒以内に収まりますが、精密設備はその一瞬で停止します。TSP® は設備の手前でその一瞬を埋めます。<small>IEEE 1159：実効電圧が定格の 10〜90% に半サイクル〜1 分間低下<\/small>", "p4.s1": "瞬低がラインを止める仕組み", "p4.li1": "設備停止 → 再起動・再検証に数時間~数日", "p4.li2": "工程中のウェハー・パネル・セルはほとんどが廃棄", "p4.li3": "UPS は容量・コストの制約で一部設備しか守れない", "p4.s2": "適用分野", "p4.i1": "半導体", "p4.i2": "ディスプレイ", "p4.i3": "二次電池", "p4.i4": "自動車", "p4.i5": "PCB", "p4.i6": "鉄鋼 · 金属", "p4.i7": "タイヤ · 化学", "p4.i8": "社会インフラ", "p4.note": "※ 真空・温度・ガスシーケンスのように «一度止まると最初から» の工程ほど効果が大きくなります。", "p4.band": "停電ではないから統計に残らず、停電より頻繁にラインを止める", "thumb.loss": "事故の損失", "pl.h": "瞬時停電事故がもたらす損失", "pl.lead": "瞬時停電はお客様の意思と関係なく発生します。設備が止まった瞬間、損失は製品一枚で終わらず、五つの段階へ広がります。", "pl.c1": "工程内製品の廃棄", "pl.c1s": "工程中のウエハ・パネル・セルは大半が廃棄", "pl.c2": "主要生産設備の損傷", "pl.c2s": "急停止・真空破壊・ヒーター偏差で設備そのものが傷む", "pl.c3": "生産機会の損失・再稼働費用", "pl.c3s": "再起動・再検証に数時間〜数日、その間ラインは止まる", "pl.c4": "不良率の上昇", "pl.c4s": "再稼働直後は工程ばらつきが広がり、潜在不良が続く", "pl.c5": "企業イメージの低下", "pl.c5s": "納期遅延・品質問題が顧客の信頼へ波及", "pl.s1": "停電より損失が大きい理由", "pl.l1": "停電に至らなくても、保護リレーが故障区間を切り離す約 300ms の間は電圧が低下する — 設備はその間に止まる", "pl.l2": "停電は年 0〜1 回だが瞬時停電は年数十回 — 設備はそのたびに止まる", "pl.l3": "瞬時電圧低下の 94.5% は 1 秒以内に終わる（EPRI DPQ）— その 1 秒を耐えれば損失の大半を防げる", "pl.l4": "UPS は容量・コストの制約で一部設備のみ保護 — ラインは最も弱い設備で止まる", "pl.s2": "原因 — 顧客の意思とは無関係に発生する", "pl.r1": "落雷・台風・豪雨・大雪・山火事などの自然現象", "pl.r2": "送配電系統の事故と再閉路 — 事故区間を切り離す間、健全区間の電圧も一緒に低下する", "pl.r3": "隣接需要家の事故・大容量負荷の起動も同じ系統を通じて伝播する", "pl.r4": "1 秒以内に収まるため停電統計には現れない — 止まるのは設備だけで、原因は工場の外にある", "pl.band": "止まるのは設備一台でも、損失はライン全体が負う", "thumb.spec": "仕様書の要求", "ps.h": "設備共通仕様書に明記される瞬時停電耐性", "ps.lead": "半導体・ディスプレイ・二次電池の大手企業は、設備発注時に瞬時停電耐性を設備共通仕様書に明記します。設備メーカーはこの要求を満たすことを条件に設備を納入します。", "ps.tspl1": "TSP® 補償領域", "ps.tspl2": "1 秒 · 残留電圧 0%（100% 停電）まで — 規格を満足", "ps.pvd": "1 秒 · 100% 停電", "ps.okl": "1 秒完全停電基準 — この領域のあらゆる瞬時停電に耐えること", "ps.pvl": "1 秒完全停電基準", "ps.xl": "継続時間（秒）— 瞬時電圧低下が続いた時間", "ps.yl": "残留電圧（定格比 %）· 0 = 完全停電", "ps.svgnote": "縦軸は定格比の残留電圧（0% = 完全停電）、横軸は継続時間です。曲線より上の瞬時電圧低下では装置が止まってはなりません。一部の半導体メーカーは SEMI F47 より厳しい 1 秒 · 100% 停電耐性までを要求し、TSP® はこの領域全体を補償して基準を満たします。", "ps.p1s": "「設備は SEMI F47 等の瞬時電圧低下規格に定められた電圧低下・継続時間の条件下で正常動作を維持すること」— 設備発注の共通条件", "ps.p1": "仕様書の一文", "ps.p2s": "SEMI F47・IEC 61000-4-11・ITIC を基に、一部の半導体メーカーは 1 秒の完全停電耐性まで要求", "ps.p2": "国際規格より厳しい自社規格", "ps.p4s": "装置の前段に TSP® を置き、1 秒 · 100% 瞬時停電の規格を満足（最大 3 秒補償）— Smart POWER Vaccine® · SEMI F47 評価報告書を保有", "ps.p4": "解決策 — TSP® 内蔵・搭載", "ps.band": "仕様書が求めるのは「止まらないこと」— TSP® がその一文を設備に書き込む", "thumb.5": "ラインナップ", "p5.h": "製品ラインナップ", "p5.lead": "設備 1 台からライン全体まで — 単相 0.5kVA から三相 2,400kVA まで、韓国唯一のフルラインナップ。", "p5.t1": "単相 110・208・220V（機種別）・ミニ・壁掛け・スタンド・設備 1 台単位", "p5.t2": "三相 208・220・380・440・480V（機種別）・キャビネット・設備群・小規模ライン", "p5.t3": "三相 208〜480V（機種別）・大容量・ライン全体・受電単位", "p5.a": "個別補償方式", "p5.ad": "主要設備の横にそれぞれ設置。段階的な拡大が容易で、電気室工事が不要。", "p5.b": "集中補償方式", "p5.bd": "分電盤・MCC 単位に大容量 1 台。新設ライン・FAB に有利。", "p5.band": "単相 0.5kVA から三相 2,400kVA まで", "thumb.6": "強み", "p6.h": "強み", "p6.lead": "平常時は SCR 静的スイッチで商用電源をそのまま通電し、TSP® はオフラインで待機します。瞬低を検知すると SCR で系統を遮断し、2ms 以内に EDLC(ウルトラキャパシタ)放電へ切り替え、インバータと変圧器を通して 1〜3 秒間負荷を補償します。系統電圧が戻れば、再び 2ms 以内にバイパス待機へ戻ります。", "p6.badge": "2ms 切替 · 1〜3 秒補償", "p6.st1": "平常時 · SCR 通電（バイパス）", "p6.st2": "電圧低下を検知", "p6.st3": "SCR 遮断 → EDLC 補償", "p6.st4": "系統復帰 · EDLC 再充電", "p6.level": "EDLC 充放電状態（動作イメージ）", "p6.edlcReady": "EDLC 充電完了 · 待機", "p6.edlcDischarge": "EDLC 放電中 → 負荷設備へ給電", "p6.edlcRecharge": "系統電源 → EDLC 再充電中", "p6.load": "設備は通常稼働", "p6.loadc": "瞬低中も稼働継続", "p6.slow": "動作説明のため時間を拡大", "p6.svgnote": "平常時 SCR 通電(バイパス)  ·  瞬低時 SCR 遮断 → EDLC · インバータ · TR で負荷へ供給", "p6.p1s": "SCR 遮断→EDLC 切替、復電後のバイパス復帰とも 2ms 以内 · 定格電圧 100%", "p6.p1": "2ms 切替 · 1〜3 秒補償", "p6.p2s": "EDLC キャパシタ・10 年以上無交換・バッテリー方式に比べ火災リスクを低減", "p6.p2": "バッテリーなし", "p6.p3s": "平常時バイパス · 騒音・粉塵・ファン故障を根本から排除", "p6.p3": "効率 98% · 冷却ファンなし(50kVA 以下)", "p6.p4s": "電気室の改造なしでライン単位に導入", "p6.p4": "設備の横に分散設置", "p6.p5s": "Sag-VIEWER™ — 時刻・電圧・継続時間がデータで残る", "p6.p5": "補償履歴を自動記録", "p6.band": "平常時は存在を感じさせない 98%、事故の瞬間は 2ms 切替 — 補償装置の二つの顔", "thumb.ups": "TSP と UPS", "pu.h": "TSP® と UPS — 目的が異なる 2 つの電源保護", "pu.lead": "初めての方はたいてい「UPS を使えばよいのでは」と尋ねられます。両者は競合製品ではなく、目的の異なる装置です — 長時間停電には UPS、生産設備の瞬時電圧低下には TSP® が適しています。", "pu.c0": "項目", "pu.c1": "TSP® 瞬時電圧低下補償装置", "pu.c2": "UPS 無停電電源装置", "pu.r1k": "主目的", "pu.r1a": "瞬低・瞬時電圧低下への対応 — 半サイクルから数秒の電圧低下", "pu.r1b": "停電時の負荷維持（バックアップ）・電源安定化", "pu.r2k": "平常時", "pu.r2a": "系統電源をそのまま通電（SCR バイパス）— 効率 98%", "pu.r2b": "一般に常時電力変換（オンライン式）— 変換損失が常に発生", "pu.r3k": "エネルギー貯蔵", "pu.r3a": "EDLC（ウルトラキャパシタ）", "pu.r3b": "バッテリー（鉛・リチウム）", "pu.r4k": "補償時間", "pu.r4a": "1〜3 秒", "pu.r4b": "数分〜数十分", "pu.r5k": "大容量適用", "pu.r5a": "ライン・受電単位で 2,400 kVA まで — 設置面積・コストで有利", "pu.r5b": "容量が大きくなるほどバッテリー・設置スペース・コストが急増", "pu.r6k": "保守", "pu.r6a": "バッテリー不要 — 10 年以上無交換・冷却ファンなし（50 kVA 以下）", "pu.r6b": "バッテリー寿命管理・定期交換が必要", "pu.mix": "TSP® + UPS", "pu.mixd": "両者は互いを置き換えません。停電バックアップが必要なサーバー・制御系は UPS、ラインの精密設備は TSP® — すでに UPS を使う工場でも、TSP® は UPS が担わない残りの設備を守ります。", "pu.band": "長時間停電には UPS、瞬時電圧低下には TSP® — 目的が違うから、併用すれば互いを補う", "thumb.sol": "適用方式", "pc.h": "TSP® の適用方式 3 種 — 個別補償、グループ補償、集中補償", "pc.lead": "単相 0.5kVA から三相 2,400kVA まで一つのブランドで供給します。重要設備の数と配置に応じて、個別補償、グループ補償、集中補償の中から現場に合う方式を提案します。図の赤い領域が TSP® の保護範囲です。", "pc.a": "個別補償", "pc.as": "重要設備が少ない、または点在している場合", "pc.k1": "設置位置", "pc.k2": "容量", "pc.k3": "保護範囲", "pc.k4": "設置時の停電範囲", "pc.k5": "拡張", "pc.a1": "設備の手前", "pc.a2": "0.5〜270kVA", "pc.a3": "選択した設備", "pc.a4": "当該設備", "pc.a5": "予算に合わせて設備単位", "pc.b": "グループ補償", "pc.bs": "重要設備が一つの分電盤に集まっている場合", "pc.b1": "分電盤", "pc.b2": "270kVA 以下", "pc.b3": "当該分電盤の設備", "pc.b4": "当該分電盤", "pc.b5": "分電盤単位", "pc.c": "集中補償", "pc.cs": "ほぼすべての設備が重要な場合", "pc.c1": "主配電盤", "pc.c2": "300〜2,400kVA", "pc.c3": "配電盤に接続された全負荷", "pc.c4": "配電盤全体", "pc.c5": "最初から全容量", "pc.mix": "混在適用", "pc.mixd": "三方式は一つの工場内で組み合わせて使えます。重要設備が一部であれば、グループ補償や個別補償で予算、設置スペース、電気工事を抑えられます（現場条件によります）。どの方式でも Sag-VIEWER™ 一つで監視します。", "pc.band": "必要な設備だけを、必要な範囲で — 設備 1 台から配電盤全体まで", "thumb.7": "Sag-VIEWER", "p7.h": "Sag-VIEWER™ — 製品画面ではこのように見えます", "p7.lead": "7インチのタッチパネルに、リアルタイム計測と事故記録が一緒に表示されます。遠隔監視により、事務所の PC から現場すべての TSP® の事故データを一つの画面で管理します。メニューを押してみてください。", "p7.c1": "入出力の電圧・電流、DC充電率、検出・復帰レベルを一つの画面で確認できます。", "p7.c2": "事故瞬間の系統波形（上）とTSPが作った負荷波形（下）を並べて残します。事故時刻・電圧・継続時間も一緒に記録されます。", "p7.c3": "遮断器の開閉、起動・停止、設定変更まで最大500件を残します。", "p7.c4": "皮相・有効・無効電力と累積電力量。時間・日・月・年単位で確認できます。", "p7.c5": "検出レベル、復帰ヒステリシス、補償時間を現場で調整します。", "p7.hint": "メニューを押すと実際の画面に切り替わります", "p7.band": "事故がデータとして残る — 補償履歴・波形・電力量まで一画面に", "thumb.8": "グローバル実績", "p8.h": "グローバル実績", "p8.lead": "累計 50,000 台以上 · 900 社以上 · 15 か国以上。", "p8.g1": "半導体", "p8.g2": "ディスプレイ・ガラス", "p8.g3": "自動車", "p8.g4": "PCB", "p8.g5": "化学・二次電池", "p8.g6": "多様な産業分野", "p8.note": "顧客ロゴは順不同であり、直接取引および設備メーカー経由の供給実績を含みます。", "p8.band": "グローバル Top-Tier メーカーとともに歩んだ 25 年", "thumb.9": "ネットワーク", "p9.h": "グローバルネットワーク", "p9.lead": "安養本社・上海技術支援センター・海外 6 か国の代理店・韓国国内の公認パートナー 8 社 — お客様の工場がある場所で対応します。", "p9.n0": "韓国・本社（安養）", "p9.n1": "日本", "p9.n2": "中国 上海・技術支援センター", "p9.n3": "台湾", "p9.n4": "ベトナム", "p9.n5": "マレーシア", "p9.n6": "シンガポール", "p9.lg1": "本社", "p9.lg2": "代理店・技術支援センター", "p9.lg3": "納入実績国", "p9.c0": "韓国 · 本社", "p9.k1": "技術支援センター", "p9.k1a": "中国 上海", "p9.k2": "海外代理店・6 か国", "p9.c2": "日本", "p9.c1": "中国", "p9.c3": "台湾", "p9.c4": "ベトナム", "p9.c5": "マレーシア", "p9.c16": "シンガポール", "p9.k3": "韓国国内 公認パートナー・8 社", "p9.k4": "納入実績国", "p9.c6": "インドネシア", "p9.c7": "インド", "p9.c8": "アメリカ", "p9.c9": "メキシコ", "p9.c10": "ドイツ", "p9.c11": "ポーランド", "p9.c12": "チェコ", "p9.c13": "スロバキア", "p9.c14": "ハンガリー", "p9.c15": "トルコ", "p9.band": "お客様の海外工場があるところに WESCO の技術支援がある", "thumb.10": "お問い合わせ", "b.h": "瞬時電圧低下は防げなくても、<br><em>被害は防げます。<\/em>", "b.a1": "京畿道安養市萬安区 (本社・研究所)", "b.s1": "事業開発本部 Earl Han", "b.tel": "+82-31-460-0000", "b.cta": "<b>TSP® 選定のご相談<\/b> — 電圧・相（単相/三相）・負荷 kVA・必要補償時間の 4 点だけお知らせいただければ、適切な機種をご提案します。", "b.yt": "YouTube チャンネル", "b.yts": "会社・製品動画をすぐ見る", "bar.fxOff": "エフェクト OFF", "bar.rotate": "横向きにすると大きく表示されます", "f47.h": "電圧低下率別の条件 — SEMI F47 · 1 秒完全停電基準", "f47.c1": "残留電圧", "f47.c2": "低下率", "f47.c3": "継続時間", "f47.pv": "1 秒完全停電基準", "f47.t1": "0.2 秒", "f47.t2": "0.5 秒", "f47.t3": "1 秒", "bar.videos": "動画"};</script>
+<script>window.__dict={"meta.description": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。半導体・ディスプレイおよび一般製造業向けの製品、動作原理、導入事例と会社情報をご紹介します。", "meta.title": "TSP® 瞬時電圧低下補償装置 | WESCO", "meta.ogTitle": "TSP® 瞬時電圧低下補償装置 | WESCO", "meta.ogDescription": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。半導体・ディスプレイおよび一般製造業向けの製品、動作原理、導入事例と会社情報をご紹介します。", "meta.ogImageAlt": "WESCO TSP 瞬時停電補償装置 製品ラインアップ", "meta.twitterTitle": "TSP® 瞬時電圧低下補償装置 | WESCO", "meta.twitterDescription": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。半導体・ディスプレイおよび一般製造業向けの製品、動作原理、導入事例と会社情報をご紹介します。", "bar.sub": "会社案内 · 2026", "bar.present": "プレゼンモード", "bar.fxOn": "エフェクト ON", "bar.blog": "技術資料", "bar.contact": "お問い合わせ", "bar.blogUrl": "/blog/en/", "bar.videosUrl": "/videos/#ja", "bar.contactUrl": "https://tsp.wesco.works/jp/?s=nav_intro#contact", "thumb.1": "表紙", "c.eyebrow": "COMPANY PROFILE · 2026", "c.h1": "瞬時電圧低下補償装置<br><em>TSP®<\/em>", "c.sl": "WESCOの瞬時電圧低下補償装置 TSP® が、大切な生産設備を守ります。", "c.cat": "カタログ請求", "c.catUrl": "https://tsp.wesco.works/jp/?s=intro_catalog#catalog", "c.s1": "UNITS", "c.s2": "COMPANIES", "c.s3": "COUNTRIES", "c.s4": "SINCE 2001", "c.ft": "WESCO Co., Ltd. · 安養本社", "thumb.2": "会社紹介", "p2.h": "会社紹介", "p2.intro": "2001年設立のWESCOは、瞬時電圧低下補償装置TSP®の専門メーカーです。TSP®はThe Second POWERの略称です。単相0.5kVAから三相2,400kVAまでのラインアップを揃えています。", "p2.k1": "設立", "p2.v1": "2001年1月", "p2.k2": "事業", "p2.v2": "瞬時電圧低下補償装置 TSP® の製造、電力品質コンサルティング", "p2.k3": "事業所", "p2.v3": "本社・研究所 京畿道安養", "p2.k4": "認証", "p2.v4": "ISO 9001、ISO 14001、INNO-BIZ、KC、CE、Sマーク、NRTL（製品認証は機種別）", "p2.k5": "海外", "p2.v5": "15か国以上へ供給、1千万ドル輸出の塔（2018）", "p2.m1": "累計供給台数", "p2.m2": "供給企業数", "p2.band": "25年 · 一つの分野", "thumb.3": "沿革", "p3.h": "沿革", "p3.lead": "2001年に瞬時電圧低下補償装置の事業を始め、TSP® を15か国以上へ供給するまで。", "p3.e1": "創業期 · ~2010", "p3.e1a": "韓光浩代表が創業（2001）", "p3.e1b": "瞬時電圧低下補償装置の事業を開始", "p3.e1c": "ISO 9001・14001・INNO-BIZ 認証", "p3.e1d": "DB HiTek へ納入", "p3.e1e": "現代製鉄 唐津へ TSP® 納入", "p3.e2": "技術確立 · ~2017", "p3.e2a": "企業付設研究所へ昇格", "p3.e2b": "TSP® 商標登録・CE・S マーク認証", "p3.e2c": "現代・起亜／LG ディスプレイ 国内外納入", "p3.e2d": "SONY（日本）へ輸出", "p3.e2e": "サムスン電機・LG イノテック・Simmtech へ納入", "p3.e2f": "LG エナジーソリューション 韓国・ポーランドへ納入", "p3.e3": "グローバル拡大 · ~2022", "p3.e3a": "1,000 万ドル輸出の塔 受賞（2018）", "p3.e3b": "NXP・X-FAB（マレーシア）へ輸出", "p3.e3c": "BOE・VISIONOX（中国）へ輸出", "p3.e3d": "Volta Energy Solution（ハンガリー）へ輸出", "p3.e3e": "SK ケミカル・onsemi・ロッテワールドへ納入", "p3.e3f": "TSMC・ASE・UMC・INNOLUX（台湾）へ納入", "p3.e3g": "MAX CHIP（中国）へ納入", "p3.e4": "グローバル深化 · ~2024", "p3.e4a": "Nanya PCB・KINSUS（台湾）へ納入", "p3.e4i": "TSMC（台湾）へ納入", "p3.e4b": "萬都（メキシコ）へ納入", "p3.e4c": "Hana Micron・SI-FLEX（ベトナム）へ輸出", "p3.e4d": "LG-TORAY（ハンガリー）へ輸出", "p3.e4e": "現代・起亜 3 年間独占納入", "p3.e4f": "ロッテ蚕室・サムスン エバーランドへ納入", "p3.e5": "25周年 · 現在（2025～）", "p3.e5a": "Nanya Technology・Mosel Vitelic（台湾）へ納入", "p3.e4g": "米国 NRTL 認証取得・Sag-VIEWER™ アップグレード", "p3.e5b": "創立 25 周年（2026）", "p3.e4h": "累計納入 50,000 台・900 社・15 か国以上", "p3.band": "2001年設立 — 2026年で25周年", "thumb.4": "設備が止まる理由", "p4.h": "0.1秒の電圧低下で設備が止まる理由", "p4.lead": "瞬時電圧低下（瞬低）は電圧が定格の10〜90%に短時間下がる現象、瞬時停電（瞬停）は10%未満まで下がりほぼ途切れる現象です。多くは1秒以内に収まりますが、その間に生産設備が止まることがあります。<small>IEEE 1159基準。瞬低は0.5サイクル〜1分、瞬停は0.5サイクル〜3秒継続<\/small>", "p4.s1": "電圧は戻っても、ラインはすぐには戻りません", "p4.li1": "制御電源、電磁接触器、PLC、モータドライブは、短い電圧低下でも切れたり保護停止したりすることがあります", "p4.li2": "止まった設備は再立ち上げと再検証が必要で、工程により数時間から数日かかります", "p4.li3": "真空、温度、ガス条件が必要な工程は、一度止まると最初からやり直しになることがあります", "p4.s2": "業種別の影響", "p4.i1": "半導体", "p4.i2": "ディスプレイ", "p4.i3": "二次電池", "p4.i4": "自動車", "p4.i5": "PCB", "p4.i6": "鉄鋼、金属", "p4.i7": "タイヤ、化学", "p4.i8": "社会インフラ", "p4.band": "停電の統計には表れませんが、生産現場は止まります", "thumb.loss": "事故の損失", "pl.h": "瞬時停電事故がもたらす損失", "pl.lead": "設備が1台止まると、損失はその製品にとどまらず、ライン、納期、お客様の信頼にまで広がることがあります。", "pl.c1": "工程内製品の廃棄", "pl.c1s": "工程により、加工中のウェハ、パネル、セルを廃棄することがあります", "pl.c2": "主要生産設備の損傷", "pl.c2s": "急停止、真空破壊、ヒータのばらつきが装置に負担をかけます", "pl.c3": "生産機会の損失、再稼働費用", "pl.c3s": "再稼働と再検証が終わるまでラインが止まります", "pl.c4": "不良率の上昇", "pl.c4s": "再稼働直後の工程のばらつきで不良が増えることがあります", "pl.c5": "納期遅延、信頼の低下", "pl.c5s": "納期と品質の問題がお客様の信頼に影響します", "pl.s1": "工場の中だけでは防ぎにくい理由", "pl.l1": "落雷、台風、大雪などの自然現象と送配電系統の事故が主な原因で、多くは工場の外で始まります", "pl.l2": "事故区間を切り離す短い時間、正常な区間の電圧も一緒に下がります", "pl.l3": "近隣工場の事故や大容量負荷の始動も、同じ系統を通じて伝わります", "pl.l4": "瞬低の多くは1秒以内に収まります。その1秒を乗り切れば、設備は稼働を続けられます", "pl.band": "止まるのは設備1台でも、損失はライン全体に広がります", "thumb.spec": "仕様書の要求", "ps.h": "設備共通仕様書に明記される瞬時停電耐性", "ps.lead": "半導体、ディスプレイ、二次電池メーカーは、装置の発注時に瞬低耐性を仕様書で求めることが多くあります。国際規格のSEMI F47と、顧客が独自に定める1秒完全停電の基準は、別の要求です。", "ps.tspl1": "TSP® 補償領域", "ps.tspl2": "定格1秒機種の場合、残存電圧0%（100%停電）まで補償", "ps.pvd": "1 秒 · 100% 停電", "ps.okl": "顧客独自基準を適用した装置が耐えるべき領域", "ps.pvl": "顧客独自基準（1秒完全停電）", "ps.xl": "継続時間（秒）— 瞬時電圧低下が続いた時間", "ps.yl": "残留電圧（定格比 %）· 0 = 完全停電", "ps.svgnote": "縦軸は定格に対する残存電圧（0% = 完全停電）、横軸は継続時間です。SEMI F47は1秒の完全停電への耐性を求めていません。一部の半導体メーカーが自社仕様書で1秒、100%停電への耐性を別途求めており、TSP® は定格負荷以内でこの条件を補償します。", "ps.p1s": "「装置は、SEMI F47などの瞬低規格に定義された電圧低下、継続時間の条件で正常動作を維持すること」", "ps.p1": "仕様書の一文", "ps.p2s": "SEMI F47・IEC 61000-4-11・ITIC を基に、一部の半導体メーカーは 1 秒の完全停電耐性まで要求", "ps.p2": "国際規格より厳しい自社規格", "ps.p4s": "標準1秒、三相100〜200kVAは3秒補償。SEMI F47評価報告書を保有（評価機種に限る）", "ps.p4": "解決策：装置の前段に TSP® を適用", "ps.band": "仕様書が求めるのは「止まらないこと」。TSP® がその条件を満たします", "thumb.5": "ラインナップ", "p5.h": "製品ラインナップ", "p5.lead": "設備1台を守る単相0.5kVAから、主配電盤単位の三相2,400kVAまで供給します。", "p5.t1": "単相110〜240V（機種別）。ミニ、壁掛け、スタンド型。設備1台、制御電源単位", "p5.t2": "三相208、220、380、440、480V（機種別）。キャビネット型。設備群、分電盤単位", "p5.t3": "三相208〜480V（機種別）。主配電盤単位", "p5.band": "電圧、容量、補償時間は、設備条件を確認のうえ機種別に確定します", "thumb.6": "動作原理", "p6.h": "TSP® はこのように設備を守ります", "p6.lead": "平常時は系統電源をそのまま設備へ送り、電圧が下がると蓄えたエネルギーに切り替えて設備の電源を維持します。", "p6.badge": "2ms以内に切替、標準1秒補償", "p6.st1": "平常時 · SCR 通電（バイパス）", "p6.st2": "電圧低下を検知", "p6.st3": "SCR 遮断 → EDLC 補償", "p6.st4": "系統復帰 · EDLC 再充電", "p6.level": "EDLC 充放電状態（動作イメージ）", "p6.edlcReady": "EDLC 充電完了 · 待機", "p6.edlcDischarge": "EDLC 放電中 → 負荷設備へ給電", "p6.edlcRecharge": "系統電源 → EDLC 再充電中", "p6.load": "設備は通常稼働", "p6.loadc": "瞬低中も稼働継続", "p6.slow": "動作説明のため時間を拡大", "p6.svgnote": "平常時 SCR 通電(バイパス)  ·  瞬低時 SCR 遮断 → EDLC · インバータ · TR で負荷へ供給", "p6.p1s": "電圧低下の検知から補償電源への切替まで。補償時間は標準1秒、三相100〜200kVAは3秒", "p6.p1": "2ms以内の無瞬断切替", "p6.p2s": "ウルトラキャパシタ（EDLC）の推奨使用期間は7〜10年。設置環境と運転条件により異なります", "p6.p2": "バッテリーなし", "p6.p3s": "製作仕様書による。50kVAを超える機種は冷却ファンを使用します", "p6.p3": "効率98%以上、冷却ファンなし（50kVA以下）", "p6.p4s": "必要な設備から段階的に導入", "p6.p4": "設備の横に分散設置", "p6.p5s": "発生時刻、電圧、継続時間がデータとして残ります", "p6.p5": "補償履歴を自動記録", "p6.band": "平常時は待機し、電圧が下がった瞬間だけ動作します", "thumb.ups": "TSP と UPS", "pu.h": "TSP® と UPS — 目的が異なる 2 つの電源保護", "pu.lead": "「UPSがあるのにTSP® は必要か」というご質問をよくいただきます。両者は目的が異なります。長い停電にはUPS、生産設備の瞬低にはTSP® が適しています。", "pu.c0": "項目", "pu.c1": "TSP® 瞬時電圧低下補償装置", "pu.c2": "UPS 無停電電源装置", "pu.r1k": "主目的", "pu.r1a": "瞬低、瞬停時に生産設備の電源を維持", "pu.r1b": "停電時の負荷維持（バックアップ）、電源の安定化", "pu.r2k": "平常時", "pu.r2a": "系統電源をそのまま通電（SCRバイパス）、効率98%以上", "pu.r2b": "オンライン型は常時電力変換し、変換損失が発生", "pu.r3k": "エネルギー貯蔵", "pu.r3a": "EDLC（ウルトラキャパシタ）", "pu.r3b": "バッテリー（鉛、リチウム）", "pu.r4k": "補償時間", "pu.r4a": "標準1秒、三相100〜200kVAは3秒、300kVA以上は機種別", "pu.r4b": "数分以上（バッテリー容量により異なる）", "pu.r5k": "大容量適用", "pu.r5a": "設備1台から主配電盤単位の2,400kVAまで", "pu.r5b": "容量が増えるほどバッテリーと設置スペースも増加", "pu.r6k": "保守", "pu.r6a": "バッテリー交換なし。ウルトラキャパシタの推奨使用期間7〜10年、定期点検", "pu.r6b": "バッテリーの寿命管理と定期交換が必要", "pu.mix": "TSP® + UPS", "pu.mixd": "両者は互いの代わりにはなりません。停電バックアップが必要なサーバや制御系はUPS、ラインの生産設備はTSP® が受け持ちます。UPSを使用中の工場でも、UPSが保護していない設備にTSP® を適用できます。", "pu.band": "長い停電にはUPS、瞬低にはTSP®", "thumb.sol": "適用方式", "pc.h": "TSP® の適用方式 3 種 — 個別補償、グループ補償、集中補償", "pc.lead": "重要設備の数と配置に応じて、個別、グループ、中央補償から現場に合う方式をご提案します。図の赤い領域がTSP® の保護範囲です。", "pc.a": "個別補償", "pc.as": "重要設備が少ない、または点在している場合", "pc.k1": "設置位置", "pc.k2": "容量", "pc.k3": "保護範囲", "pc.k4": "設置時の停電範囲", "pc.k5": "拡張", "pc.a1": "設備の手前", "pc.a2": "0.5〜200kVA", "pc.a3": "選択した設備", "pc.a4": "当該設備", "pc.a5": "予算に合わせて設備単位", "pc.b": "グループ補償", "pc.bs": "重要設備が一つの分電盤に集まっている場合", "pc.b1": "分電盤", "pc.b2": "200kVA以下", "pc.b3": "当該分電盤の設備", "pc.b4": "当該分電盤", "pc.b5": "分電盤単位", "pc.c": "集中補償", "pc.cs": "ほぼすべての設備が重要な場合", "pc.c1": "主配電盤", "pc.c2": "300〜2,400kVA", "pc.c3": "配電盤に接続された全負荷", "pc.c4": "配電盤全体", "pc.c5": "最初から全容量", "pc.mix": "混在適用", "pc.mixd": "三方式は一つの工場内で組み合わせて使えます。重要設備が一部であれば、グループ補償や個別補償で予算、設置スペース、電気工事を抑えられます（現場条件によります）。200kVA超300kVA未満は別途ご相談ください。", "pc.band": "必要な設備だけ、必要な範囲だけ。設備1台から配電盤全体まで", "thumb.7": "Sag-VIEWER", "p7.h": "Sag-VIEWER™ と製品画面で見る補償記録", "p7.lead": "以下は実際の製品画面です。SAG EVENTでは、系統電圧が下がった瞬間もTSP® の出力が維持された様子を波形で確認できます。", "p7.c1": "入出力電圧、電流、DC充電率、検出レベルと復帰レベルを一つの画面で確認できます。", "p7.c2": "0.970秒間、電圧が0.3%まで低下した記録です。上の入力は途切れましたが、下の出力は変わりません。", "p7.c3": "遮断器の開閉、起動、停止の履歴を時刻とともに残します。", "p7.c4": "皮相、有効、無効電力と積算電力量を時間、日、月、年単位で確認できます。", "p7.c5": "検出レベル、復帰ヒステリシス、補償時間を確認、調整します。", "p7.hint": "メニューを押すと実際の画面に切り替わります", "p7.band": "いつ、どれだけ下がり、設備の電源が維持されたかを記録で確認します", "thumb.8": "グローバル実績", "p8.h": "グローバル実績", "p8.lead": "累計 50,000 台以上 · 900 社以上 · 15 か国以上。", "p8.g1": "半導体", "p8.g2": "ディスプレイ・ガラス", "p8.g3": "自動車", "p8.g4": "PCB", "p8.g5": "化学・二次電池", "p8.g6": "多様な産業分野", "p8.note": "顧客ロゴは順不同であり、直接取引および設備メーカー経由の供給実績を含みます。", "p8.band": "グローバル Top-Tier メーカーとともに歩んだ 25 年", "thumb.9": "ネットワーク", "p9.h": "グローバルネットワーク", "p9.lead": "安養本社、上海技術支援センター、海外6か国の代理店、韓国国内の公認パートナー8社がお客様を支援します。供給実績のある国は現地支援拠点とは異なり、支援方法は国ごとにご案内します。", "p9.n0": "韓国・本社（安養）", "p9.n1": "日本", "p9.n2": "中国 上海・技術支援センター", "p9.n3": "台湾", "p9.n4": "ベトナム", "p9.n5": "マレーシア", "p9.n6": "シンガポール", "p9.lg1": "本社", "p9.lg2": "代理店、技術支援センター", "p9.lg3": "供給実績国（現地拠点ではありません）", "p9.c0": "韓国 · 本社", "p9.k1": "技術支援センター", "p9.k1a": "中国 上海", "p9.k2": "海外代理店・6 か国", "p9.c2": "日本", "p9.c1": "中国", "p9.c3": "台湾", "p9.c4": "ベトナム", "p9.c5": "マレーシア", "p9.c16": "シンガポール", "p9.k3": "韓国国内 公認パートナー・8 社", "p9.k4": "納入実績国", "p9.c6": "インドネシア", "p9.c7": "インド", "p9.c8": "アメリカ", "p9.c9": "メキシコ", "p9.c10": "ドイツ", "p9.c11": "ポーランド", "p9.c12": "チェコ", "p9.c13": "スロバキア", "p9.c14": "ハンガリー", "p9.c15": "トルコ", "p9.band": "現地支援が必要な場合は、設置国を添えてお問い合わせください", "thumb.10": "お問い合わせ", "b.h": "瞬時電圧低下は防げなくても、<br><em>被害は防げます。<\/em>", "b.a1": "京畿道安養市萬安区 (本社・研究所)", "b.s1": "事業開発本部 Earl Han", "b.tel": "+82-31-460-0000", "b.cta": "<b>TSP® 選定のご相談<\/b> — 電圧・相（単相/三相）・負荷 kVA・必要補償時間の 4 点だけお知らせいただければ、適切な機種をご提案します。", "b.yt": "YouTube チャンネル", "b.yts": "会社・製品動画をすぐ見る", "bar.fxOff": "エフェクト OFF", "bar.rotate": "横向きにすると大きく表示されます", "f47.h": "低下率別の条件：SEMI F47と顧客独自基準（1秒完全停電）", "f47.c1": "残留電圧", "f47.c2": "低下率", "f47.c3": "継続時間", "f47.pv": "顧客独自基準", "f47.t1": "0.2 秒", "f47.t2": "0.5 秒", "f47.t3": "1 秒", "bar.videos": "動画", "c.val": "0.1秒の電圧低下が、<br>数時間の生産停止につながることがあります。", "c.film": "TSP® 導入前後の映像を見る", "c.rev": "自社設備への適用を相談", "c.revUrl": "https://tsp.wesco.works/jp/?s=intro_review#contact", "film.id": "Ut8JB6e5-TU", "film.page": "/ja/videos/tsp-before-after/", "film.thumb": "/images/film/before-after_jp.webp", "film.t": "TSP® 導入前後の比較映像", "film.d": "電圧が低下したとき、TSP® のない設備とある設備を比較します。AIによる再現映像です。", "film.x": "閉じる", "film.go": "映像が表示されない場合は映像ページへ", "p3.more": "詳しい沿革を見る", "p3.less": "主な沿革のみ表示", "p4.d1": "電圧異常を検知すると装置が自ら停止し、真空やガスの条件が崩れます", "p4.d2": "24時間連続工程のため、短い停止も仕掛品の損失につながることがあります", "p4.d3": "電極塗工と組立は連続ラインのため、コイルやロット単位で不良が広がることがあります", "p4.d4": "溶接、塗装ラインのロボットコントローラやPLCが止まることがあります", "p4.d5": "設備仕様、制御回路、電圧記録から弱い設備を先に確認します", "p6.f1": "正常運転", "p6.f2": "瞬低発生", "p6.f3": "TSP® が補償", "p6.f4": "系統復電", "p6.f5": "正常運転に復帰", "p6.g1": "電源を瞬時に入り切りする半導体スイッチ", "p6.g2": "バッテリーの代わりにエネルギーを蓄える大容量キャパシタ（ウルトラキャパシタ）", "p6.g3k": "インバータ", "p6.g3": "蓄えた直流を設備が使う交流に変える装置", "p5.k1": "補償時間", "p5.v1": "標準1秒、三相100〜200kVAは3秒。300kVA以上は1秒または3秒（機種別）", "p5.k2": "切替時間", "p5.v2": "2ms以内の無瞬断切替", "p5.k3": "エネルギー貯蔵", "p5.v3": "EDLC（ウルトラキャパシタ）、バッテリーなし", "p5.k4": "認証", "p5.v4": "KC、CE、Sマーク、NRTL。取得範囲は機種により異なります", "p7.r1": "発生時刻：電圧低下が始まった時刻", "p7.r2": "残存電圧：低下後に残った電圧", "p7.r3": "継続時間：電圧が下がっていた時間", "p7.r4": "系統復帰：設定時間内に電源が復帰", "p7.r5": "入力波形：系統から入った電圧", "p7.r6": "出力波形：TSP® が設備に供給した電圧", "p7.v1k": "製品画面（HMI）", "p7.v1": "製品に付いた画面で状態、事故波形、履歴を確認します。画面構成は機種により異なります。", "p7.v2k": "Sag-VIEWER™（PCソフト）", "p7.v2": "事務所のPCで複数台のTSP® の事故データをまとめて確認します。通信対応は機種により異なります。", "p4.d1u": "/blog/en/semiconductor-fab-voltage-sag/", "p4.d2u": "/blog/en/display-fab-power-quality/", "p4.d3u": "/blog/en/ev-battery-plant-power-quality/", "p4.d4u": "/blog/en/automotive-line-voltage-sag/", "p4.d5u": "/blog/en/pcb-plant-voltage-sag/"};</script>
 <script src="../launcher.js?v=4" data-mount="#sites-mount"></script>
 <script>
 (function(){
@@ -1614,6 +1733,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 
   // 발표 모드 — 한 쪽씩
   var cur=0,pres=document.getElementById('present');
+  function filmOpen(){return !document.getElementById('film').hidden}
   function show(i){cur=Math.max(0,Math.min(pages.length-1,i));if(document.body.classList.contains('reflow'))scrollTo(0,0);pages.forEach(function(p,j){p.classList.toggle('cur',j===cur);if(j===cur){p.classList.add('in');countAll(p)}});setCur(cur)}
   // 261003: 발표 버튼(사용자 동작)일 때 전체화면 + 폰이면 가로 고정(안드로이드 크롬만 지원, 아이폰은 조용히 실패 → 「가로로 돌리세요」 안내가 대신한다)
   function full(){var d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock&&matchMedia('(pointer:coarse)').matches)return screen.orientation.lock('landscape')}).catch(function(){})}
@@ -1623,6 +1743,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
   pres.onclick=function(){enter(true)};document.getElementById('pexit').onclick=exit;
   document.getElementById('pnext').onclick=function(){show(cur+1)};document.getElementById('pprev').onclick=function(){show(cur-1)};
   addEventListener('keydown',function(e){
+    if(filmOpen()){if(e.key==='Escape')filmClose();return}
     var on=document.body.classList.contains('present');
     if(e.key==='Escape'&&on)return exit();
     if(!on){if(e.key==='p'||e.key==='P')enter();return}
@@ -1634,7 +1755,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
   if(new URLSearchParams(location.search).get('present')==='1')enter();
   // 터치 스와이프
   var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX});
-  addEventListener('touchend',function(e){if(tx==null||!document.body.classList.contains('present'))return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
+  addEventListener('touchend',function(e){if(tx==null||filmOpen()||!document.body.classList.contains('present'))return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null});
 
   // SLD: 평상시 감시 → 순간정전 감지 → SCR 차단·울트라커패시터 보상 → 계통 복귀(바이패스) 반복. ?phase= 로 한 단계에 멈춤(검수용)
   // 261003 Astra 검토 반영: 정지 조건(OFF·reduced-motion)이 ?phase 보다 먼저, OFF 즉시 정상 복귀, 화면에 들어올 때 normal 부터 시작
@@ -1650,7 +1771,11 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       load.setAttribute('data-i18n',lk);load.textContent=d[lk]||(i===2?'정전 중에도 계속 가동':'설비 정상 가동');
       edlc.setAttribute('data-i18n',E[i][0]);edlc.textContent=d[E[i][0]]||E[i][1];
     }
-    function set(k){i=k;var p=P[k];sld.setAttribute('data-phase',p[0]);w.setAttribute('d',p[4]);label()}
+    // 5단계 띠: 평상시=1, 강하=2, 보상=3, 복전=4, 복전 뒤 첫 평상시는 5를 잠깐 켠 뒤 1로
+    var f5=document.getElementById('flow5').children,f5t=null;
+    function flow(k,prev){clearTimeout(f5t);function on(n){[].forEach.call(f5,function(li,j){li.classList.toggle('on',j===n)})}
+      if(k===0&&prev===3){on(4);f5t=setTimeout(function(){on(0)},1800)}else on(k)}
+    function set(k){flow(k,i);i=k;var p=P[k];sld.setAttribute('data-phase',p[0]);w.setAttribute('d',p[4]);label()}
     var fixed=new URLSearchParams(location.search).get('phase'),fi=P.map(function(p){return p[0]}).indexOf(fixed);
     function stop(){clearTimeout(timer);timer=null}
     function sync(){
@@ -1666,6 +1791,27 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
     document.addEventListener('wesco:i18n',label);
     new IntersectionObserver(function(es){es.forEach(function(e){var v=e.intersectionRatio>=.3;if(v!==seen){seen=v;sync()}})},{threshold:[0,.3]}).observe(sld);
     sync();
+  })();
+
+  // 적용 전후 영상 창 — 현재 언어의 영상을 단추를 누른 뒤에만 불러온다. 발표 모드에서도 같은 창으로 뜬다
+  var film=document.getElementById('film'),filmFr=document.getElementById('film-fr'),filmFrom=null;
+  function openFilm(from){
+    filmFrom=from;var f=document.createElement('iframe'),id=document.getElementById('film-id').content;
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
+    f.title=document.getElementById('film-t').textContent;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    filmFr.replaceChildren(f);film.hidden=false;document.getElementById('film-x').focus();
+  }
+  function filmClose(){film.hidden=true;filmFr.replaceChildren();if(filmFrom)filmFrom.focus({preventScroll:true})}
+  document.querySelectorAll('[data-film]').forEach(function(b){b.addEventListener('click',function(){openFilm(b)});b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')e.stopPropagation()})});
+  document.getElementById('film-x').onclick=filmClose;
+  film.addEventListener('click',function(e){if(e.target===film)filmClose()});
+  film.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var x=document.getElementById('film-x'),g=document.getElementById('film-go');if(e.shiftKey&&document.activeElement===x){e.preventDefault();g.focus()}else if(!e.shiftKey&&document.activeElement===g){e.preventDefault();x.focus()}});
+
+  // 연혁: 주요 이력 ↔ 상세 연혁
+  (function(){
+    var b=document.getElementById('histbtn'),p=b.closest('.page');
+    function label(){var o=p.classList.contains('open'),k=o?'p3.less':'p3.more',d=window.__dict||{};b.setAttribute('aria-expanded',o);b.setAttribute('data-i18n',k);b.textContent=d[k]||(o?'주요 연혁만 보기':'상세 연혁 보기')}
+    b.onclick=function(){p.classList.toggle('open');label()};
   })();
 
   // Sag-VIEWER 탭 — 화면 캡처 교체
@@ -1685,6 +1831,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
       var src=document.querySelector('.pg-hmi .store [data-i18n="'+keys[b.dataset.s]+'"]');
       cap.setAttribute('data-i18n',keys[b.dataset.s]);
       if(src)cap.textContent=src.textContent;
+      document.querySelector('.pg-hmi').classList.toggle('sag',b.dataset.s==='sag');
     });
   })();
 
@@ -1703,7 +1850,7 @@ html:not([lang="ko"]) .pg-hmi .cap{font-size:13px}
 <script>/* entry tag: a valid ?s= the visitor arrived with (QR, newsletter) replaces the button labels on inquiry/catalogue links */
 (function(){var s=new URLSearchParams(location.search).get('s')||'';if(!/^[a-z0-9_-]{1,40}$/i.test(s))return;
 function keep(){document.querySelectorAll('a[href^="https://tsp.wesco.works/"]').forEach(function(a){var u;try{u=new URL(a.getAttribute('href'))}catch(e){return}
-if(u.origin!=='https://tsp.wesco.works'||!/^\/(ko|en|cn|vn)\/$/.test(u.pathname))return;u.searchParams.set('s',s);a.setAttribute('href',u.href)})}
+if(u.origin!=='https://tsp.wesco.works'||!/^\/(ko|en|cn|jp|vn)\/$/.test(u.pathname))return;u.searchParams.set('s',s);a.setAttribute('href',u.href)})}
 keep();document.addEventListener('wesco:i18n',keep)})();</script>
 </body>
 </html>

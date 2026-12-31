@@ -5,7 +5,7 @@
 **Live**: https://intro.wesco.works/
 
 ## 구성
-- 14쪽 고정 판형(1120×720) — 표지 · 회사 소개 · 연혁 · 용도 · 사고 손실 · 사양서 요구 · 라인업 · 장점 · TSP vs UPS · 적용 방식(개별, 그룹, 중앙보상) · Sag-VIEWER · 글로벌 레퍼런스 · 글로벌 네트워크 · 뒷표지 (2026-09-15 축약판 → 09-17 3쪽 추가. 연혁은 대표이사 TI Malaysia 브리프(2026-06) 기준)
+- 14쪽 고정 판형(1120×720) — 표지 · 회사 소개 · 연혁(주요 이력만 표시, 단추로 전체) · 설비가 멈추는 이유 · 사고 손실 · 사양서 요구 · 동작 원리 · TSP vs UPS · 라인업 · 적용 방식(개별, 그룹, 중앙보상) · Sag-VIEWER · 글로벌 레퍼런스 · 글로벌 네트워크 · 뒷표지 (2026-09-15 축약판 → 09-17 3쪽 추가. 연혁은 대표이사 TI Malaysia 브리프(2026-06) 기준)
 - 5개국어(한·영·중·일·베) — `i18n/<lang>.json`. 언어마다 정적 페이지가 따로 있다: `/`(한), `/en/`, `/zh-cn/`, `/ja/`, `/vi/` (아래 「언어별 회사소개서 페이지」). 상단 언어 버튼은 해당 페이지로 이동, 옛 `/?lang=en` 링크는 `/en/`으로 넘어간다
 - 발표 모드(`p` 키 또는 `?present=1`) — 한 쪽씩 전체화면, ←→ 키·스와이프
 - 이펙트(등장·카운트업·SLD 순간정전 시연) — 상단 버튼으로 끄기, `prefers-reduced-motion` 존중
@@ -28,6 +28,7 @@
 | `images/world-map.png` | 글로벌 네트워크 지도 밑그림 — 본사→대리점 연결선·라벨은 `index.html` 안 SVG 오버레이(픽셀 실측 좌표) |
 | `blog/` | 기술 자료 글 (별도 유지, 생성기 `~/apps/wesco-blog/publish/build_blog.py`) |
 | `launcher.js` | 공용 사이트 런처. 다른 wesco.works 사이트도 `<script src="https://intro.wesco.works/launcher.js?v=1" defer data-mount="[data-wesco-launcher]">` 한 줄로 같은 서랍을 붙인다 |
+| `images/film/before-after_*.webp` | 05쪽 적용 전후 영상 카드 그림(언어별). 영상은 단추를 누를 때만 youtube-nocookie로 불러온다(`film.id`) |
 | `sites.json` | WESCO 공개 사이트 목록 — 상단 「WESCO 사이트」 서랍과 뒷표지 「다음 단계」 카드가 이 한 파일을 읽는다. 사이트가 늘면 여기만 고친다. 사내·거래처 전용 시스템(quote·works·partner·cs)은 넣지 않는다 |
 
 `_build/` 는 렌더 산출물·작업 로그로 git 에 올리지 않는다.
@@ -43,7 +44,7 @@
 
 ## 상단 메뉴 정본 (261030)
 
-공용 사이트 서랍과 회사소개서의 다음 단계 카드에서 문의·카탈로그로 이동하면 `s`에 사용한 경로를 남긴다. `launcher_intro`, `launcher_blog`, `launcher_videos`, `launcher_tsp`는 각각 회사소개서·블로그·영상·TSP 페이지의 공통 메뉴 경로이며, 특정 검색엔진이나 개별 영상의 유입을 증명하지 않는다. 그 밖의 호스트는 `site_launcher`로 구분한다. TSP 페이지에 이미 유효한 `s`가 있거나 목적 링크에 명시된 `s`가 있으면 이를 유지한다. 쿠키나 브라우저 기록은 사용하지 않는다. 261227부터 `tsp.wesco.works/`(QR, 옛 링크)가 회사소개서로 넘어오므로, 회사소개서 주소에 유효한 `s`가 있으면 상단 문의 단추, 표지 카탈로그 단추(`index.html` 끝의 entry tag 스크립트), 서랍(`launcher.js`)이 모두 그 값을 넘긴다. 없을 때만 `nav_intro`, `intro_catalog`, `launcher_*`를 쓴다. 일본어는 영문 접수 화면을 쓰므로 `back=ja`를 붙여 돌아올 곳을 알린다. 기존 본문 영상별 문의 코드는 그대로다. `node --test tools/tests/test_launcher_source.cjs`로 실제 사이트 목록의 링크를 검사한다.
+공용 사이트 서랍과 회사소개서의 다음 단계 카드에서 문의·카탈로그로 이동하면 `s`에 사용한 경로를 남긴다. `launcher_intro`, `launcher_blog`, `launcher_videos`, `launcher_tsp`는 각각 회사소개서·블로그·영상·TSP 페이지의 공통 메뉴 경로이며, 특정 검색엔진이나 개별 영상의 유입을 증명하지 않는다. 그 밖의 호스트는 `site_launcher`로 구분한다. TSP 페이지에 이미 유효한 `s`가 있거나 목적 링크에 명시된 `s`가 있으면 이를 유지한다. 쿠키나 브라우저 기록은 사용하지 않는다. 261227부터 `tsp.wesco.works/`(QR, 옛 링크)가 회사소개서로 넘어오므로, 회사소개서 주소에 유효한 `s`가 있으면 상단 문의 단추, 표지의 적용 검토와 카탈로그 단추(`index.html` 끝의 entry tag 스크립트), 서랍(`launcher.js`)이 모두 그 값을 넘긴다. 없을 때만 `nav_intro`, `intro_review`, `intro_catalog`, `launcher_*`를 쓴다. 261231부터 일본어는 일본어 접수 화면(`/jp/`)으로 연결한다. 접수 화면을 먼저 배포한 뒤 이 저장소를 반영해야 한다. 옛 링크(`/en/?back=ja`)로 들어온 방문만 `back=ja`를 유지한다. 기존 본문 영상별 문의 코드는 그대로다. `node --test tools/tests/test_launcher_source.cjs`로 실제 사이트 목록의 링크를 검사한다.
 
 | 순서 | 한국어 | English | 주소 |
 |---|---|---|---|

@@ -24,7 +24,7 @@ test('actual inquiry/catalogue routes identify their source section in each lang
     ...['zh-cn','zh-tw','ja','vi'].map(l => [`https://intro.wesco.works/${l}/videos/single-phase-installation/`, 'launcher_videos']),
     ['https://intro.wesco.works/videos/#zh-TW','launcher_videos'],
     ['https://other.example/','site_launcher']]) {
-    for (const [lang, destination] of [['ko','ko'],['en','en'],['zh-CN','cn'],['ja','en'],['vi','vn']]) {
+    for (const [lang, destination] of [['ko','ko'],['en','en'],['zh-CN','cn'],['ja','jp'],['vi','vn']]) {
       for(const item of contacts) {
         const out=new URL(launcher(url,lang).href(item.href));
         assert.equal(out.origin,'https://tsp.wesco.works');
@@ -80,11 +80,11 @@ test('a valid entry tag on the profile wins over the menu label; invalid tags fa
     }
   }
 });
-test('Japanese readers go to the English form with a way back to /ja/; other languages carry no back',()=>{
+test('Japanese readers go to the Japanese form; no language needs a back parameter from the profile',()=>{
   for (const item of contacts) {
     const ja=new URL(launcher('https://intro.wesco.works/ja/?s=card','ja').href(item.href));
-    assert.equal(ja.pathname,'/en/');
-    assert.equal(ja.searchParams.get('back'),'ja');
+    assert.equal(ja.pathname,'/jp/');
+    assert.equal(ja.searchParams.has('back'),false);
     assert.equal(ja.searchParams.get('s'),'card');
     for (const lang of ['ko','en','zh-CN','vi']) {
       assert.equal(new URL(launcher('https://intro.wesco.works/',lang).href(item.href)).searchParams.has('back'),false);
@@ -97,7 +97,7 @@ test('profile buttons: the entry tag replaces nav_intro/intro_catalog in every l
     const html=fs.readFileSync(path.join(root,file),'utf8');
     const script=html.match(/<script>(\/\* entry tag:[\s\S]*?)<\/script>/)[1];
     const authored=[...html.matchAll(/<a\b[^>]*href="(https:\/\/tsp\.wesco\.works\/[^"]*)"[^>]*data-i18n-href=/g)].map(m=>m[1].replace(/&amp;/g,'&'));
-    assert.equal(authored.length,2,file);
+    assert.equal(authored.length,3,file);
     const run=(search)=>{
       const anchors=[...authored,'https://tsp.wesco.works/ko/privacy/','https://tsp.wesco.works.evil.example/ko/'].map(href=>{
         const a={href,getAttribute:()=>a.href,setAttribute:(k,v)=>{a.href=v}}; return a;});
@@ -107,25 +107,25 @@ test('profile buttons: the entry tag replaces nav_intro/intro_catalog in every l
       return {anchors,listeners};
     };
     const tagged=run('?s=banner');
-    for (const [i,a] of tagged.anchors.slice(0,2).entries()) {
+    for (const [i,a] of tagged.anchors.slice(0,3).entries()) {
       const u=new URL(a.href), before=new URL(authored[i]);
       assert.equal(u.searchParams.get('s'),'banner',file);
       assert.equal(u.pathname,before.pathname); assert.equal(u.hash,before.hash);
       assert.equal(u.searchParams.get('back'),before.searchParams.get('back'));
     }
-    assert.equal(tagged.anchors[2].href,'https://tsp.wesco.works/ko/privacy/');
-    assert.equal(tagged.anchors[3].href,'https://tsp.wesco.works.evil.example/ko/');
+    assert.equal(tagged.anchors[3].href,'https://tsp.wesco.works/ko/privacy/');
+    assert.equal(tagged.anchors[4].href,'https://tsp.wesco.works.evil.example/ko/');
     // i18n.js rewrites the hrefs from the dictionary, then announces it: the tag must be put back
     tagged.anchors[0].href=authored[0];
     tagged.listeners['wesco:i18n']();
     assert.equal(new URL(tagged.anchors[0].href).searchParams.get('s'),'banner');
     for (const search of ['','?s=','?s=bad%20tag','?s='+'a'.repeat(41),'?lang=en']) {
       const plain=run(search);
-      assert.deepEqual(plain.anchors.slice(0,2).map(a=>a.href),authored,file+search);
+      assert.deepEqual(plain.anchors.slice(0,3).map(a=>a.href),authored,file+search);
       assert.deepEqual(Object.keys(plain.listeners),[]);
     }
   }
-  assert.match(fs.readFileSync(path.join(root,'ja/index.html'),'utf8'),/tsp\.wesco\.works\/en\/\?s=nav_intro&amp;back=ja#contact/);
+  assert.match(fs.readFileSync(path.join(root,'ja/index.html'),'utf8'),/tsp\.wesco\.works\/jp\/\?s=nav_intro#contact/);
 });
 test('back to the profile from the form keeps the entry tag and the Japanese home; default tags are dropped',()=>{
   const intro=sites.groups.flatMap(g=>g.items).find(i=>i.id==='intro');
@@ -133,7 +133,7 @@ test('back to the profile from the form keeps the entry tag and the Japanese hom
     assert.equal(launcher('https://tsp.wesco.works/ko/?s='+tag+'#contact','ko').href(intro.href),'https://intro.wesco.works/?s='+tag);
     assert.equal(launcher('https://tsp.wesco.works/vn/?s='+tag,'vi').href(intro.href),'https://intro.wesco.works/vi/?s='+tag);
   }
-  for (const tag of ['nav_intro','intro_catalog','launcher_intro','launcher_blog','launcher_videos','launcher_tsp','site_launcher','NAV_INTRO','bad tag','']) {
+  for (const tag of ['nav_intro','intro_catalog','intro_review','launcher_intro','launcher_blog','launcher_videos','launcher_tsp','site_launcher','NAV_INTRO','bad tag','']) {
     assert.equal(launcher('https://tsp.wesco.works/en/?s='+encodeURIComponent(tag)+'#catalog','en').href(intro.href),'https://intro.wesco.works/en/');
   }
   // the tag is only carried from the form site, never invented on other pages

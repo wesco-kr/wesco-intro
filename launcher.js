@@ -49,7 +49,7 @@
   }
   // Tags the buttons and this menu add by default. An entry tag is anything else (QR, newsletter, campaign).
   // Same list as DEFAULT_TAGS in wesco-expo static/app.js.
-  var DEFAULT_TAGS = ['nav_intro', 'intro_catalog', 'launcher_intro', 'launcher_blog', 'launcher_videos', 'launcher_tsp', 'site_launcher'];
+  var DEFAULT_TAGS = ['nav_intro', 'intro_catalog', 'intro_review', 'launcher_intro', 'launcher_blog', 'launcher_videos', 'launcher_tsp', 'site_launcher'];
   function entryTag() {
     var s = new URL(location.href).searchParams.get('s') || '';
     return (/^[a-z0-9_-]{1,40}$/i.test(s) && DEFAULT_TAGS.indexOf(s.toLowerCase()) === -1) ? s : '';
@@ -57,7 +57,7 @@
   // 회사소개서는 언어별 정적 페이지(/en/ 등)가 따로 있다 — tools/build_home_pages.py
   var INTRO_HOME = { en: 'en/', cn: 'zh-cn/', jp: 'ja/', vn: 'vi/' };
   function href(h) {
-    var l = lang(), resolved = h.replace('{lang}', l).replace('{tsp}', l === 'jp' ? 'en' : l);
+    var l = lang(), resolved = h.replace('{lang}', l).replace('{tsp}', l);
     var here = new URL(location.href), onTsp = here.origin === 'https://tsp.wesco.works';
     if (resolved === 'https://intro.wesco.works/') {
       // A reader who came to the form from the Japanese profile goes back there, not to /en/.
@@ -69,14 +69,14 @@
     }
     var target = new URL(resolved, location.href);
     if (target.origin === 'https://tsp.wesco.works' &&
-        /^\/(ko|en|cn|vn)\/$/.test(target.pathname) &&
+        /^\/(ko|en|cn|jp|vn)\/$/.test(target.pathname) &&
         /^(#contact|#inquiry|#catalog)$/.test(target.hash)) {
       // Explicitly authored destination attribution remains authoritative.
       var existing = target.searchParams.get('s') || '';
       if (!/^[a-z0-9_-]{1,40}$/i.test(existing)) target.searchParams.set('s', contactSource());
-      // Japanese readers use the English form; tell it where "back to the profile" should go,
-      // and keep that when they move between the two forms.
-      if (l === 'jp' || (onTsp && here.searchParams.get('back') === 'ja')) target.searchParams.set('back', 'ja');
+      // 261231: Japanese readers have their own form (/jp/). Older links still open /en/?back=ja:
+      // keep that way back when they move between the two forms.
+      if (onTsp && here.searchParams.get('back') === 'ja') target.searchParams.set('back', 'ja');
       return target.href;
     }
     return resolved;
