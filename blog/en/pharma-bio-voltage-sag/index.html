@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Voltage Sag in Pharma and Bio Manufacturing: What to Check for Fermentation and Filling Lines</title><meta name="description" content="Pharma and bio lines use PLCs and drives exposed to voltage sag. This explains what to check for fermentation and filling equipment before adding protection."><link rel="canonical" href="https://intro.wesco.works/blog/en/pharma-bio-voltage-sag/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/pharma-bio-voltage-sag/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/pharma-bio-voltage-sag/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/pharma-bio-voltage-sag/"><meta property="og:type" content="article"><meta property="og:title" content="Voltage Sag in Pharma and Bio Manufacturing: What to Check for Fermentation and Filling Lines"><meta property="og:description" content="Pharma and bio lines use PLCs and drives exposed to voltage sag. This explains what to check for fermentation and filling equipment before adding protection."><meta property="og:url" content="https://intro.wesco.works/blog/en/pharma-bio-voltage-sag/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Voltage Sag in Pharma and Bio Manufacturing: What to Check for Fermentation and Filling Lines"><meta name="twitter:description" content="Pharma and bio lines use PLCs and drives exposed to voltage sag. This explains what to check for fermentation and filling equipment before adding protection."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Voltage Sag in Pharma and Bio Manufacturing: What to Check for Fermentation and Filling Lines", "description": "Pharma and bio lines use PLCs and drives exposed to voltage sag. This explains what to check for fermentation and filling equipment before adding protection.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "en", "mainEntityOfPage": "https://intro.wesco.works/blog/en/pharma-bio-voltage-sag/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does pharma and bio manufacturing need voltage sag protection?", "acceptedAnswer": {"@type": "Answer", "text": "Any line using automation equipment such as PLCs, drives, and contactors is exposed to voltage sag regardless of industry. Pharma and bio are not WESCO's core applied industries, so applicability must be verified equipment by equipment."}}, {"@type": "Question", "name": "Does installing a protector keep the whole fermentation or filling line running?", "acceptedAnswer": {"@type": "Answer", "text": "No. Protection scope depends on the installation point (individual, group, or central compensation), and circuits or motor-driven equipment outside that scope must be checked separately."}}, {"@type": "Question", "name": "Are voltage sag and a momentary power outage the same thing?", "acceptedAnswer": {"@type": "Answer", "text": "A voltage sag is a drop to roughly 10-90% of rated voltage that recovers quickly, lasting from 0.5 cycle up to 1 minute."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/en/">Company Profile</a><a href="https://intro.wesco.works/blog/en/">Technical Guides</a><a href="/videos/#en">Videos</a><a class="nav-cta" href="https://tsp.wesco.works/en/?s=nav_blog_en_pharma-bio-voltage-sag#contact">Contact us</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>Voltage Sag in Pharma and Bio Manufacturing: What to Check for Fermentation and Filling Lines</h1><p class="sub">Not a core WESCO industry — but the same control-equipment questions apply</p><div class="post-meta"><span>2027-01-01</span><div class="tags"><span class="tag">pharma</span><span class="tag">biopharma</span><span class="tag">process continuity</span><span class="tag">voltage sag</span><span class="tag">control power protection</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/pharma-bio-voltage-sag/">한국어</a></div></div></section><article class="post-body"><div class="wrap"><p>Pharma and bio manufacturing lines are exposed to voltage sag whenever fermentation agitator drives, filling-line control panels, or cleanroom HVAC control cabinets use automation equipment such as PLCs, drives, and contactors. Pharma and bio are not WESCO&rsquo;s core industries, so this article does not present confirmed damage cases. It lays out the conditions worth checking before assuming applicability. The short answer: the power path and control-circuit design have to be verified first, because they determine what can actually be protected.</p>
+<h2>What a voltage sag is, and why it has little to do with the process itself</h2>
+<p>A voltage sag is a drop to roughly 10-90% of rated voltage that recovers within a short time. Unlike an outage, power is not fully interrupted, but control equipment can still malfunction or stop during that window. Duration ranges from 0.5 cycle to 1 minute, and a measured case has lasted around 2.8 seconds.</p>
+<p>Most causes sit outside the plant, on the grid side: lightning strikes, ground or short-circuit faults on a line, breaker or recloser operation, and the starting of a large nearby load. That is why inspecting a facility&rsquo;s own equipment often turns up no cause, and this structure holds regardless of industry. The mechanism is covered in more detail in <a href="https://intro.wesco.works/blog/why-sags-come-from-outside/">Why sags come from outside the plant</a>.</p>
+<h2>Which equipment in fermentation, filling, and HVAC systems is affected</h2>
+<p>This looks at the control equipment inside the installation, not the equipment type itself. Control components commonly found on manufacturing lines stop at different points depending on sag depth (how far voltage fell from rated) and duration.</p>
+<ul>
+<li>Inverters and servo drives: roughly a 10-20% drop, stopping around 0.01 s</li>
+<li>PLCs: roughly a 20-30% drop, 0.01-0.05 s</li>
+<li>Magnetic contactors: roughly a 50-75% drop, 0.01-0.05 s</li>
+</ul>
+<p>These are general reference figures WESCO holds, not a guarantee for a specific model or manufacturer. Magnetic contactors in particular have actual dropout voltages that vary by model, AC/DC coil type, and ambient temperature, so no single ratio applies uniformly. Whether a fermenter&rsquo;s agitator drive uses an inverter or servo, whether a filling-line control panel is PLC-based, or whether an HVAC panel&rsquo;s motor starter uses a contactor can only be confirmed from the equipment nameplate and control schematic.</p>
+<p>Whether equipment restarts after power recovers also depends on the control-circuit design. A three-wire (seal-in) start circuit releases its held command when power is lost, so a new start signal may be required after recovery. A maintained two-wire command, by contrast, can re-energize the contactor as soon as power returns. Either way, the equipment&rsquo;s control interlocks should not be bypassed to work around this. Contactor dropout and restart conditions are covered further in <a href="https://intro.wesco.works/blog/magnetic-contactor-dropout/">Why a magnetic contactor drops out</a>.</p>
+<h2>Protecting control power and keeping the whole process running are different questions</h2>
+<p>For both cleanroom HVAC and fermentation/filling equipment, protecting the monitoring and control circuits in a panel is a different question from keeping the motors, compressors, or drives running. Control power staying up does not mean unprotected power circuits are protected along with it. Which circuits get covered, and how far that coverage extends, is decided only after mapping the power path and surveying the load. This is the same premise behind selective protection discussed in <a href="https://intro.wesco.works/blog/control-power-protection/">Control power protection</a>.</p>
+<p>What quality or record-keeping steps follow a stop is a separate matter from electrical protection scope, decided by each facility&rsquo;s own quality and validation system. This article addresses the power and control-circuit verification step, not any procedural decision that comes after it.</p>
+<h2>How TSP® protects, and where that protection stops</h2>
+<p>WESCO TSP® is a battery-free voltage sag protector based on ultra-capacitors (EDLC), applied to low-voltage (1 kV or below) equipment. Under normal conditions, utility power feeds the load directly while TSP only monitors; when a sag is detected, it isolates the circuit with an SCR and compensates the shortfall using energy stored in the EDLC. The transfer time — covering isolation, switchover to compensation, and the return to standby after power recovers — is within 2 ms. This figure alone cannot determine whether a particular piece of equipment trips; the actual equipment specification needs to be checked.</p>
+<p>Compensation time depends on the model. 100, 150, 200, 230, and 270 kVA models are standard 3 s; models of 300 kVA and above are 1 s or 3 s depending on equipment specification; other models are standard 1 s (3 s on custom order).</p>
+<p>Installation follows one of three methods — individual compensation right at the equipment, group compensation at a distribution panel, or central compensation after the main LV switchboard&rsquo;s ACB — chosen based on equipment layout and load survey results. The EDLC storage element has a 10-year design life, removing the periodic replacement that battery-based systems require.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Pharma and bio lines are exposed to voltage sag whenever they use automation equipment such as PLCs, drives, and contactors.</li>
+<li>Pharma and bio are not WESCO&rsquo;s core applied industries, so applicability needs to be verified per piece of equipment.</li>
+<li>Contactor dropout thresholds vary by model, AC/DC coil, and temperature, and cannot be applied as a single rule.</li>
+<li>Protecting control power and keeping the full process running, including motors and drives, are separate questions decided after mapping the power path.</li>
+<li>Compensation time differs by model.</li>
+</ul><h2>Frequently Asked Questions</h2><dl class="faq"><dt>Q. Does pharma and bio manufacturing need voltage sag protection?</dt><dd>Any line using automation equipment such as PLCs, drives, and contactors is exposed to voltage sag regardless of industry. Pharma and bio are not WESCO&#x27;s core applied industries, so applicability must be verified equipment by equipment.</dd><dt>Q. Does installing a protector keep the whole fermentation or filling line running?</dt><dd>No. Protection scope depends on the installation point (individual, group, or central compensation), and circuits or motor-driven equipment outside that scope must be checked separately.</dd><dt>Q. Are voltage sag and a momentary power outage the same thing?</dt><dd>A voltage sag is a drop to roughly 10-90% of rated voltage that recovers quickly, lasting from 0.5 cycle up to 1 minute.</dd></dl><div class="cta"><h4>Need protection against voltage sags?</h4><p>WESCO has manufactured battery-free voltage sag protectors (TSP&reg;) for 25 years. We can help you size and deploy the right unit for your line.</p><a class="btn" href="https://tsp.wesco.works/en/?s=blog-pharma-bio-voltage-sag">Request a quote</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Apharma-bio-voltage-sag%5D%20TSP%20inquiry">Email us</a></div><div class="related"><h2>Related posts</h2><a class="rel" href="https://intro.wesco.works/blog/en/industrial-robot-voltage-sag/">Industrial Robots and Voltage Sags: Stopping and Restarting Are Different Problems</a><a class="rel" href="https://intro.wesco.works/blog/en/overseas-plant-power-quality/">Overseas Plant Power Quality: What Southeast Asia and Mexico Plants Should Check Before Startup</a><a class="rel" href="https://intro.wesco.works/blog/en/pcb-plant-voltage-sag/">PCB Plants and Voltage Sags: Records to Gather Before Reviewing Protection</a><a class="rel discovery-video" href="/en/videos/tsp-product/">Watch: TSP® Voltage Sag Protector | 3D Product Introduction | WESCO</a><p class="product">TSP® principle and specifications: <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">Battery-free voltage sag protection (TSP®)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>

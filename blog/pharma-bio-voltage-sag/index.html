@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>제약·바이오 공정과 순간전압강하 — 배양·충전 라인에서 확인할 것</title><meta name="description" content="제약·바이오 제조라인도 PLC, 인버터, 전자접촉기 같은 제어기기를 쓰면 순간전압강하에 노출된다. 주력 산업은 아니지만 배양·충전·공조 설비에서 확인할 전원 경로와 TSP 보호 범위를 정리했다."><link rel="canonical" href="https://intro.wesco.works/blog/pharma-bio-voltage-sag/"><link rel="alternate" hreflang="ko" href="https://intro.wesco.works/blog/pharma-bio-voltage-sag/"><link rel="alternate" hreflang="en" href="https://intro.wesco.works/blog/en/pharma-bio-voltage-sag/"><link rel="alternate" hreflang="x-default" href="https://intro.wesco.works/blog/pharma-bio-voltage-sag/"><meta property="og:type" content="article"><meta property="og:title" content="제약·바이오 공정과 순간전압강하 — 배양·충전 라인에서 확인할 것"><meta property="og:description" content="제약·바이오 제조라인도 PLC, 인버터, 전자접촉기 같은 제어기기를 쓰면 순간전압강하에 노출된다. 주력 산업은 아니지만 배양·충전·공조 설비에서 확인할 전원 경로와 TSP 보호 범위를 정리했다."><meta property="og:url" content="https://intro.wesco.works/blog/pharma-bio-voltage-sag/"><meta property="og:image" content="https://intro.wesco.works/images/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="제약·바이오 공정과 순간전압강하 — 배양·충전 라인에서 확인할 것"><meta name="twitter:description" content="제약·바이오 제조라인도 PLC, 인버터, 전자접촉기 같은 제어기기를 쓰면 순간전압강하에 노출된다. 주력 산업은 아니지만 배양·충전·공조 설비에서 확인할 전원 경로와 TSP 보호 범위를 정리했다."><meta name="twitter:image" content="https://intro.wesco.works/images/og-image.jpg"><link rel="icon" type="image/x-icon" href="https://intro.wesco.works/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"><style>
+:root{
+  --c-red:#C13816; --c-red-dk:#9C2C10; --c-red-lt:#FBEEE8;
+  --c-head:#2C2924; --c-text:#4A4641; --c-gray:#78716C; --c-gray-lt:#A8A29E;
+  --c-bg:#FDFCF9; --c-bg-soft:#F7F4EE; --c-divider:#E0DBD3; --c-accent:#E1431B;
+  --font-ko:'Noto Sans KR','맑은 고딕',sans-serif;
+  --font-en:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ko);color:var(--c-text);background:var(--c-bg);
+  line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--c-red);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* 상단바 */
+.topbar{border-bottom:1px solid var(--c-divider);background:var(--c-bg)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center}
+.brand img{height:22px;width:auto;display:block}
+.topnav a{color:var(--c-gray);font-size:14px;font-weight:500;margin-left:22px}
+.topnav a:hover{color:var(--c-red);text-decoration:none}
+.topnav a.nav-cta{background:var(--c-accent);color:#fff;border-radius:6px;padding:6px 14px}
+.topnav a.nav-cta:hover{background:var(--c-red-dk);color:#fff}
+
+/* 글 헤더 */
+.post-head{padding:56px 0 34px;border-bottom:1px solid var(--c-divider)}
+.post-head .kicker{font-family:var(--font-en);font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c-red)}
+.post-head h1{font-size:34px;line-height:1.32;color:var(--c-head);
+  font-weight:700;margin:14px 0 12px;letter-spacing:-.01em}
+.post-head .sub{font-size:18px;color:var(--c-gray);font-weight:400;line-height:1.6}
+.post-meta{margin-top:20px;font-size:13px;color:var(--c-gray-lt);
+  font-family:var(--font-en);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.post-meta .lang-toggle{border:1px solid var(--c-divider);border-radius:100px;
+  padding:3px 12px;font-weight:600;color:var(--c-gray)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags .tag{background:var(--c-bg-soft);color:var(--c-gray);border:1px solid var(--c-divider);
+  border-radius:100px;padding:3px 11px;font-size:12px;font-family:var(--font-ko)}
+
+/* 본문 */
+.post-body{padding:38px 0 10px}
+.post-body h2{font-size:23px;color:var(--c-head);font-weight:700;
+  margin:44px 0 16px;letter-spacing:-.01em;line-height:1.4}
+.post-body h3{font-size:19px;color:var(--c-head);font-weight:700;margin:30px 0 12px}
+.post-body p{margin:0 0 20px}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-left:22px}
+.post-body li{margin:0 0 9px}
+.post-body strong{color:var(--c-head);font-weight:700}
+.post-body em{font-style:normal;color:var(--c-gray)}
+.post-body hr{border:0;border-top:1px solid var(--c-divider);margin:40px 0}
+.post-body blockquote{border-left:3px solid var(--c-red);padding:2px 0 2px 18px;
+  margin:0 0 22px;color:var(--c-gray)}
+.post-body img{max-width:100%;height:auto;border-radius:10px;margin:8px 0 24px}
+
+/* FAQ */
+.faq{margin-top:8px}
+.faq dt{font-weight:700;color:var(--c-head);margin:22px 0 8px}
+.faq dd{margin:0 0 8px;color:var(--c-text)}
+
+/* CTA */
+.cta{margin:44px 0 0;background:var(--c-bg-soft);border:1px solid var(--c-divider);
+  border-radius:14px;padding:28px 30px}
+.cta h4{font-size:18px;color:var(--c-head);margin-bottom:8px}
+.cta p{font-size:15px;color:var(--c-gray);margin-bottom:16px}
+.cta a.btn{display:inline-block;background:var(--c-red);color:#fff;font-weight:600;
+  font-size:15px;padding:11px 22px;border-radius:8px}
+.cta a.btn:hover{background:var(--c-red-dk);text-decoration:none}
+.cta a.btn-ghost{background:transparent;color:var(--c-red);border:1px solid var(--c-red);margin-left:8px}
+.cta a.btn-ghost:hover{background:var(--c-red);color:#fff}
+
+/* 영상 · 관련 글 */
+.video{position:relative;padding-top:56.25%;margin:8px 0 28px;border-radius:10px;overflow:hidden;background:var(--c-bg-soft)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.related{margin-top:44px}
+.related h2{font-size:20px;color:var(--c-head);margin-bottom:6px}
+.related a.rel{display:block;padding:12px 0;border-bottom:1px solid var(--c-divider);color:var(--c-head);font-weight:500}
+.related .product{margin-top:16px;font-size:15px;color:var(--c-gray)}
+
+/* 푸터 */
+.foot{margin-top:64px;border-top:1px solid var(--c-divider);
+  padding:30px 0 60px;color:var(--c-gray-lt);font-size:13px;text-align:center}
+.foot a{color:var(--c-gray)}
+
+/* 목록 */
+.list-head{padding:56px 0 14px}
+.list-head h1{font-size:30px;color:var(--c-head);font-weight:700}
+.list-head p{color:var(--c-gray);margin-top:8px}
+.list-head .lang-toggle{display:inline-block;margin-top:14px;border:1px solid var(--c-divider);
+  border-radius:100px;padding:4px 14px;font-size:13px;font-weight:600;color:var(--c-gray)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--c-divider)}
+.card:hover{text-decoration:none}
+.card .kicker{font-family:var(--font-en);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--c-red)}
+.card h2{font-size:22px;color:var(--c-head);font-weight:700;margin:8px 0 8px;line-height:1.4}
+.card p{color:var(--c-gray);font-size:15px}
+.card .date{font-family:var(--font-en);font-size:12px;color:var(--c-gray-lt);margin-top:10px}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .post-head h1{font-size:27px}
+  .post-head .sub{font-size:16px}
+  .post-body h2{font-size:20px}
+}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "제약·바이오 공정과 순간전압강하 — 배양·충전 라인에서 확인할 것", "description": "제약·바이오 제조라인도 PLC, 인버터, 전자접촉기 같은 제어기기를 쓰면 순간전압강하에 노출된다. 주력 산업은 아니지만 배양·충전·공조 설비에서 확인할 전원 경로와 TSP 보호 범위를 정리했다.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ko", "mainEntityOfPage": "https://intro.wesco.works/blog/pharma-bio-voltage-sag/", "author": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}, "publisher": {"@type": "Organization", "name": "WESCO Inc.", "url": "https://www.wesco.co.kr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "제약·바이오 공장도 순간전압강하 대책이 필요한가?", "acceptedAnswer": {"@type": "Answer", "text": "PLC, 인버터, 전자접촉기 같은 자동화·제어기기를 쓰는 설비라면 업종과 무관하게 순간전압강하에 노출된다. 다만 제약·바이오는 WESCO의 주력 적용 산업이 아니므로, 적용 가능성은 설비별로 별도 확인이 필요하다."}}, {"@type": "Question", "name": "보상장치를 설치하면 배양·충전 설비 전체가 멈추지 않는가?", "acceptedAnswer": {"@type": "Answer", "text": "그렇지 않다. 보호 범위는 설치 지점(개별·그룹·중앙보상)에 따라 달라지며, 보호 대상이 아닌 회로나 모터·구동부는 별도로 확인해야 한다."}}, {"@type": "Question", "name": "순간전압강하와 순간정전은 같은 말인가?", "acceptedAnswer": {"@type": "Answer", "text": "순간전압강하는 전압이 정격의 10~90% 수준으로 떨어졌다가 짧게 회복되는 현상이고, 지속시간은 0.5사이클에서 1분까지다."}}]}</script><link rel="stylesheet" href="/blog/discovery.css"></head><body><header class="topbar"><div class="wrap"><a class="brand" href="https://intro.wesco.works/"><img src="https://intro.wesco.works/images/wesco_wordmark.png" alt="WESCO" width="119" height="22"></a><nav class="topnav"><a data-home href="https://intro.wesco.works/">회사소개서</a><a href="https://intro.wesco.works/blog/">기술 자료</a><a href="/videos/#ko">영상</a><a class="nav-cta" href="https://tsp.wesco.works/ko/?s=nav_blog_pharma-bio-voltage-sag#contact">문의하기</a></nav></div><script>try{var l=localStorage.getItem('wesco-intro-lang');if(/^(ko|en|cn|jp|vn)$/.test(l)){var m={ko:'ko',en:'en',cn:'zh-CN',jp:'ja',vn:'vi'},c={ko:'ko',en:'en',cn:'cn',jp:'en',vn:'vn'},a=document.querySelectorAll('.topnav a');a[0].href='/'+{ko:'',en:'en/',cn:'zh-cn/',jp:'ja/',vn:'vi/'}[l];a[1].href=l=='ko'?'/blog/':'/blog/en/';a[2].href='/videos/#'+m[l];a[3].href=a[3].href.replace(/tsp\.wesco\.works\/\w+\//,'tsp.wesco.works/'+c[l]+'/')}}catch(e){}</script></header><section class="post-head"><div class="wrap"><div class="kicker">WESCO Insight</div><h1>제약·바이오 공정과 순간전압강하 — 배양·충전 라인에서 확인할 것</h1><p class="sub">주력 산업은 아니지만, 제어기기가 있다면 검토할 질문들</p><div class="post-meta"><span>2027-01-01</span><div class="tags"><span class="tag">제약</span><span class="tag">바이오</span><span class="tag">공정 연속성</span><span class="tag">순간전압강하</span><span class="tag">제어전원 보호</span></div><a class="lang-toggle" href="https://intro.wesco.works/blog/en/pharma-bio-voltage-sag/">English</a></div></div></section><article class="post-body"><div class="wrap"><p>제약·바이오 제조라인도 배양기 교반 구동부, 충전 라인 제어판, 클린룸 공조 제어반에 PLC, 인버터, 전자접촉기 같은 제어기기를 쓴다면 순간전압강하에 노출된다. 다만 제약·바이오는 WESCO의 주력 산업이 아니므로, 이 글은 확정된 피해 사례가 아니라 어떤 조건에서 적용을 검토해야 하는지를 정리한다. 결론부터 말하면, 전원 경로와 제어회로 구성을 먼저 확인해야 보호 범위를 정할 수 있다.</p>
+<h2>순간전압강하란, 왜 공정과 무관하게 발생하는가</h2>
+<p>순간전압강하(Voltage Sag)는 전압이 정격의 10~90% 수준으로 떨어졌다가 짧은 시간 안에 회복되는 현상이다. 정전과 달리 전기가 완전히 끊기지는 않지만, 그 사이 제어기기가 오동작하거나 정지한다. 지속시간은 0.5사이클에서 1분까지이며, 실측 사례 중에는 약 2.8초간 이어진 경우도 있다.</p>
+<p>원인은 대부분 공장 내부가 아니라 계통 쪽에 있다. 낙뢰, 선로 지락·단락 고장, 차단기·리클로저 동작, 인근 대형 부하 기동이 이에 해당한다. 자체 설비를 아무리 점검해도 원인이 나오지 않는 이유이며, 이 구조는 업종과 무관하게 동일하다. 자세한 발생 구조는 <a href="https://intro.wesco.works/blog/why-sags-come-from-outside/">관리 잘해도 라인이 멈추는 이유</a>에서 다뤘다.</p>
+<h2>배양·충전·공조 설비에서 어떤 기기가 영향을 받는가</h2>
+<p>여기서는 설비 종류가 아니라 설비 안에 들어있는 제어기기를 기준으로 본다. 제조현장에서 쓰이는 제어기기는 전압강하 깊이(정격 대비 전압이 떨어진 폭)와 지속시간에 따라 정지 시점이 다르다.</p>
+<ul>
+<li>인버터, 서보: 약 10~20% 강하, 0.01초대에서 정지</li>
+<li>PLC: 약 20~30% 강하, 0.01~0.05초</li>
+<li>전자접촉기(마그네트): 약 50~75% 강하, 0.01~0.05초</li>
+</ul>
+<p>이 수치는 WESCO가 보유한 일반 기준표이며, 특정 모델이나 제조사의 보증값이 아니다. 특히 전자접촉기는 모델, AC/DC 코일 여부, 주변 온도에 따라 실제 드롭아웃 전압이 달라지므로 일괄된 비율을 적용할 수 없다. 배양기 교반 구동부가 인버터나 서보를 쓰는지, 충전 라인 제어판이 PLC 기반인지, 공조 제어반의 모터 기동부가 전자접촉기를 쓰는지는 설비 명판과 제어회로도를 확인해야 알 수 있다.</p>
+<p>전원이 회복된 뒤 설비가 다시 가동되는지도 제어회로 구성에 달려 있다. 3선식(자기유지) 기동회로는 전원이 끊기면 유지 명령도 함께 풀려, 복전 후 새로 기동 신호를 줘야 하는 경우가 있다. 반대로 유지형 2선식 명령이 걸려 있으면 복전과 동시에 접촉기가 다시 여자될 수 있다. 어느 쪽이든 해당 설비의 제어 인터락을 임의로 우회하지 않아야 한다. 접촉기 드롭아웃과 재기동 조건은 <a href="https://intro.wesco.works/blog/magnetic-contactor-dropout/">마그네트가 떨어지는 이유</a>에서 더 다뤘다.</p>
+<h2>제어전원 보호와 전체 공정 지속은 다른 질문이다</h2>
+<p>클린룸 공조와 배양·충전 설비 모두, 「제어반의 감시·제어 회로를 보호하는 것」과 「모터, 압축기, 구동부가 계속 돌아가는 것」은 별개의 질문이다. 제어전원이 살아 있다고 해서 보호 대상이 아닌 동력 회로까지 함께 보호되는 것은 아니다. 어떤 회로를 어디까지 보호할지는 전원 경로도와 부하 조사를 거쳐야 정해진다. 이 구분은 <a href="https://intro.wesco.works/blog/control-power-protection/">제어전원만 지켜도 라인이 산다</a>에서 다룬 선택 보상의 기본 전제와 같다.</p>
+<p>정지 이후 품질·기록 관리 측면에서 어떤 조치가 필요한지는 전기적 보호 범위와는 별개로, 각 사업장의 품질·밸리데이션 체계에서 판단할 사항이다. 이 글은 전원·제어회로 구성을 확인하는 단계를 다루며, 그 이후의 절차적 판단까지 다루지 않는다.</p>
+<h2>TSP®의 보호 방식과 한계</h2>
+<p>WESCO TSP®는 울트라커패시터(EDLC) 기반 배터리리스 순간전압강하 보상장치로, 저압(1kV 이하) 설비에 적용한다. 평상시에는 상용전원이 부하로 직결되고 TSP는 감시만 하다가, 전압강하가 감지되면 SCR로 계통을 분리하고 EDLC에 저장된 에너지로 부족분을 보상한다. 계통 분리와 보상 전환, 복전 후 대기 상태 복귀에 걸리는 절체 시간은 모두 2ms 이내다. 그래서 이 수치만으로 특정 설비의 트립 여부를 단정할 수 없고, 실제 해당 설비의 사양을 확인해야 한다.</p>
+<p>보상 시간은 모델에 따라 다르다. 100, 150, 200, 230, 270kVA 모델은 표준 3초이며, 300kVA 이상 모델은 장비별 사양에 따라 1초 또는 3초이고, 그 외 모델은 표준 1초(특주 시 3초)다.</p>
+<p>설치 방식은 설비 인입 직전에 다는 개별보상, 분전반 단위로 묶는 그룹보상, 저압 주배전반 후단에 다는 중앙보상 중에서 설비 구성과 부하 조사 결과에 따라 선택한다. 에너지저장부인 EDLC는 설계수명 10년으로, 배터리 방식처럼 주기적 교체가 필요하지 않다.</p>
+<h2>정리</h2>
+<ul>
+<li>제약·바이오 제조라인도 PLC, 인버터, 전자접촉기 같은 자동화·제어기기를 쓰면 순간전압강하에 노출된다.</li>
+<li>다만 제약·바이오는 WESCO의 주력 적용 산업이 아니므로, 적용 가능성은 설비별로 별도 확인이 필요하다.</li>
+<li>전자접촉기의 드롭아웃 기준은 모델, AC/DC 코일, 온도에 따라 달라지며 일괄 적용할 수 없다.</li>
+<li>제어전원 보호와 모터·구동부를 포함한 전체 공정 지속은 다른 질문이며, 보호 범위는 전원 경로 확인 후 정해진다.</li>
+<li>보상 시간은 모델별로 다르다.</li>
+</ul><h2>자주 묻는 질문 (FAQ)</h2><dl class="faq"><dt>Q. 제약·바이오 공장도 순간전압강하 대책이 필요한가?</dt><dd>PLC, 인버터, 전자접촉기 같은 자동화·제어기기를 쓰는 설비라면 업종과 무관하게 순간전압강하에 노출된다. 다만 제약·바이오는 WESCO의 주력 적용 산업이 아니므로, 적용 가능성은 설비별로 별도 확인이 필요하다.</dd><dt>Q. 보상장치를 설치하면 배양·충전 설비 전체가 멈추지 않는가?</dt><dd>그렇지 않다. 보호 범위는 설치 지점(개별·그룹·중앙보상)에 따라 달라지며, 보호 대상이 아닌 회로나 모터·구동부는 별도로 확인해야 한다.</dd><dt>Q. 순간전압강하와 순간정전은 같은 말인가?</dt><dd>순간전압강하는 전압이 정격의 10~90% 수준으로 떨어졌다가 짧게 회복되는 현상이고, 지속시간은 0.5사이클에서 1분까지다.</dd></dl><div class="cta"><h4>순간전압강하 대응이 필요하신가요?</h4><p>WESCO는 25년간 전력 품질 분야에서 순간전압보상장치(TSP)를 제조해 왔습니다. 라인 환경에 맞는 용량 선정과 도입을 상담해 드립니다.</p><a class="btn" href="https://tsp.wesco.works/ko/?s=blog-pharma-bio-voltage-sag">도입 문의하기</a><a class="btn btn-ghost" href="mailto:wesco@wesco.co.kr?subject=%5Bblog%3Apharma-bio-voltage-sag%5D%20TSP%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">메일로 문의</a></div><div class="related"><h2>관련 글</h2><a class="rel" href="https://intro.wesco.works/blog/industrial-robot-voltage-sag/">산업용 로봇과 순간전압강하 — 정지와 재가동은 다른 문제다</a><a class="rel" href="https://intro.wesco.works/blog/maintenance-free-power-protection/">배터리리스 전원 보호란 무엇을 뜻하는가 — EDLC 저장 방식과 보호 범위 읽기</a><a class="rel" href="https://intro.wesco.works/blog/overseas-plant-power-quality/">해외 공장 전력품질 — 동남아·멕시코 신공장이 가동 전 확인할 것</a><a class="rel discovery-video" href="/videos/tsp-product/">영상으로 확인: 순간정전보상장치 TSP® 제품소개 | 3D 애니메이션 | WESCO 웨스코</a><p class="product product-ko"><a href="https://intro.wesco.works/?lang=ko#p9">TSP 제품 라인업 보기 (한국어)</a></p><p class="product">TSP® 제품 원리와 사양은 <a href="https://intro.wesco.works/battery-free-voltage-sag-protection.html">배터리 없는 순간정전보상장치 TSP® 상세 보기 (영문)</a></p></div></div></article><footer class="foot"><div class="wrap">© WESCO Co., Ltd. · Voltage Sag Protector Manufacturer · <a href="https://www.wesco.co.kr">www.wesco.co.kr</a></div></footer></body></html>
