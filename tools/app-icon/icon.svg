@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
-  <title id="title">WESCO 앱 아이콘 C — 포근한 원</title>
-  <desc id="desc">연한 살구색 바탕과 아이보리 원형 받침, 중앙의 레드 코뚜레 심볼.</desc>
-  <defs>
-    <filter id="brand-red" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feFlood flood-color="#E1431B"/>
-      <feComposite in2="SourceAlpha" operator="in"/>
-    </filter>
-  </defs>
-  <rect width="1024" height="1024" fill="#FBEAE4"/>
-  <circle cx="512" cy="512" r="384" fill="#FDFCF9"/>
-  <image href="symbol_red.png" x="292.56" y="252" width="438.88" height="520" preserveAspectRatio="xMidYMid meet" filter="url(#brand-red)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="WESCO">
+  <defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC5128"/><stop offset="1" stop-color="#D23A14"/></linearGradient></defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#r)"/>
+  <path fill="#FFFFFF" transform="translate(512 512) scale(1.9) translate(-225.54 -276.5)" d="M 125.69 260.35 C 125.69 205.2 170.39 160.49 225.54 160.49 C 280.69 160.49 325.39 205.2 325.39 260.35 C 325.39 315.49 280.69 360.2 225.54 360.2 C 170.39 360.2 125.69 315.49 125.69 260.35 M 348.69 397.01 C 348.54 397.01 348.39 397.01 348.24 397.01 C 347.65 397.01 321.52 397.38 287.26 391.99 C 288.41 391.28 289.56 390.56 290.7 389.82 C 338.05 365.9 370.65 316.91 370.65 260.35 C 370.65 180.33 305.55 115.23 225.54 115.23 C 145.52 115.23 80.43 180.33 80.43 260.35 C 80.43 316.91 113.03 365.9 160.38 389.83 C 161.5 390.55 162.64 391.26 163.79 391.97 C 129.54 397.36 103.42 396.98 102.83 397.01 C 102.67 397.01 102.52 397.01 102.37 397.01 C 91.34 397.01 82.27 405.82 82.02 416.91 C 81.76 428.16 90.67 437.48 101.91 437.74 C 102.36 437.75 103.57 437.77 105.47 437.77 C 119.59 437.77 171.45 436.49 225.54 419.55 C 279.64 436.49 331.49 437.77 345.6 437.77 C 347.5 437.77 348.71 437.75 349.16 437.74 C 360.4 437.48 369.29 428.16 369.05 416.93 C 368.8 405.84 359.73 397.01 348.69 397.01"/>
 </svg>
